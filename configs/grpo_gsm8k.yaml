@@ -1,0 +1,19 @@
+# Phase 2: LoRA GRPO on Qwen2.5-0.5B-Instruct, GSM8K, M1 Pro 16GB.
+# Run: mlx_lm_lora.train -c configs/grpo_gsm8k.yaml
+# Flag names follow the mlx-lm-lora README (v5.10.x); check `mlx_lm_lora.train --help` if one is rejected.
+model: Qwen/Qwen2.5-0.5B-Instruct
+train: true
+train_mode: grpo
+train_type: lora
+data: data/grpo_gsm8k
+adapter_path: adapters/phase2
+group_size: 4
+max_completion_length: 512
+temperature: 0.8
+batch_size: 1
+iters: 300
+learning_rate: 1.0e-5
+grad_checkpoint: true
+reward_functions_file: src/srr/rewards.py
+reward_functions: srr_accuracy,srr_format
+reward_weights: [0.9, 0.1]

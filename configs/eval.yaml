@@ -1,0 +1,6 @@
+# Fixed eval settings so runs are comparable. Change deliberately, and note it in the results.
+temperature: 0.6
+top_p: 0.95
+max_tokens: 1024        # raise to 8192+ for R1-style 1.5B models (M3 Max)
+samples: 4              # 16 for headline numbers, matching DeepScaleR
+system: null
