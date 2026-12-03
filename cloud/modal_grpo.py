@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 
 import modal
 
-GPU = "A10"
+GPU = "L40S"  # A10 (24 GB) OOMed in the smoke test with vLLM colocated + full fine-tune
 MINUTES = 60
 BASE_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 INSTRUCTION = "Solve the problem. Put the final answer in \\boxed{}."
@@ -27,9 +27,10 @@ INSTRUCTION = "Solve the problem. Put the final answer in \\boxed{}."
 image = (
     modal.Image.from_registry("nvidia/cuda:12.9.0-devel-ubuntu22.04", add_python="3.12")
     .entrypoint([])
-    .uv_pip_install("vllm==0.13.0", "trl", "peft", "datasets", "accelerate",
+    .uv_pip_install("vllm==0.13.0", "trl==1.6.0", "peft", "datasets", "accelerate",
                     "sympy>=1.13", "antlr4-python3-runtime==4.11", "huggingface-hub==0.36.0")
-    .env({"HF_XET_HIGH_PERFORMANCE": "1", "TOKENIZERS_PARALLELISM": "false"})
+    .env({"HF_XET_HIGH_PERFORMANCE": "1", "TOKENIZERS_PARALLELISM": "false",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
     .add_local_python_source("srr")
 )
 hf_cache = modal.Volume.from_name("huggingface-cache", create_if_missing=True)
@@ -73,9 +74,11 @@ def train(run_name: str, max_steps: int, prompts_per_step: int, num_generations:
     cfg = GRPOConfig(
         output_dir=out,
         max_steps=max_steps,
-        per_device_train_batch_size=prompts_per_step * num_generations,  # counts completions
+        # 8 completions per micro-batch (the full 64 at once OOMs an A10 on the 151k-vocab
+        # logits); accumulate to prompts_per_step * num_generations completions per step.
+        per_device_train_batch_size=8,
         num_generations=num_generations,
-        gradient_accumulation_steps=1,
+        gradient_accumulation_steps=prompts_per_step * num_generations // 8,
         learning_rate=lr,
         lr_scheduler_type="constant_with_warmup",
         warmup_steps=10,
