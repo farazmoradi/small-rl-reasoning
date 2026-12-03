@@ -1,0 +1,21 @@
+{
+  "task": "math500",
+  "model": "agentica-org/DeepScaleR-1.5B-Preview",
+  "adapter": null,
+  "length_budget": null,
+  "n_problems": 10,
+  "samples": 1,
+  "pass_at_1": 0.9,
+  "mean_tokens": 2150.6,
+  "tokens_per_second": 24.59567991774875,
+  "elapsed_s": 874.3811950683594,
+  "config": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 4096,
+    "samples": 4,
+    "system": null
+  },
+  "commit": "c7b1b73",
+  "time": "2026-12-03T04:49:43.098036+00:00"
+}
