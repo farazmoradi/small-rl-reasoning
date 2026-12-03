@@ -16,6 +16,9 @@ mac = [
     "mlx-lm",
     "mlx-lm-lora",
 ]
+cloud = [
+    "modal",
+]
 dev = ["pytest>=8"]
 
 [build-system]
