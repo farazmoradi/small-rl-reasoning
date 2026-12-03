@@ -16,4 +16,4 @@ learning_rate: 1.0e-5
 grad_checkpoint: true
 reward_functions_file: src/srr/rewards.py
 reward_functions: srr_accuracy,srr_format
-reward_weights: [0.9, 0.1]
+reward_weights: "[0.9, 0.1]"  # mlx-lm-lora expects a string
