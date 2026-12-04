@@ -1,0 +1,12 @@
+{
+  "task": "gsm8k",
+  "tag": "base",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_problems": 1319,
+  "samples": 4,
+  "pass_at_1": 0.4694844579226687,
+  "mean_tokens": 314.590219863533,
+  "generate_s": 183.90534019470215,
+  "gpu": "L40S",
+  "time": "2026-12-03T21:40:05.112194+00:00"
+}
