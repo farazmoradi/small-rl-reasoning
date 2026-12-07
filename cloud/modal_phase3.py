@@ -172,7 +172,7 @@ def sweep(model_path: str, mode: str, tag: str, run_name: str, limit: int, sampl
                 for text, n, cut in meta:
                     if cut:
                         tail = next(tails).split("}")[0]
-                        text, n = text + "\\boxed{" + tail + "}", n + 1  # forced answer barely costs tokens
+                        text = text + "\\boxed{" + tail + "}"  # forced answer: a few tokens, not counted, so cut answers sit at the budget
                     flat.append((text, n))
                 gens = [flat[i * samples:(i + 1) * samples] for i in range(len(rows))]
             per, lens, over = [], [], 0
