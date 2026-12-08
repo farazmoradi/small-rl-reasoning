@@ -87,6 +87,18 @@ def make_l1_reward(alpha: float, delta: float):
     return l1_max_reward
 
 
+def make_l1_exact_reward(alpha: float):
+    """L1-Exact: correct - alpha * |N - n_used|. Penalizes missing the target in either direction."""
+    def l1_exact_reward(completions, answer, task, budget, completion_ids=None, **kwargs):
+        from srr.rewards import accuracy
+        out = []
+        for i, (c, a, t, b) in enumerate(zip(completions, answer, task, budget)):
+            n = len(completion_ids[i]) if completion_ids is not None else len(_text(c)) // 4
+            out.append(accuracy(_text(c), a, t) - alpha * abs(int(b) - n))
+        return out
+    return l1_exact_reward
+
+
 def format_reward(completions, **kwargs):
     from srr.rewards import format_ok
     return [format_ok(_text(c)) for c in completions]
@@ -94,7 +106,8 @@ def format_reward(completions, **kwargs):
 
 @app.function(image=image, gpu=GPU, timeout=150 * MINUTES, volumes=VOLS)
 def train(run_name: str, max_steps: int, alpha: float, delta: float, min_budget: int, max_budget: int,
-          lr: float, beta: float, max_completion_length: int) -> str:
+          lr: float, beta: float, max_completion_length: int, reward: str = "max",
+          init_model: str = PHASE2_MODEL) -> str:
     from trl import GRPOConfig, GRPOTrainer
 
     runs.reload()
@@ -108,14 +121,16 @@ def train(run_name: str, max_steps: int, alpha: float, delta: float, min_budget:
         logging_steps=5, save_steps=100, save_total_limit=3, report_to="none",
         use_vllm=True, vllm_mode="colocate", vllm_gpu_memory_utilization=0.3, seed=0,
     )
-    trainer = GRPOTrainer(model=PHASE2_MODEL,
-                          reward_funcs=[make_l1_reward(alpha, delta), format_reward],
+    length_reward = make_l1_exact_reward(alpha) if reward == "exact" else make_l1_reward(alpha, delta)
+    trainer = GRPOTrainer(model=init_model,
+                          reward_funcs=[length_reward, format_reward],
                           args=cfg, train_dataset=_train_dataset(min_budget, max_budget))
     t0 = time.time()
     trainer.train()
     trainer.save_model(f"{out}/final")
     with open(f"{out}/log_history.json", "w") as f:
-        json.dump({"train_s": time.time() - t0, "alpha": alpha, "delta": delta,
+        json.dump({"train_s": time.time() - t0, "reward": reward, "init_model": init_model,
+                   "alpha": alpha, "delta": delta,
                    "budget_range": [min_budget, max_budget],
                    "log_history": trainer.state.log_history}, f)
     runs.commit()
@@ -197,9 +212,12 @@ def sweep(model_path: str, mode: str, tag: str, run_name: str, limit: int, sampl
 @app.local_entrypoint()
 def main(smoke: bool = False, max_steps: int = 750, alpha: float = 0.0025, delta: float = 0.5,
          min_budget: int = 50, max_budget: int = 600, lr: float = 1e-6, beta: float = 0.04,
-         max_completion_length: int = 768, skip_baseline: bool = False):
+         max_completion_length: int = 768, skip_baseline: bool = False, reward: str = "max",
+         init_model: str = PHASE2_MODEL):
+    """--reward exact --init-model /runs/ckpt/20261207-163857_phase3/final --alpha 0.002 --skip-baseline
+    trains L1-Exact on top of the Phase 3 (Max) model, as L1 did in the opposite order."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_name = f"{stamp}_{'p3smoke' if smoke else 'phase3'}"
+    run_name = f"{stamp}_{'p3smoke' if smoke else 'phase3'}{'_exact' if reward == 'exact' else ''}"
     if smoke:
         max_steps = 10
     lim, samples = (50, 1) if smoke else (0, 4)
@@ -211,8 +229,8 @@ def main(smoke: bool = False, max_steps: int = 750, alpha: float = 0.0025, delta
         sweep.spawn(PHASE2_MODEL, "budget", "phase2", run_name, lim, samples),
     ]
     final = train.remote(run_name, max_steps, alpha, delta, min_budget, max_budget, lr, beta,
-                         max_completion_length)
-    ours = sweep.spawn(final, "budget", "phase3", run_name, lim, samples)
+                         max_completion_length, reward, init_model)
+    ours = sweep.spawn(final, "budget", "exact" if reward == "exact" else "phase3", run_name, lim, samples)
     rows = [r for c in base + [ours] for r in c.get()]
     print(f"\n{'task':8s} {'model':7s} {'mode':9s} {'budget':>6s} {'pass@1':>7s} {'tokens':>7s} {'over':>5s}")
     for r in sorted(rows, key=lambda r: (r["task"], r["budget"], r["tag"], r["mode"])):
