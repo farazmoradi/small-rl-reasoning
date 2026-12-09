@@ -1,0 +1,24 @@
+{
+  "model": "models/phase2",
+  "adapter": "adapters/caveman_distill",
+  "modes": {
+    "plain": "Solve the problem. Put the final answer in \\boxed{}.",
+    "tag": "Caveman mode. Solve the problem. Put the final answer in \\boxed{}."
+  },
+  "results": {
+    "tag": {
+      "accuracy": 0.15,
+      "mean_tokens": 49.475,
+      "filler_ratio": 0.060693421213000066,
+      "caveman_frac": 0.83,
+      "n": 200
+    },
+    "plain": {
+      "accuracy": 0.145,
+      "mean_tokens": 52.12,
+      "filler_ratio": 0.05403266816034593,
+      "caveman_frac": 0.85,
+      "n": 200
+    }
+  }
+}
