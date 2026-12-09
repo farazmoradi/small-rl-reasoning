@@ -1,0 +1,28 @@
+{
+  "model": "models/phase2",
+  "prompts": {
+    "normal": "Solve the problem. Put the final answer in \\boxed{}.",
+    "caveman": "Solve the problem. Think in short caveman notes: no full sentences, no filler words, only the key quantities and operations. Put the final answer in \\boxed{}.",
+    "draft": "Think step by step, but only keep a minimum draft for each thinking step, with 5 words at most. Put the final answer in \\boxed{}."
+  },
+  "results": {
+    "normal": {
+      "accuracy": 0.54,
+      "mean_tokens": 277.205,
+      "filler_ratio": 0.4719246359017087,
+      "n": 200
+    },
+    "caveman": {
+      "accuracy": 0.51,
+      "mean_tokens": 266.24,
+      "filler_ratio": 0.45882942902971974,
+      "n": 200
+    },
+    "draft": {
+      "accuracy": 0.515,
+      "mean_tokens": 232.27,
+      "filler_ratio": 0.45008986852069915,
+      "n": 200
+    }
+  }
+}
