@@ -1,0 +1,128 @@
+[
+  {
+    "tag": "phase2",
+    "model": "/runs/ckpt/20261203-163546_grpo/final",
+    "n": 1319,
+    "accuracy": 0.5284306292645944,
+    "mean_tokens": 292.0295678544352,
+    "filler": 0.46713085771898544,
+    "caveman_frac": 0,
+    "sheep": {
+      "correct": true,
+      "tokens": 238,
+      "filler": 0.6019417475728155,
+      "output": "To determine the total number of sheep in Toulouse, Charleston, and Seattle, we need to follow these steps:\n\n1. **Determine the number of sheep in Seattle:**\n   - Seattle has 20 sheep.\n\n2. **Calculate the number of sheep in Charleston:**\n   - Charleston has 4 times as many sheep as Seattle.\n   - Therefore, the number of sheep in Charleston is:\n     \\[\n     4 \\times 20 = 80\n     \\]\n\n3. **Calculate the number of sheep in Toulouse:**\n   - Toulouse has twice as many sheep as Charleston.\n   - Therefore, the number of sheep in Toulouse is:\n     \\[\n     2 \\times 80 = 160\n     \\]\n\n4. **Calculate the total number of sheep:**\n   - Add the number of sheep in Seattle, Charleston, and Toulouse together:\n     \\[\n     20 + 80 + 160 = 260\n     \\]\n\nThus, the total number of sheep in Toulouse, Charleston, and Seattle is \\(\\boxed{260}\\)."
+    },
+    "janet": {
+      "correct": true,
+      "tokens": 235,
+      "filler": 0.4413793103448276,
+      "output": "To determine how much Janet makes at the farmers' market every day, we need to calculate the total number of eggs she has and then multiply that by the price per egg.\n\nFirst, let's calculate the total number of eggs Janet has each day. She has 16 eggs laid by her ducks each day. She eats 3 eggs for breakfast every morning, and she bakes 4 muffins for her friends every day. Therefore, the total number of eggs she eats in a day is:\n\\[ 3 + 4 = 7 \\text{ eggs} \\]\n\nSubtracting the number of eggs she eats from the total number of eggs she has, we get the number of eggs she sells at the farmers' market each day:\n\\[ 16 - 7 = 9 \\text{ eggs} \\]\n\nEach egg is sold for $2. Therefore, the total amount of money Janet makes at the farmers' market each day is:\n\\[ 9 \\times 2 = 18 \\text{ dollars} \\]\n\nThus, the amount Janet makes every day at the farmers' market is \\(\\boxed{18}\\)."
+    }
+  },
+  {
+    "tag": "step150",
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-150",
+    "n": 1319,
+    "accuracy": 0.5617892342683851,
+    "mean_tokens": 296.6497346474602,
+    "filler": 0.3674588109292606,
+    "caveman_frac": 0.002274450341167551,
+    "sheep": {
+      "correct": true,
+      "tokens": 282,
+      "filler": 0.38461538461538464,
+      "output": "To determine the total number of sheep that Toulouse, Charleston, and Seattle have together, we need to follow the given relationships step by step.\n\n1. **Seattle's Sheep:**\n   Seattle has 20 sheep.\n\n2. **Charleston's Sheep:**\n   Charleston has 4 times as many sheep as Seattle.\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times \\text{Seattle's Sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep:**\n   Toulouse has twice as many sheep as Charleston.\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times \\text{Charleston's Sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep Calculation:**\n   To find the total number of sheep:\n   \\[\n   \\text{Total Sheep} = \\text{Seattle's Sheep} + \\text{Charleston's Sheep} + \\text{Toulouse's Sheep}\n   \\]\n   \\[\n   \\text{Total Sheep} = 20 + 80 + 160 = 260\n   \\]\n\nThus, the total number of sheep that Toulouse, Charleston, and Seattle have together is \\(\\boxed{260}\\)."
+    },
+    "janet": {
+      "correct": true,
+      "tokens": 276,
+      "filler": 0.28888888888888886,
+      "output": "To determine how much Janet makes at the farmers' market every day, we need to follow these steps:\n\n1. **Calculate the total number of eggs laid by the ducks per day:**\n   - Janet's ducks lay 16 eggs per day.\n\n2. **Calculate the total number of eggs Janet eats per day:**\n   - Janet eats 3 eggs for breakfast.\n   - Janet bakes muffins for her friends, which is 4 muffins per day.\n   - Total eggs eaten per day = 3 (breakfast) + 4 (muffins) = 7 eggs.\n\n3. **Calculate the number of eggs Janet sells per day:**\n   - Total eggs laid = 16\n   - Eggs eaten = 7\n   - Eggs sold = Total eggs - Eggs eaten = 16 - 7 = 9 eggs.\n\n4. **Calculate the price per egg at the farmers' market:**\n   - Janet sells the eggs at $2 per egg.\n\n5. **Calculate the total earnings per day:**\n   - Eggs sold = 9\n   - Price per egg = $2\n   - Total earnings = Eggs sold \u00d7 Price per egg = 9 \u00d7 2 = $18.\n\nTherefore, Janet makes \\(\\boxed{18}\\) dollars every day at the farmers' market."
+    }
+  },
+  {
+    "tag": "step300",
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-300",
+    "n": 1319,
+    "accuracy": 0.5579984836997726,
+    "mean_tokens": 271.9651250947688,
+    "filler": 0.3210284542754947,
+    "caveman_frac": 0.04473085670962851,
+    "sheep": {
+      "correct": true,
+      "tokens": 212,
+      "filler": 0.19230769230769232,
+      "output": "1. **Seattle's sheep**: Seattle has 20 sheep.\n   \\[\n   S_{Seattle} = 20\n   \\]\n\n2. **Charleston's sheep**: Charleston has 4 times as many sheep as Seattle.\n   \\[\n   C_{Charleston} = 4 \\times S_{Seattle} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's sheep**: Toulouse has twice as many sheep as Charleston.\n   \\[\n   T_{Toulouse} = 2 \\times C_{Charleston} = 2 \\times 80 = 160\n   \\]\n\n4. **Total sheep**: Sum the sheep of Seattle, Charleston, and Toulouse.\n   \\[\n   S_{Seattle} + C_{Charleston} + T_{Toulouse} = 20 + 80 + 160 = 260\n   \\]\n\n### Conclusion:\n\\[\n\\boxed{260}\n\\]"
+    },
+    "janet": {
+      "correct": true,
+      "tokens": 204,
+      "filler": 0.25,
+      "output": "1. **Calculate the total number of eggs laid per day:**\n   - Janet's ducks lay 16 eggs per day.\n\n2. **Calculate the total number of eggs Janet eats in a day:**\n   - Janet eats 3 eggs for breakfast.\n   - Janet bakes 4 muffins for her friends.\n   - Total eggs eaten in a day = 3 (breakfast) + 4 (muffins) = 7 eggs.\n\n3. **Calculate the number of eggs Janet sells per day:**\n   - Total eggs laid per day = 16\n   - Eggs eaten per day = 7\n   - Eggs sold per day = 16 - 7 = 9 eggs.\n\n4. **Calculate the total revenue Janet makes per day:**\n   - Each egg is sold for $2.\n   - Revenue per day = 9 eggs * $2/egg = $18.\n\n### Conclusion:\n\\[\n\\boxed{18}\n\\]"
+    }
+  },
+  {
+    "tag": "step450",
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-450",
+    "n": 1319,
+    "accuracy": 0.5367702805155421,
+    "mean_tokens": 248.4306292645944,
+    "filler": 0.2602880161078501,
+    "caveman_frac": 0.14329037149355572,
+    "sheep": {
+      "correct": true,
+      "tokens": 205,
+      "filler": 0.0,
+      "output": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's sheep} = 20\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's sheep} = 4 \\times \\text{Seattle's sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's sheep} = 2 \\times \\text{Charleston's sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total sheep} = \\text{Seattle's sheep} + \\text{Charleston's sheep} + \\text{Toulouse's sheep} = 20 + 80 + 160 = 260\n   \\]\n\n### Conclusion:\n\\[\n\\boxed{260}\n\\]"
+    },
+    "janet": {
+      "correct": true,
+      "tokens": 159,
+      "filler": 0.15,
+      "output": "1. **Calculate total eggs laid per day:**\n   - Janet's ducks lay 16 eggs per day.\n   - She eats 3 eggs for breakfast every morning.\n   - She bakes 4 muffins for her friends every day.\n   - Therefore, the total eggs eaten per day = 3 + 4 = 7 eggs.\n   - Remaining eggs = 16 - 7 = 9 eggs.\n\n2. **Calculate earnings from selling eggs:**\n   - She sells each egg for $2.\n   - Total earnings = 9 eggs * $2/egg = $18.\n\n3. **Calculate total earnings per day:**\n   - Total earnings = $18.\n\n### Conclusion:\n\\[\n\\boxed{18}\n\\]"
+    }
+  },
+  {
+    "tag": "step600",
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-600",
+    "n": 1319,
+    "accuracy": 0.530705079605762,
+    "mean_tokens": 236.37149355572404,
+    "filler": 0.21721878888705742,
+    "caveman_frac": 0.27065959059893857,
+    "sheep": {
+      "correct": true,
+      "tokens": 205,
+      "filler": 0.0,
+      "output": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's sheep} = 20\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's sheep} = 4 \\times \\text{Seattle's sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's sheep} = 2 \\times \\text{Charleston's sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total sheep} = \\text{Seattle's sheep} + \\text{Charleston's sheep} + \\text{Toulouse's sheep} = 20 + 80 + 160 = 260\n   \\]\n\n### Conclusion:\n\\[\n\\boxed{260}\n\\]"
+    },
+    "janet": {
+      "correct": true,
+      "tokens": 148,
+      "filler": 0.10256410256410256,
+      "output": "1. **Calculate total eggs laid per day:**\n   - Breakfast: 3 eggs\n   - Baking: 4 eggs\n   - Eggs sold: \\(16 - (3 + 4) = 16 - 7 = 9\\) eggs\n\n2. **Calculate total earnings per day:**\n   - Eggs sold: 9 eggs\n   - Price per egg: $2\n   - Total earnings: \\(9 \\text{ eggs} \\times 2 \\text{ dollars/egg} = 18 \\text{ dollars}\\)\n\n3. **Conclusion:**\n   Janet makes $18 every day at the farmers' market.\n\n\\[\n\\boxed{18}\n\\]"
+    }
+  },
+  {
+    "tag": "step750",
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n": 1319,
+    "accuracy": 0.5231235784685367,
+    "mean_tokens": 242.36239575435937,
+    "filler": 0.16621334089083972,
+    "caveman_frac": 0.47384382107657314,
+    "sheep": {
+      "correct": true,
+      "tokens": 208,
+      "filler": 0.0,
+      "output": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's sheep} = 20\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's sheep} = 4 \\times \\text{Seattle's sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's sheep} = 2 \\times \\text{Charleston's sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total sheep} = \\text{Toulouse's sheep} + \\text{Charleston's sheep} + \\text{Seattle's sheep} = 160 + 80 + 20 = 260\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{260}\n\\]"
+    },
+    "janet": {
+      "correct": true,
+      "tokens": 176,
+      "filler": 0.03333333333333333,
+      "output": "1. **Total Eggs Laid per Day:**\n   - Janet's ducks lay 16 eggs per day.\n\n2. **Total Eggs Consumed Daily:**\n   - Breakfast: 3 eggs\n   - Baking: 4 eggs\n   - Total eggs consumed per day: \\(3 + 4 = 7\\) eggs.\n\n3. **Eggs Sold Daily:**\n   - Eggs sold per day: \\(16 - 7 = 9\\) eggs.\n\n4. **Price per Fresh Egg:**\n   - Eggs are sold at $2 per fresh egg.\n\n5. **Total Revenue per Day:**\n   - Revenue = Eggs sold per day \\(\\times\\) Price per egg\n   - Revenue = \\(9 \\times 2 = 18\\) dollars.\n\n**Final Answer:**\n\\(\\boxed{18}\\)"
+    }
+  }
+]
