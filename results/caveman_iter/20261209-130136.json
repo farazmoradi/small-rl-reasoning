@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "v10_tight_shots": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      [
+        [
+          "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"
+        ],
+        [
+          "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"
+        ]
+      ],
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v11_tight3_shots": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      [
+        [
+          "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"
+        ],
+        [
+          "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"
+        ],
+        [
+          "Ann has 3 times as many stamps as Ben. Ben has twice as many stamps as Cal. Cal has 5 stamps. How many stamps do they have in total?",
+          "Cal 5. Ben 2*5 = 10. Ann 3*10 = 30. Total 5+10+30 = 45. \\boxed{45}"
+        ]
+      ],
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v12_tight3_noRules": [
+      null,
+      [
+        [
+          "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"
+        ],
+        [
+          "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"
+        ],
+        [
+          "Ann has 3 times as many stamps as Ben. Ben has twice as many stamps as Cal. Cal has 5 stamps. How many stamps do they have in total?",
+          "Cal 5. Ben 2*5 = 10. Ann 3*10 = 30. Total 5+10+30 = 45. \\boxed{45}"
+        ]
+      ],
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v13_shots_in_system": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].\n\nExamples:\nQ: Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?\nA: April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}\n\nQ: Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?\nA: Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}\n\nQ: Ann has 3 times as many stamps as Ben. Ben has twice as many stamps as Cal. Cal has 5 stamps. How many stamps do they have in total?\nA: Cal 5. Ben 2*5 = 10. Ann 3*10 = 30. Total 5+10+30 = 45. \\boxed{45}",
+      false,
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v14_tight3_prefill_q": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      [
+        [
+          "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"
+        ],
+        [
+          "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"
+        ],
+        [
+          "Ann has 3 times as many stamps as Ben. Ben has twice as many stamps as Cal. Cal has 5 stamps. How many stamps do they have in total?",
+          "Cal 5. Ben 2*5 = 10. Ann 3*10 = 30. Total 5+10+30 = 45. \\boxed{45}"
+        ]
+      ],
+      "Put the final answer in \\boxed{}.",
+      "Seattle 20."
+    ]
+  },
+  "log": [
+    {
+      "variant": "v10_tight_shots",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 62,
+      "filler": 0.3076923076923077,
+      "output": "Seattle has 20 sheep. Charleston has 4*20 = 80 sheep. Toulouse has 2*80 = 160 sheep. Together they have 160+80+20 = 260 sheep. \\boxed{260}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 53,
+      "filler": 0.0,
+      "output": "Seattle 20. Charleston 4*20 = 80. Toulouse 2*80 = 160. Total 160+80+20 = 260. \\boxed{260}"
+    },
+    {
+      "variant": "v12_tight3_noRules",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 53,
+      "filler": 0.0,
+      "output": "Seattle 20. Charleston 4*20 = 80. Toulouse 2*80 = 160. Total 160+80+20 = 260. \\boxed{260}"
+    },
+    {
+      "variant": "v13_shots_in_system",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 201,
+      "filler": 0.4945054945054945,
+      "output": "To determine the total number of sheep that Toulouse, Charleston, and Seattle have together, we need to follow these steps:\n\n1. Determine the number of sheep in each city:\n   - Seattle has 20 sheep.\n   - Charleston has 4 times as many sheep as Seattle, so Charleston has \\(4 \\times 20 = 80\\) sheep.\n   - Toulouse has twice as many sheep as Charleston, so Toulouse has \\(2 \\times 80 = 160\\) sheep.\n\n2. Add the number of sheep from all three cities together:\n   - Toulouse: 160 sheep\n   - Charleston: 80 sheep\n   - Seattle: 20 sheep\n\n   The total number of sheep is \\(160 + 80 + 20 = 260\\).\n\nTherefore, the total number of sheep that Toulouse, Charleston, and Seattle have together is \\(\\boxed{260}\\)."
+    },
+    {
+      "variant": "v14_tight3_prefill_q",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 49,
+      "filler": 0.0,
+      "output": "Charleston 4*20 = 80. Toulouse 2*80 = 160. Total 160+80+20 = 260. \\boxed{260}"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "variants": {
+    "v15_tight3_other": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      [
+        [
+          "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"
+        ],
+        [
+          "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"
+        ],
+        [
+          "A store sells pens for $3 each. Mia buys 8 pens and pays with a $50 bill. How much change does she get?",
+          "Pens 8*3 = 24. Change 50-24 = 26. \\boxed{26}"
+        ]
+      ],
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v16_tight3_other_noRules": [
+      null,
+      [
+        [
+          "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"
+        ],
+        [
+          "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"
+        ],
+        [
+          "A store sells pens for $3 each. Mia buys 8 pens and pays with a $50 bill. How much change does she get?",
+          "Pens 8*3 = 24. Change 50-24 = 26. \\boxed{26}"
+        ]
+      ],
+      "Put the final answer in \\boxed{}.",
+      ""
+    ]
+  },
+  "log": [
+    {
+      "variant": "v15_tight3_other",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 63,
+      "filler": 0.3076923076923077,
+      "output": "Seattle has 20 sheep. Charleston has 4*20 = 80 sheep. Toulouse has 2*80 = 160 sheep. Together, they have 160+80+20 = 260 sheep. \\boxed{260}"
+    },
+    {
+      "variant": "v16_tight3_other_noRules",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 63,
+      "filler": 0.3076923076923077,
+      "output": "Seattle has 20 sheep. Charleston has 4*20 = 80 sheep. Toulouse has 2*80 = 160 sheep. Together, they have 160+80+20 = 260 sheep. \\boxed{260}"
+    }
+  ]
+}

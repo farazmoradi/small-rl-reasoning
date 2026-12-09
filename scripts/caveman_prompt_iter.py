@@ -37,7 +37,23 @@ SHOTS = [
      "Per minute 12/60 = 0.2. 50 min: 50 * 0.2 = 10. \\boxed{10}"),
 ]
 
-# name: (system, use_shots, user_suffix, prefill)
+# Tighter shots: labels + math only, no verbs.
+SHOTS_TIGHT = [
+    (SHOTS[0][0], "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"),
+    (SHOTS[1][0], "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"),
+]
+# A third shot with a "N times as many" chain (not the test question).
+SHOT_TIMES = ("Ann has 3 times as many stamps as Ben. Ben has twice as many stamps as Cal. Cal has 5 stamps. "
+              "How many stamps do they have in total?",
+              "Cal 5. Ben 2*5 = 10. Ann 3*10 = 30. Total 5+10+30 = 45. \\boxed{45}")
+SHOTS_TIGHT3 = SHOTS_TIGHT + [SHOT_TIMES]
+# Same count, but the third shot is unrelated to the test question's structure (checks copying).
+SHOT_OTHER = ("A store sells pens for $3 each. Mia buys 8 pens and pays with a $50 bill. How much change does she get?",
+              "Pens 8*3 = 24. Change 50-24 = 26. \\boxed{26}")
+SHOTS_TIGHT3_OTHER = SHOTS_TIGHT + [SHOT_OTHER]
+SYS_WITH_SHOTS = CAVEMAN_RULES + "\n\nExamples:\n" + "\n\n".join(f"Q: {q}\nA: {a}" for q, a in SHOTS_TIGHT3)
+
+# name: (system, shots (False / True = SHOTS / list), user_suffix, prefill)
 VARIANTS = {
     "v0_normal":        (None, False, BOX, ""),
     "v1_user_caveman":  (None, False, "Think in short caveman notes: no full sentences. " + BOX, ""),
@@ -51,6 +67,14 @@ VARIANTS = {
                          "headings or numbered steps. Only short notes. " + BOX, ""),
     "v9_draft":         ("Think step by step, but only keep a minimum draft for each thinking step, "
                          "with 5 words at most.", True, BOX, ""),
+    # --- round 2: tweak v4 (rules + few-shot) one thing at a time
+    "v10_tight_shots":   (CAVEMAN_RULES, SHOTS_TIGHT, BOX, ""),
+    "v11_tight3_shots":  (CAVEMAN_RULES, SHOTS_TIGHT3, BOX, ""),
+    "v12_tight3_noRules": (None, SHOTS_TIGHT3, BOX, ""),
+    "v13_shots_in_system": (SYS_WITH_SHOTS, False, BOX, ""),
+    "v15_tight3_other": (CAVEMAN_RULES, SHOTS_TIGHT3_OTHER, BOX, ""),
+    "v16_tight3_other_noRules": (None, SHOTS_TIGHT3_OTHER, BOX, ""),
+    "v14_tight3_prefill_q": (CAVEMAN_RULES, SHOTS_TIGHT3, BOX, "Seattle 20."),  # question-specific prefill
 }
 
 
@@ -58,7 +82,7 @@ def build_prompt(tok, question: str, variant) -> str:
     system, use_shots, suffix, prefill = variant
     msgs = [{"role": "system", "content": system}] if system else []
     if use_shots:
-        for q, a in SHOTS:
+        for q, a in (SHOTS if use_shots is True else use_shots):
             msgs += [{"role": "user", "content": f"{q}\n\n{suffix}"}, {"role": "assistant", "content": a}]
     msgs.append({"role": "user", "content": f"{question}\n\n{suffix}"})
     return tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False) + prefill
