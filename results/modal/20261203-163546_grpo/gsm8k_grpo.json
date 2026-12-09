@@ -1,0 +1,12 @@
+{
+  "task": "gsm8k",
+  "tag": "grpo",
+  "model": "/runs/ckpt/20261203-163546_grpo/final",
+  "n_problems": 1319,
+  "samples": 4,
+  "pass_at_1": 0.5221758908263836,
+  "mean_tokens": 291.08756633813493,
+  "generate_s": 167.72573852539062,
+  "gpu": "L40S",
+  "time": "2026-12-03T23:07:57.367982+00:00"
+}

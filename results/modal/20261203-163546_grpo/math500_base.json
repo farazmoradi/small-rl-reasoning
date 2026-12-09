@@ -1,0 +1,12 @@
+{
+  "task": "math500",
+  "tag": "base",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_problems": 500,
+  "samples": 4,
+  "pass_at_1": 0.32,
+  "mean_tokens": 556.6685,
+  "generate_s": 134.44017577171326,
+  "gpu": "L40S",
+  "time": "2026-12-03T21:40:38.127392+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "task": "math500",
+  "tag": "grpo",
+  "model": "/runs/ckpt/20261203-163546_grpo/final",
+  "n_problems": 500,
+  "samples": 4,
+  "pass_at_1": 0.324,
+  "mean_tokens": 522.375,
+  "generate_s": 122.91857767105103,
+  "gpu": "L40S",
+  "time": "2026-12-03T23:07:20.669120+00:00"
+}

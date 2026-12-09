@@ -1,0 +1,21 @@
+{
+  "task": "gsm8k",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "adapters/phase2",
+  "length_budget": null,
+  "n_problems": 1319,
+  "samples": 1,
+  "pass_at_1": 0.45489006823351025,
+  "mean_tokens": 297.72706595905987,
+  "tokens_per_second": 89.80829899955218,
+  "elapsed_s": 4372.66938996315,
+  "config": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 1024,
+    "samples": 4,
+    "system": null
+  },
+  "commit": "e65acc1",
+  "time": "2026-12-03T09:30:20.193042+00:00"
+}

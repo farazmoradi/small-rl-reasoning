@@ -1,0 +1,19 @@
+{
+  "task": "math500",
+  "backend": "modal-vllm",
+  "gpu": "L40S",
+  "model": "agentica-org/DeepScaleR-1.5B-Preview",
+  "n_problems": 50,
+  "samples": 1,
+  "max_tokens": 8192,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "prompt_suffix": "Let's think step by step and output the final answer within \\boxed{}.",
+  "pass_at_1": 0.86,
+  "mean_tokens": 2542.1,
+  "truncated_frac": 0.04,
+  "output_tokens_per_second": 1778.1745728875735,
+  "generate_s": 71.48060822486877,
+  "wall_s": 184.34297394752502,
+  "time": "2026-12-03T19:27:06.853331+00:00"
+}

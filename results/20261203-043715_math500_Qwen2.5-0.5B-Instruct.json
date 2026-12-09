@@ -1,0 +1,21 @@
+{
+  "task": "math500",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": null,
+  "length_budget": null,
+  "n_problems": 100,
+  "samples": 1,
+  "pass_at_1": 0.29,
+  "mean_tokens": 515.78,
+  "tokens_per_second": 125.09527003127674,
+  "elapsed_s": 412.3097538948059,
+  "config": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 1024,
+    "samples": 4,
+    "system": null
+  },
+  "commit": "e65acc1",
+  "time": "2026-12-03T09:37:15.648968+00:00"
+}

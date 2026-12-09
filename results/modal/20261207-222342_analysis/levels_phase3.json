@@ -1,0 +1,40 @@
+{
+  "tag": "phase3",
+  "levels": {
+    "1": {
+      "n_answers": 172,
+      "accuracy": 0.7034883720930233,
+      "mean_tokens": 229.7906976744186,
+      "mean_tokens_correct": 200.68595041322314,
+      "mean_tokens_wrong": 298.84313725490193
+    },
+    "2": {
+      "n_answers": 360,
+      "accuracy": 0.4666666666666667,
+      "mean_tokens": 263.22222222222223,
+      "mean_tokens_correct": 198.875,
+      "mean_tokens_wrong": 319.5260416666667
+    },
+    "3": {
+      "n_answers": 420,
+      "accuracy": 0.4166666666666667,
+      "mean_tokens": 339.6714285714286,
+      "mean_tokens_correct": 286.36,
+      "mean_tokens_wrong": 377.75102040816324
+    },
+    "4": {
+      "n_answers": 512,
+      "accuracy": 0.21875,
+      "mean_tokens": 421.806640625,
+      "mean_tokens_correct": 305.33035714285717,
+      "mean_tokens_wrong": 454.42
+    },
+    "5": {
+      "n_answers": 536,
+      "accuracy": 0.11007462686567164,
+      "mean_tokens": 469.92537313432837,
+      "mean_tokens_correct": 382.06779661016947,
+      "mean_tokens_wrong": 480.79245283018867
+    }
+  }
+}

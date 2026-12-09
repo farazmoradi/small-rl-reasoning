@@ -1,0 +1,32 @@
+[project]
+name = "srr"
+version = "0.1.0"
+description = "Small-model RL for math reasoning: GRPO on 0.5-1.5B models, evaluated on GSM8K and MATH-500"
+requires-python = ">=3.11"
+dependencies = [
+    "datasets>=3.0",
+    "sympy>=1.13",
+    "antlr4-python3-runtime==4.11",  # needed by sympy.parsing.latex
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Apple Silicon only. Installs MLX, mlx-lm and the GRPO trainer.
+mac = [
+    "mlx-lm",
+    "mlx-lm-lora",
+]
+cloud = [
+    "modal",
+]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/srr"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
