@@ -1,0 +1,142 @@
+[
+  {
+    "task": "gsm8k",
+    "mode": "budget",
+    "tag": "cave750",
+    "budget": 64,
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n_problems": 1319,
+    "samples": 4,
+    "pass_at_1": 0.4971569370735406,
+    "mean_tokens": 238.57164518574677,
+    "mean_filler": 0.16303706393064554,
+    "frac_over_budget": 1.0,
+    "examples": {
+      "Janet": "1. **Total spending on ice cream:**\n   \\[\n   \\$3.50\n   \\]\n\n2. **Total spending on movie tickets:**\n   \\[\n   2 \\times \\$7.50 = \\$15.00\n   \\]\n\n3. **Total spending on bracelets:**\n   \\[\n   \\$8.50\n   \\]\n\n4. **Total spending:**\n   \\[\n   \\$3.50 + \\$15.00 + \\$8.50 = \\$27.00\n   \\]\n\n5. **Subtract total spending from parents' money:**\n   \\[\n   \\$40.00 - \\$27.00 = \\$13.00\n   \\]\n\n**Final answer:**\n\\[\n\\boxed{13}\n\\]",
+      "Toulouse": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's Sheep} = 20 \\text{ sheep}\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times \\text{Seattle's Sheep} = 4 \\times 20 = 80 \\text{ sheep}\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times \\text{Charleston's Sheep} = 2 \\times 80 = 160 \\text{ sheep}\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total Sheep} = \\text{Toulouse's Sheep} + \\text{Charleston's Sheep} + \\text{Seattle's Sheep} = 160 + 80 + 20 = 260 \\text{ sheep}\n   \\]\n\n5. **Answer:**\n   \\[\n   \\boxed{260}\n   \\]"
+    },
+    "generate_s": 143.929940700531,
+    "time": "2026-12-10T14:21:27.347401+00:00"
+  },
+  {
+    "task": "gsm8k",
+    "mode": "budget",
+    "tag": "cave750",
+    "budget": 128,
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n_problems": 1319,
+    "samples": 4,
+    "pass_at_1": 0.5024639878695982,
+    "mean_tokens": 241.8508339651251,
+    "mean_filler": 0.16361558882518318,
+    "frac_over_budget": 0.9613343442001516,
+    "examples": {
+      "Janet": "1. **Total expenses**:\n   - Ice cream: $3.50\n   - Movie tickets: $7.50 each for two, totaling $7.50 \u00d7 2 = $15.00\n   - Bracelet: $8.50\n   - Total expenses: $3.50 + $15.00 + $8.50 = $27.00\n\n2. **Initial amount**:\n   - Janet's parents gave her $40.\n\n3. **Final amount**:\n   - Final amount = Initial amount - Total expenses\n   - Final amount = $40 - $27.00 = $13.00\n\n**Final answer**: Janet has \\(\\boxed{13}\\) dollars left.",
+      "Toulouse": "1. **Seattle's Sheep**: Seattle has 20 sheep.\n   \\[\n   \\text{Seattle's sheep} = 20\n   \\]\n\n2. **Charleston's Sheep**: Charleston has 4 times as many sheep as Seattle.\n   \\[\n   \\text{Charleston's sheep} = 4 \\times \\text{Seattle's sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep**: Toulouse has twice as many sheep as Charleston.\n   \\[\n   \\text{Toulouse's sheep} = 2 \\times \\text{Charleston's sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep**:\n   \\[\n   \\text{Total sheep} = \\text{Toulouse's sheep} + \\text{Charleston's sheep} + \\text{Seattle's sheep}\n   \\]\n   \\[\n   \\text{Total sheep} = 160 + 80 + 20 = 260\n   \\]\n\n**Final Answer**:\n\\[\n\\boxed{260}\n\\]"
+    },
+    "generate_s": 140.27911233901978,
+    "time": "2026-12-10T14:23:47.626611+00:00"
+  },
+  {
+    "task": "gsm8k",
+    "mode": "budget",
+    "tag": "cave750",
+    "budget": 256,
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n_problems": 1319,
+    "samples": 4,
+    "pass_at_1": 0.5,
+    "mean_tokens": 239.64139499620924,
+    "mean_filler": 0.16368365180168518,
+    "frac_over_budget": 0.3311220621683093,
+    "examples": {
+      "Janet": "1. **Total spending**:\n   - Ice cream: $3.50\n   - Movie tickets for herself and her sister: $7.50 each, so $7.50 \u00d7 2 = $15.00\n   - Bracelet: $8.50\n   - Total spending: \\(3.50 + 15.00 + 8.50 = 27.00\\) dollars\n\n2. **Money given by parents**:\n   - Parents gave her $40\n\n3. **Money left after purchases**:\n   - Total money spent: 27.00 dollars\n   - Money given by parents: $40.00\n   - Money left: \\(40.00 - 27.00 = 13.00\\) dollars\n\nConclusion: Janet has \\(\\boxed{13.00}\\) dollars left.",
+      "Toulouse": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's sheep} = 20\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's sheep} = 4 \\times \\text{Seattle's sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's sheep} = 2 \\times \\text{Charleston's sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total sheep} = \\text{Seattle's sheep} + \\text{Charleston's sheep} + \\text{Toulouse's sheep} = 20 + 80 + 160 = 260\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{260}\n\\]"
+    },
+    "generate_s": 141.08029413223267,
+    "time": "2026-12-10T14:26:08.707008+00:00"
+  },
+  {
+    "task": "gsm8k",
+    "mode": "budget",
+    "tag": "cave750",
+    "budget": 512,
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n_problems": 1319,
+    "samples": 4,
+    "pass_at_1": 0.4986732373009856,
+    "mean_tokens": 239.89499620924943,
+    "mean_filler": 0.1660199000802619,
+    "frac_over_budget": 0.01269901440485216,
+    "examples": {
+      "Janet": "1. **Total spent:**\n   - Ice cream: $3.50\n   - Movie tickets for herself and her sister: 2 * $7.50 = $15.00\n   - Bracelet: $8.50\n   - Total spent: $3.50 + $15.00 + $8.50 = $27.00\n\n2. **Money left after purchases:**\n   - Initial amount: $40.00\n   - Money spent: $27.00\n   - Money left: $40.00 - $27.00 = $13.00\n\n### Conclusion:\n\\[\n\\boxed{13}\n\\]",
+      "Toulouse": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's sheep} = 20\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's sheep} = 4 \\times \\text{Seattle's sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's sheep} = 2 \\times \\text{Charleston's sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total sheep} = \\text{Seattle's sheep} + \\text{Charleston's sheep} + \\text{Toulouse's sheep}\n   \\]\n   \\[\n   \\text{Total sheep} = 20 + 80 + 160 = 260\n   \\]\n\n**Conclusion:**\n\\[\n\\boxed{260}\n\\]"
+    },
+    "generate_s": 139.01162433624268,
+    "time": "2026-12-10T14:28:27.718730+00:00"
+  },
+  {
+    "task": "math500",
+    "mode": "budget",
+    "tag": "cave750",
+    "budget": 64,
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n_problems": 500,
+    "samples": 4,
+    "pass_at_1": 0.302,
+    "mean_tokens": 439.9665,
+    "mean_filler": 0.3312368550012647,
+    "frac_over_budget": 0.9985,
+    "examples": {},
+    "generate_s": 107.76763725280762,
+    "time": "2026-12-10T14:30:15.885001+00:00"
+  },
+  {
+    "task": "math500",
+    "mode": "budget",
+    "tag": "cave750",
+    "budget": 128,
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n_problems": 500,
+    "samples": 4,
+    "pass_at_1": 0.2835,
+    "mean_tokens": 446.606,
+    "mean_filler": 0.33275089150681586,
+    "frac_over_budget": 0.985,
+    "examples": {},
+    "generate_s": 107.09085035324097,
+    "time": "2026-12-10T14:32:02.975931+00:00"
+  },
+  {
+    "task": "math500",
+    "mode": "budget",
+    "tag": "cave750",
+    "budget": 256,
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n_problems": 500,
+    "samples": 4,
+    "pass_at_1": 0.2925,
+    "mean_tokens": 443.296,
+    "mean_filler": 0.33164767181997734,
+    "frac_over_budget": 0.766,
+    "examples": {},
+    "generate_s": 110.28446793556213,
+    "time": "2026-12-10T14:33:53.260477+00:00"
+  },
+  {
+    "task": "math500",
+    "mode": "budget",
+    "tag": "cave750",
+    "budget": 512,
+    "model": "/runs/ckpt/20261209-164039_caveman/checkpoint-750",
+    "n_problems": 500,
+    "samples": 4,
+    "pass_at_1": 0.304,
+    "mean_tokens": 439.536,
+    "mean_filler": 0.33155310579744873,
+    "frac_over_budget": 0.301,
+    "examples": {},
+    "generate_s": 109.36651301383972,
+    "time": "2026-12-10T14:35:42.627107+00:00"
+  }
+]
