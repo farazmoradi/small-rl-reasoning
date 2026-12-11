@@ -1,0 +1,222 @@
+✓ Initialized. View run at 
+https://modal.com/apps/moradi-faraz1998/main/ap-fPDxD3jibE7EJSgbnmqZc7
+✓ Created objects.
+├── ✓ Uploaded /Volumes/Temps/small-rl-reasoning/cloud/modal_phase3.py
+├── ✓ Uploaded PythonPackage:srr
+├── ✓ Created Function sweep.
+└── ✓ Created Function train.
+/usr/local/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[2026-12-10 14:13:11] INFO modeling.py:979: We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+The tokenizer you are loading from '/runs/ckpt/20261209-164039_caveman/checkpoint-750' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[2026-12-10 14:13:13] WARNING other.py:585: [RANK 0] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+[2026-12-10 14:13:13] INFO modeling.py:979: We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+The tokenizer you are loading from '/runs/ckpt/20261209-164039_caveman/checkpoint-750' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+INFO 12-10 14:13:39 [utils.py:253] non-default args: {'max_model_len': 2048, 'disable_log_stats': True, 'model': '/runs/ckpt/20261209-164039_caveman/checkpoint-750'}
+INFO 12-10 14:13:50 [model.py:514] Resolved architecture: Qwen2ForCausalLM
+INFO 12-10 14:13:50 [model.py:2002] Downcasting torch.float32 to torch.bfloat16.
+INFO 12-10 14:13:50 [model.py:1661] Using max model len 2048
+INFO 12-10 14:13:50 [scheduler.py:230] Chunked prefill is enabled with max_num_batched_tokens=8192.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+The tokenizer you are loading from '/runs/ckpt/20261209-164039_caveman/checkpoint-750' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:13:51 [core.py:93] Initializing a V1 LLM engine (v0.13.0) with config: model='/runs/ckpt/20261209-164039_caveman/checkpoint-750', speculative_config=None, tokenizer='/runs/ckpt/20261209-164039_caveman/checkpoint-750', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=/runs/ckpt/20261209-164039_caveman/checkpoint-750, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.19it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.19it/s]
+
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:13:52 [parallel_state.py:1203] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.20.0.9:57550 backend=nccl
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:13:52 [parallel_state.py:1411] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:13:53 [gpu_model_runner.py:3562] Starting to load model /runs/ckpt/20261209-164039_caveman/checkpoint-750...
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:14 [cuda.py:351] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+[0;36m(EngineCore_DP0 pid=11)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=11)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.67s/it]
+[0;36m(EngineCore_DP0 pid=11)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.67s/it]
+[0;36m(EngineCore_DP0 pid=11)[0;0m 
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:16 [default_loader.py:308] Loading weights took 1.73 seconds
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:17 [gpu_model_runner.py:3659] Model loading took 0.9242 GiB memory and 22.835300 seconds
+
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/19 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  11%|█         | 2/19 [00:00<00:01, 13.97it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  21%|██        | 4/19 [00:00<00:00, 16.33it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  32%|███▏      | 6/19 [00:00<00:00, 17.51it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  42%|████▏     | 8/19 [00:00<00:00, 17.57it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 10/19 [00:00<00:00, 17.79it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  63%|██████▎   | 12/19 [00:00<00:00, 18.27it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  74%|███████▎  | 14/19 [00:00<00:00, 18.57it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  84%|████████▍ | 16/19 [00:01<00:00, 10.44it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  95%|█████████▍| 18/19 [00:01<00:00, 12.20it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 19/19 [00:01<00:00, 14.19it/s]
+
+[1ACapturing CUDA graphs (decode, FULL):   0%|          | 0/11 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (decode, FULL):  18%|█▊        | 2/11 [00:00<00:00, 19.91it/s]
+[1ACapturing CUDA graphs (decode, FULL):  55%|█████▍    | 6/11 [00:00<00:00, 27.93it/s]
+[1ACapturing CUDA graphs (decode, FULL):  91%|█████████ | 10/11 [00:00<00:00, 30.46it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 11/11 [00:00<00:00, 29.19it/s]
+
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:23 [backends.py:643] Using cache directory: /root/.cache/vllm/torch_compile_cache/5753e79102/rank_0_0/backbone for vLLM's torch.compile
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:23 [backends.py:703] Dynamo bytecode transform time: 6.11 s
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:30 [backends.py:261] Cache the graph of compile range (1, 8192) for later use
+[1A  0%|          | 0/10 [00:00<?, ?it/s]Could not estimate the number of tokens of the input, floating-point operations will not be computed
+
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:35 [backends.py:278] Compiling a graph for compile range (1, 8192) takes 10.08 s
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:35 [monitor.py:34] torch.compile takes 16.19 s in total
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:36 [gpu_worker.py:375] Available KV cache memory: 37.64 GiB
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:36 [kv_cache_utils.py:1291] GPU KV cache size: 3,288,880 tokens
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:36 [kv_cache_utils.py:1296] Maximum concurrency for 2,048 tokens per request: 1605.90x
+[1A
+[1A 10%|█         | 1/10 [00:12<01:55, 12.78s/it][0;36m(EngineCore_DP0 pid=11)[0;0m 
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 16.25it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:01, 25.34it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 22.06it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 19.12it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 20.95it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:00<00:01, 25.84it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 23/51 [00:00<00:00, 29.30it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:01<00:00, 24.42it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:01, 20.39it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 21.14it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:01<00:00, 22.08it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 19.25it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:01<00:00, 20.84it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:02<00:00, 21.42it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:02<00:00, 22.70it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 18.30it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 21.21it/s]
+[0;36m(EngineCore_DP0 pid=11)[0;0m 
+[1ACapturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (decode, FULL):   3%|▎         | 1/35 [00:00<00:05,  5.71it/s]
+[1ACapturing CUDA graphs (decode, FULL):  11%|█▏        | 4/35 [00:00<00:02, 14.20it/s]
+[1ACapturing CUDA graphs (decode, FULL):  20%|██        | 7/35 [00:00<00:01, 18.21it/s]
+[1ACapturing CUDA graphs (decode, FULL):  29%|██▊       | 10/35 [00:00<00:01, 20.03it/s]
+[1A 20%|██        | 2/10 [00:20<01:18,  9.79s/it]
+[1ACapturing CUDA graphs (decode, FULL):  37%|███▋      | 13/35 [00:00<00:01, 21.30it/s]
+[1ACapturing CUDA graphs (decode, FULL):  46%|████▌     | 16/35 [00:00<00:00, 22.21it/s]
+[1ACapturing CUDA graphs (decode, FULL):  54%|█████▍    | 19/35 [00:00<00:00, 22.65it/s]
+[1ACapturing CUDA graphs (decode, FULL):  63%|██████▎   | 22/35 [00:01<00:00, 19.14it/s]
+[1ACapturing CUDA graphs (decode, FULL):  71%|███████▏  | 25/35 [00:01<00:00, 18.69it/s]
+[1ACapturing CUDA graphs (decode, FULL):  77%|███████▋  | 27/35 [00:01<00:00, 18.69it/s]
+[1ACapturing CUDA graphs (decode, FULL):  86%|████████▌ | 30/35 [00:01<00:00, 18.95it/s]
+[1ACapturing CUDA graphs (decode, FULL):  94%|█████████▍| 33/35 [00:01<00:00, 19.87it/s]
+[1ACapturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:01<00:00, 19.35it/s]
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:42 [gpu_model_runner.py:4587] Graph capturing finished in 6 secs, took 0.41 GiB
+[0;36m(EngineCore_DP0 pid=11)[0;0m INFO 12-10 14:14:42 [core.py:259] init engine (profile, create kv cache, warmup model) took 25.95 seconds
+INFO 12-10 14:14:44 [llm.py:360] Supported tasks: ['generate']
+The tokenizer you are loading from '/runs/ckpt/20261209-164039_caveman/checkpoint-750' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+INFO 12-10 14:14:47 [chat_utils.py:590] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+{"task": "gsm8k", "mode": "budget", "budget": 64, "pass_at_1": 0.44, "mean_tokens": 244.4}
+
+{"task": "gsm8k", "mode": "budget", "budget": 128, "pass_at_1": 0.48, "mean_tokens": 244.06}
+{"task": "gsm8k", "mode": "budget", "budget": 256, "pass_at_1": 0.4, "mean_tokens": 251.9}
+{"task": "gsm8k", "mode": "budget", "budget": 512, "pass_at_1": 0.42, "mean_tokens": 232.54}
+[1A 30%|███       | 3/10 [00:30<01:10, 10.09s/it]
+{"task": "math500", "mode": "budget", "budget": 64, "pass_at_1": 0.3, "mean_tokens": 401.28}
+[1A 40%|████      | 4/10 [00:40<01:00, 10.07s/it]
+{"task": "math500", "mode": "budget", "budget": 128, "pass_at_1": 0.34, "mean_tokens": 457.16}
+[1A 50%|█████     | 5/10 [00:50<00:49,  9.95s/it]                                              
+{'loss': -0.0008, 'grad_norm': 1.3864343166351318, 'learning_rate': 4e-07, 'num_tokens': 126156.0, 'completions/mean_length': 286.7125, 'completions/min_length': 104.0, 'completions/max_length': 652.6, 'completions/clipped_ratio': 0.0125, 'completions/mean_terminated_length': 280.63043823242185, 'completions/min_terminated_length': 104.0, 'completions/max_terminated_length': 613.0, 'rewards/l1_exact_reward/mean': -0.046217461675405504, 'rewards/l1_exact_reward/std': 0.5221712589263916, 'rewards/format_reward/mean': 0.9875, 'rewards/format_reward/std': 0.07014724016189575, 'reward': 0.057154294848442075, 'reward_std': 0.47212678790092466, 'frac_reward_zero_std': 0.0, 'sampling/sampling_logp_difference/mean': 0.00884242756292224, 'sampling/sampling_logp_difference/max': 0.649539589881897, 'sampling/importance_sampling_ratio/min': 0.1483844816684723, 'sampling/importance_sampling_ratio/mean': 0.9904580116271973, 'sampling/importance_sampling_ratio/max': 2.3904300928115845, 'kl': 0.00019358546487637795, 'entropy': 0.3279777605086565, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'step_time': 9.77396985959999, 'epoch': 0.0}
+[1A
+{"task": "math500", "mode": "budget", "budget": 256, "pass_at_1": 0.28, "mean_tokens": 410.02}
+{"task": "math500", "mode": "budget", "budget": 512, "pass_at_1": 0.24, "mean_tokens": 407.04}
+[1A 50%|█████     | 5/10 [00:50<00:49,  9.95s/it]
+[1A 60%|██████    | 6/10 [01:00<00:40, 10.03s/it]
+[1A 70%|███████   | 7/10 [01:11<00:31, 10.36s/it]
+[1A 80%|████████  | 8/10 [01:22<00:21, 10.55s/it]
+[1A 90%|█████████ | 9/10 [01:29<00:09,  9.22s/it]
+[1A100%|██████████| 10/10 [01:36<00:00,  8.68s/it]                                               
+{'loss': 0.0323, 'grad_norm': 1.4854768514633179, 'learning_rate': 9e-07, 'num_tokens': 251962.0, 'completions/mean_length': 282.29375, 'completions/min_length': 102.6, 'completions/max_length': 627.2, 'completions/clipped_ratio': 0.00625, 'completions/mean_terminated_length': 279.30377197265625, 'completions/min_terminated_length': 102.6, 'completions/max_terminated_length': 596.6, 'rewards/l1_exact_reward/mean': -0.07081318944692612, 'rewards/l1_exact_reward/std': 0.5604442119598388, 'rewards/format_reward/mean': 0.99375, 'rewards/format_reward/std': 0.05, 'reward': 0.0356431245803833, 'reward_std': 0.5060098767280579, 'frac_reward_zero_std': 0.0, 'sampling/sampling_logp_difference/mean': 0.009605156444013118, 'sampling/sampling_logp_difference/max': 0.5868373513221741, 'sampling/importance_sampling_ratio/min': 0.10533559322357178, 'sampling/importance_sampling_ratio/mean': 0.998036789894104, 'sampling/importance_sampling_ratio/max': 2.3668825149536135, 'kl': 0.000487816147506237, 'entropy': 0.35558951646089554, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'step_time': 8.834713044200004, 'epoch': 0.01}
+[1A
+[1A100%|██████████| 10/10 [01:36<00:00,  8.68s/it]
+[1A                                               
+{'train_runtime': 105.5891, 'train_samples_per_second': 6.061, 'train_steps_per_second': 0.095, 'train_loss': 0.015758059173822402, 'epoch': 0.01}
+[1A
+[1A100%|██████████| 10/10 [01:45<00:00,  8.68s/it]
+[1A100%|██████████| 10/10 [01:45<00:00, 10.56s/it]
+INFO 12-10 14:16:23 [utils.py:253] non-default args: {'max_model_len': 2048, 'disable_log_stats': True, 'model': '/runs/ckpt/20261210-091243_p3smoke_exact_cave/final'}
+INFO 12-10 14:16:23 [model.py:514] Resolved architecture: Qwen2ForCausalLM
+INFO 12-10 14:16:23 [model.py:2002] Downcasting torch.float32 to torch.bfloat16.
+INFO 12-10 14:16:23 [model.py:1661] Using max model len 2048
+INFO 12-10 14:16:23 [scheduler.py:230] Chunked prefill is enabled with max_num_batched_tokens=8192.
+The tokenizer you are loading from '/runs/ckpt/20261210-091243_p3smoke_exact_cave/final' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:24 [core.py:93] Initializing a V1 LLM engine (v0.13.0) with config: model='/runs/ckpt/20261210-091243_p3smoke_exact_cave/final', speculative_config=None, tokenizer='/runs/ckpt/20261210-091243_p3smoke_exact_cave/final', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=/runs/ckpt/20261210-091243_p3smoke_exact_cave/final, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:24 [parallel_state.py:1203] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.20.0.9:37292 backend=nccl
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:24 [parallel_state.py:1411] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:25 [gpu_model_runner.py:3562] Starting to load model /runs/ckpt/20261210-091243_p3smoke_exact_cave/final...
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:26 [cuda.py:351] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+[0;36m(EngineCore_DP0 pid=313)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=313)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.87s/it]
+[0;36m(EngineCore_DP0 pid=313)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.87s/it]
+[0;36m(EngineCore_DP0 pid=313)[0;0m 
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:28 [default_loader.py:308] Loading weights took 1.94 seconds
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:29 [gpu_model_runner.py:3659] Model loading took 0.9242 GiB memory and 2.441454 seconds
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:35 [backends.py:643] Using cache directory: /root/.cache/vllm/torch_compile_cache/f9e9021a94/rank_0_0/backbone for vLLM's torch.compile
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:35 [backends.py:703] Dynamo bytecode transform time: 5.93 s
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:38 [backends.py:261] Cache the graph of compile range (1, 8192) for later use
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:39 [backends.py:278] Compiling a graph for compile range (1, 8192) takes 1.77 s
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:39 [monitor.py:34] torch.compile takes 7.70 s in total
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:40 [gpu_worker.py:375] Available KV cache memory: 37.64 GiB
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:41 [kv_cache_utils.py:1291] GPU KV cache size: 3,288,880 tokens
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:41 [kv_cache_utils.py:1296] Maximum concurrency for 2,048 tokens per request: 1605.90x
+[0;36m(EngineCore_DP0 pid=313)[0;0m 
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:01, 26.66it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  14%|█▎        | 7/51 [00:00<00:01, 31.85it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  22%|██▏       | 11/51 [00:00<00:01, 34.12it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 35.50it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:00<00:00, 35.55it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 23/51 [00:00<00:00, 34.82it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:00<00:00, 34.50it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  61%|██████    | 31/51 [00:00<00:00, 35.11it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  69%|██████▊   | 35/51 [00:01<00:00, 35.25it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 35.99it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  84%|████████▍ | 43/51 [00:01<00:00, 36.46it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE):  92%|█████████▏| 47/51 [00:01<00:00, 37.13it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 32.43it/s]
+[1ACapturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 34.31it/s]
+[0;36m(EngineCore_DP0 pid=313)[0;0m 
+[1ACapturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (decode, FULL):  11%|█▏        | 4/35 [00:00<00:00, 32.82it/s]
+[1ACapturing CUDA graphs (decode, FULL):  23%|██▎       | 8/35 [00:00<00:00, 33.70it/s]
+[1ACapturing CUDA graphs (decode, FULL):  34%|███▍      | 12/35 [00:00<00:00, 30.96it/s]
+[1ACapturing CUDA graphs (decode, FULL):  46%|████▌     | 16/35 [00:00<00:00, 28.40it/s]
+[1ACapturing CUDA graphs (decode, FULL):  54%|█████▍    | 19/35 [00:00<00:00, 22.51it/s]
+[1ACapturing CUDA graphs (decode, FULL):  63%|██████▎   | 22/35 [00:00<00:00, 19.88it/s]
+[1ACapturing CUDA graphs (decode, FULL):  71%|███████▏  | 25/35 [00:01<00:00, 16.63it/s]
+[1ACapturing CUDA graphs (decode, FULL):  77%|███████▋  | 27/35 [00:01<00:00, 16.02it/s]
+[1ACapturing CUDA graphs (decode, FULL):  83%|████████▎ | 29/35 [00:01<00:00, 15.59it/s]
+[1ACapturing CUDA graphs (decode, FULL):  89%|████████▊ | 31/35 [00:01<00:00, 15.48it/s]
+[1ACapturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:01<00:00, 19.45it/s]
+[1ACapturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:01<00:00, 20.29it/s]
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:45 [gpu_model_runner.py:4587] Graph capturing finished in 4 secs, took 0.41 GiB
+[0;36m(EngineCore_DP0 pid=313)[0;0m INFO 12-10 14:16:45 [core.py:259] init engine (profile, create kv cache, warmup model) took 16.29 seconds
+INFO 12-10 14:16:46 [llm.py:360] Supported tasks: ['generate']
+The tokenizer you are loading from '/runs/ckpt/20261210-091243_p3smoke_exact_cave/final' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+{"task": "gsm8k", "mode": "budget", "budget": 64, "pass_at_1": 0.36, "mean_tokens": 240.92}
+{"task": "gsm8k", "mode": "budget", "budget": 128, "pass_at_1": 0.44, "mean_tokens": 232.5}
+{"task": "gsm8k", "mode": "budget", "budget": 256, "pass_at_1": 0.4, "mean_tokens": 220.5}
+{"task": "gsm8k", "mode": "budget", "budget": 512, "pass_at_1": 0.44, "mean_tokens": 229.22}
+{"task": "math500", "mode": "budget", "budget": 64, "pass_at_1": 0.36, "mean_tokens": 404.36}
+{"task": "math500", "mode": "budget", "budget": 128, "pass_at_1": 0.32, "mean_tokens": 391.6}
+{"task": "math500", "mode": "budget", "budget": 256, "pass_at_1": 0.34, "mean_tokens": 427.7}
+{"task": "math500", "mode": "budget", "budget": 512, "pass_at_1": 0.36, "mean_tokens": 419.72}
+
+task     model   mode      budget  pass@1  tokens  over filler
+gsm8k    cave750 budget        64   0.440     244  1.00   0.17
+gsm8k    exact   budget        64   0.360     241  1.00   0.18
+gsm8k    cave750 budget       128   0.480     244  0.94   0.16
+gsm8k    exact   budget       128   0.440     232  0.98   0.15
+gsm8k    cave750 budget       256   0.400     252  0.38   0.15
+gsm8k    exact   budget       256   0.400     220  0.22   0.16
+gsm8k    cave750 budget       512   0.420     233  0.02   0.16
+gsm8k    exact   budget       512   0.440     229  0.00   0.17
+math500  cave750 budget        64   0.300     401  1.00   0.32
+math500  exact   budget        64   0.360     404  1.00   0.31
+math500  cave750 budget       128   0.340     457  0.98   0.32
+math500  exact   budget       128   0.320     392  1.00   0.33
+math500  cave750 budget       256   0.280     410  0.82   0.32
+math500  exact   budget       256   0.340     428  0.70   0.33
+math500  cave750 budget       512   0.240     407  0.24   0.32
+math500  exact   budget       512   0.360     420  0.30   0.31
+Saved under volume srr-runs: results/20261210-091243_p3smoke_exact_cave/ and ckpt/20261210-091243_p3smoke_exact_cave/
+Stopping app - local entrypoint completed.
+[rank0]:[W1210 14:17:18.318080880 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank0]:[W1210 14:17:18.432694050 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1210 14:17:20.353234936 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+✓ App completed. View run at 
+https://modal.com/apps/moradi-faraz1998/main/ap-fPDxD3jibE7EJSgbnmqZc7

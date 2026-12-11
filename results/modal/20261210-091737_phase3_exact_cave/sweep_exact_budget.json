@@ -1,0 +1,142 @@
+[
+  {
+    "task": "gsm8k",
+    "mode": "budget",
+    "tag": "exact",
+    "budget": 64,
+    "model": "/runs/ckpt/20261210-091737_phase3_exact_cave/final",
+    "n_problems": 1319,
+    "samples": 4,
+    "pass_at_1": 0.5200909780136467,
+    "mean_tokens": 277.01042456406367,
+    "mean_filler": 0.11402092943299166,
+    "frac_over_budget": 1.0,
+    "examples": {
+      "Janet": "1. **Total spending on ice cream:**\n   \\[\n   \\text{Ice cream cost} = \\$3.50\n   \\]\n\n2. **Total spending on movie tickets:**\n   \\[\n   \\text{Movie tickets cost} = 2 \\times \\$7.50 = \\$15.00\n   \\]\n\n3. **Total spending on bracelets:**\n   \\[\n   \\text{Bracelet cost} = \\$8.50\n   \\]\n\n4. **Total total spending:**\n   \\[\n   \\text{Total spending} = \\$3.50 + \\$15.00 + \\$8.50 = \\$27.00\n   \\]\n\n5. **Subtract total spending from parents' money:**\n   \\[\n   \\text{Money remaining after purchases} = \\$40.00 - \\$27.00 = \\$13.00\n   \\]\n\n### Conclusion:\n\\[\n\\boxed{13}\n\\]",
+      "Toulouse": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's Sheep} = 20 \\text{ sheep}\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times \\text{Seattle's Sheep}\n   \\]\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times 20 \\text{ sheep} = 80 \\text{ sheep}\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times \\text{Charleston's Sheep}\n   \\]\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times 80 \\text{ sheep} = 160 \\text{ sheep}\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total Sheep} = \\text{Seattle's Sheep} + \\text{Charleston's Sheep} + \\text{Toulouse's Sheep}\n   \\]\n   \\[\n   \\text{Total Sheep} = 20 \\text{ sheep} + 80 \\text{ sheep} + 160 \\text{ sheep}\n   \\]\n   \\[\n   \\text{Total Sheep} = 260 \\text{ sheep}\n   \\]\n\n**Final answer:**\n\\boxed{260}"
+    },
+    "generate_s": 157.083110332489,
+    "time": "2026-12-10T16:08:53.621960+00:00"
+  },
+  {
+    "task": "gsm8k",
+    "mode": "budget",
+    "tag": "exact",
+    "budget": 128,
+    "model": "/runs/ckpt/20261210-091737_phase3_exact_cave/final",
+    "n_problems": 1319,
+    "samples": 4,
+    "pass_at_1": 0.5163002274450341,
+    "mean_tokens": 277.58756633813493,
+    "mean_filler": 0.11488647586783021,
+    "frac_over_budget": 0.9971569370735406,
+    "examples": {
+      "Janet": "1. **Total expenditure on ice cream**:\n   \\[\n   \\text{Ice cream cost} = \\$3.50\n   \\]\n\n2. **Total expenditure on movie tickets**:\n   \\[\n   \\text{Tickets cost each} = \\$7.50 \\text{ per person} \\times 2 = \\$15.00 \\text{ total}\n   \\]\n   \\[\n   \\text{Total movie tickets cost} = \\$15.00\n   \\]\n\n3. **Total expenditure on movie tickets**:\n   \\[\n   \\text{Movie tickets total cost} = \\$15.00\n   \\]\n\n4. **Total expenditure on bracelet**:\n   \\[\n   \\text{Bracelet cost} = \\$8.50\n   \\]\n\n5. **Total expenditure**:\n   \\[\n   \\text{Total expenditure} = \\text{Ice cream} + \\text{Movie tickets} + \\text{Bracelet}\n   \\]\n   \\[\n   \\text{Total expenditure} = \\$3.50 + \\$15.00 + \\$8.50 = \\$27.00\n   \\]\n\n6. **Subtract total expenditure from parents' money**:\n   \\[\n   \\text{Parents' money} = \\$40.00\n   \\]\n   \\[\n   \\text{Money left after purchases} = \\$40.00 - \\$27.00\n   \\]\n   \\[\n   \\text{Money left} = \\$13.00\n   \\]\n\n### Conclusion:\n\\boxed{13}",
+      "Toulouse": "1. **Seattle's sheep:**\n   \\[\n   \\text{Seattle's sheep} = 20 \\text{ sheep}\n   \\]\n\n2. **Charleston's sheep:**\n   \\[\n   \\text{Charleston's sheep} = 4 \\times \\text{Seattle's sheep}\n   \\]\n   \\[\n   \\text{Charleston's sheep} = 4 \\times 20 \\text{ sheep} = 80 \\text{ sheep}\n   \\]\n\n3. **Toulouse's sheep:**\n   \\[\n   \\text{Toulouse's sheep} = 2 \\times \\text{Charleston's sheep}\n   \\]\n   \\[\n   \\text{Toulouse's sheep} = 2 \\times 80 \\text{ sheep} = 160 \\text{ sheep}\n   \\]\n\n4. **Total sheep:**\n   \\[\n   \\text{Total sheep} = \\text{Seattle's sheep} + \\text{Charleston's sheep} + \\text{Toulouse's sheep}\n   \\]\n   \\[\n   \\text{Total sheep} = 20 \\text{ sheep} + 80 \\text{ sheep} + 160 \\text{ sheep}\n   \\]\n   \\[\n   \\text{Total sheep} = 260 \\text{ sheep}\n   \\]\n\n5. **Final answer:**\n   \\[\n   \\boxed{260}\n   \\]"
+    },
+    "generate_s": 156.4936807155609,
+    "time": "2026-12-10T16:11:30.115746+00:00"
+  },
+  {
+    "task": "gsm8k",
+    "mode": "budget",
+    "tag": "exact",
+    "budget": 256,
+    "model": "/runs/ckpt/20261210-091737_phase3_exact_cave/final",
+    "n_problems": 1319,
+    "samples": 4,
+    "pass_at_1": 0.5104245640636846,
+    "mean_tokens": 279.7272554965883,
+    "mean_filler": 0.11451669481221921,
+    "frac_over_budget": 0.5672858225928734,
+    "examples": {
+      "Janet": "1. **Total spent on ice cream**:\n   \\[\n   \\text{Ice cream cost} = \\$3.50\n   \\]\n\n2. **Total movie tickets cost**:\n   \\[\n   \\text{Tickets cost per person} = \\$7.50\n   \\]\n   \\[\n   \\text{Tickets cost for Janet and her younger sister} = 2 \\times \\$7.50 = \\$15.00\n   \\]\n\n3. **Total spent on movie tickets**:\n   \\[\n   \\text{Total movie tickets cost} = \\$15.00\n   \\]\n\n4. **Total cost of ice cream, movie tickets, and bracelet**:\n   \\[\n   \\text{Total cost} = \\$3.50 + \\$15.00 + \\$8.50\n   \\]\n   \\[\n   \\text{Total cost} = \\$27.00\n   \\]\n\n5. **Total money Janet had initially**:\n   \\[\n   \\text{Initial money} = \\$40.00\n   \\]\n\n6. **Final amount left after purchases**:\n   \\[\n   \\text{Final money left} = \\$40.00 - \\$27.00\n   \\]\n   \\[\n   \\text{Final money left} = \\$13.00\n   \\]\n\n### Conclusion:\n\\[\n\\boxed{13}\n\\]",
+      "Toulouse": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's Sheep} = 20 \\text{ sheep}\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times \\text{Seattle's Sheep}\n   \\]\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times 20 \\text{ sheep}\n   \\]\n   \\[\n   \\text{Charleston's Sheep} = 80 \\text{ sheep}\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times \\text{Charleston's Sheep}\n   \\]\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times 80 \\text{ sheep}\n   \\]\n   \\[\n   \\text{Toulouse's Sheep} = 160 \\text{ sheep}\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total Sheep} = \\text{Seattle's Sheep} + \\text{Charleston's Sheep} + \\text{Toulouse's Sheep}\n   \\]\n   \\[\n   \\text{Total Sheep} = 20 \\text{ sheep} + 80 \\text{ sheep} + 160 \\text{ sheep}\n   \\]\n   \\[\n   \\text{Total Sheep} = 260 \\text{ sheep}\n   \\]\n\n**Final answer:**\n\\boxed{260}"
+    },
+    "generate_s": 158.54161596298218,
+    "time": "2026-12-10T16:14:08.657457+00:00"
+  },
+  {
+    "task": "gsm8k",
+    "mode": "budget",
+    "tag": "exact",
+    "budget": 512,
+    "model": "/runs/ckpt/20261210-091737_phase3_exact_cave/final",
+    "n_problems": 1319,
+    "samples": 4,
+    "pass_at_1": 0.5187642153146323,
+    "mean_tokens": 281.0153525398029,
+    "mean_filler": 0.11525267164167656,
+    "frac_over_budget": 0.01061410159211524,
+    "examples": {
+      "Janet": "1. **Total Spending**:\n   - Ice cream: $3.50\n   - Movie tickets for herself and her younger sister: $7.50 each, so \\(2 \\times 7.50 = 15.00\\) dollars\n   - Bracelet: $8.50\n\n   **Total Spending Calculation**:\n   \\[\n   \\text{Total Spending} = 3.50 + 15.00 + 8.50 = 27.00 \\text{ dollars}\n   \\]\n\n2. **Money Available**:\n   Janet's parents gave her $40.\n\n3. **Calculating Remaining Money**:\n   \\[\n   \\text{Remaining Money} = 40.00 - 27.00\n   \\]\n\n   \\[\n   \\text{Remaining Money} = 13.00 \\text{ dollars}\n   \\]\n\n**Final Answer**:\n\\boxed{13.00}",
+      "Toulouse": "1. **Seattle's Sheep:**\n   \\[\n   \\text{Seattle's Sheep} = 20\n   \\]\n\n2. **Charleston's Sheep:**\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times \\text{Seattle's Sheep}\n   \\]\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep:**\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times \\text{Charleston's Sheep}\n   \\]\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep:**\n   \\[\n   \\text{Total Sheep} = \\text{Toulouse's Sheep} + \\text{Charleston's Sheep} + \\text{Seattle's Sheep}\n   \\]\n   \\[\n   \\text{Total Sheep} = 160 + 80 + 20\n   \\]\n   \\[\n   \\text{Total Sheep} = 260\n   \\]\n\n**Final answer:**\n\\boxed{260}"
+    },
+    "generate_s": 159.34763932228088,
+    "time": "2026-12-10T16:16:48.005186+00:00"
+  },
+  {
+    "task": "math500",
+    "mode": "budget",
+    "tag": "exact",
+    "budget": 64,
+    "model": "/runs/ckpt/20261210-091737_phase3_exact_cave/final",
+    "n_problems": 500,
+    "samples": 4,
+    "pass_at_1": 0.291,
+    "mean_tokens": 393.025,
+    "mean_filler": 0.28842291291502953,
+    "frac_over_budget": 1.0,
+    "examples": {},
+    "generate_s": 94.64802861213684,
+    "time": "2026-12-10T16:18:24.729970+00:00"
+  },
+  {
+    "task": "math500",
+    "mode": "budget",
+    "tag": "exact",
+    "budget": 128,
+    "model": "/runs/ckpt/20261210-091737_phase3_exact_cave/final",
+    "n_problems": 500,
+    "samples": 4,
+    "pass_at_1": 0.2875,
+    "mean_tokens": 403.2195,
+    "mean_filler": 0.29137667773334225,
+    "frac_over_budget": 0.9955,
+    "examples": {},
+    "generate_s": 94.52339315414429,
+    "time": "2026-12-10T16:19:59.253456+00:00"
+  },
+  {
+    "task": "math500",
+    "mode": "budget",
+    "tag": "exact",
+    "budget": 256,
+    "model": "/runs/ckpt/20261210-091737_phase3_exact_cave/final",
+    "n_problems": 500,
+    "samples": 4,
+    "pass_at_1": 0.28,
+    "mean_tokens": 396.035,
+    "mean_filler": 0.2903296833616277,
+    "frac_over_budget": 0.831,
+    "examples": {},
+    "generate_s": 93.39001798629761,
+    "time": "2026-12-10T16:21:32.643584+00:00"
+  },
+  {
+    "task": "math500",
+    "mode": "budget",
+    "tag": "exact",
+    "budget": 512,
+    "model": "/runs/ckpt/20261210-091737_phase3_exact_cave/final",
+    "n_problems": 500,
+    "samples": 4,
+    "pass_at_1": 0.2825,
+    "mean_tokens": 400.9285,
+    "mean_filler": 0.29146723569619276,
+    "frac_over_budget": 0.2025,
+    "examples": {},
+    "generate_s": 94.51731181144714,
+    "time": "2026-12-10T16:23:07.160995+00:00"
+  }
+]

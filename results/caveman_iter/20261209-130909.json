@@ -1,0 +1,1656 @@
+{
+  "variants": {
+    "v0_normal": [
+      null,
+      false,
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v4_fewshot_rules": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      true,
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v11_tight3_shots": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      [
+        [
+          "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"
+        ],
+        [
+          "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"
+        ],
+        [
+          "Ann has 3 times as many stamps as Ben. Ben has twice as many stamps as Cal. Cal has 5 stamps. How many stamps do they have in total?",
+          "Cal 5. Ben 2*5 = 10. Ann 3*10 = 30. Total 5+10+30 = 45. \\boxed{45}"
+        ]
+      ],
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v15_tight3_other": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      [
+        [
+          "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "April 48. May 48/2 = 24. Total 48+24 = 72. \\boxed{72}"
+        ],
+        [
+          "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "Per min 12/60 = 0.2. 50 min 50*0.2 = 10. \\boxed{10}"
+        ],
+        [
+          "A store sells pens for $3 each. Mia buys 8 pens and pays with a $50 bill. How much change does she get?",
+          "Pens 8*3 = 24. Change 50-24 = 26. \\boxed{26}"
+        ]
+      ],
+      "Put the final answer in \\boxed{}.",
+      ""
+    ]
+  },
+  "log": [
+    {
+      "variant": "v0_normal",
+      "question": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning an",
+      "correct": false,
+      "tokens": 187,
+      "filler": 0.45217391304347826,
+      "output": "To determine how much Janet makes at the farmers' market every day, we need to calculate the total number of eggs she has and then multiply that by the price per egg.\n\nFirst, let's calculate the total number of eggs Janet has:\n- She has 16 eggs from her ducks.\n- She eats 3 eggs for breakfast every day.\n- She bakes 4 muffins for her friends every day.\n- She sells the remaining eggs at the farmers' market.\n\nThe total number of eggs she has is:\n\\[ 16 + 3 + 4 = 23 \\]\n\nNext, we need to determine the price per egg. Janet sells the eggs at $2 per fresh egg.\n\nThe total revenue from selling the eggs is:\n\\[ 23 \\times 2 = 46 \\]\n\nTherefore, Janet makes \\(\\boxed{46}\\) dollars every day at the farmers' market."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bol",
+      "correct": true,
+      "tokens": 146,
+      "filler": 0.49382716049382713,
+      "output": "To determine the total number of bolts needed, we need to calculate the amount of blue and white fiber required and then sum them up.\n\n1. **Blue Fiber:**\n   - It takes 2 bolts of blue fiber.\n\n2. **White Fiber:**\n   - It takes half the amount of blue fiber, which is \\( \\frac{2}{2} = 1 \\) bolt of white fiber.\n\n3. **Total Bolts:**\n   - The total number of bolts needed is the sum of the blue and white fibers.\n   - Therefore, the total number of bolts is \\( 2 + 1 = 3 \\).\n\nSo, the total number of bolts required is \\(\\boxed{3}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts",
+      "correct": true,
+      "tokens": 338,
+      "filler": 0.5454545454545454,
+      "output": "To determine the profit Josh made, we need to follow these steps:\n\n1. **Calculate the total cost of the house:**\n   - The house cost $80,000.\n   - Josh also put in $50,000 in repairs.\n   - Therefore, the total cost of the house is:\n     \\[\n     80,000 + 50,000 = 130,000\n     \\]\n\n2. **Determine the increase in value:**\n   - The value of the house increased by 150% after the repairs.\n   - To find the increase in value, we calculate 150% of the original cost:\n     \\[\n     150\\% \\times 80,000 = 1.5 \\times 80,000 = 120,000\n     \\]\n\n3. **Calculate the new value of the house:**\n   - The new value of the house is the original cost plus the increase in value:\n     \\[\n     80,000 + 120,000 = 200,000\n     \\]\n\n4. **Determine the profit:**\n   - The profit is the new value of the house minus the total cost of the house:\n     \\[\n     200,000 - 130,000 = 70,000\n     \\]\n\nTherefore, the profit Josh made is \\(\\boxed{70,000}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  ",
+      "correct": true,
+      "tokens": 219,
+      "filler": 0.44,
+      "output": "To determine the total number of meters James runs in a week, we need to follow these steps:\n\n1. **Calculate the total number of sprints James runs in a week:**\n   - James runs 3 sprints each time.\n   - He runs this 3 times a week.\n\n   Therefore, the total number of sprints in a week is:\n   \\[\n   3 \\text{ sprints/time} \\times 3 \\text{ times/week} = 9 \\text{ sprints/week}\n   \\]\n\n2. **Calculate the total distance James runs in a week:**\n   - Each sprint is 60 meters.\n   - He runs 9 sprints in a week.\n\n   Therefore, the total distance he runs in a week is:\n   \\[\n   9 \\text{ sprints} \\times 60 \\text{ meters/sprint} = 540 \\text{ meters}\n   \\]\n\nThus, the total distance James runs in a week is \\(\\boxed{540}\\) meters."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, co",
+      "correct": false,
+      "tokens": 314,
+      "filler": 0.48214285714285715,
+      "output": "To determine the total amount of feed Wendi needs to give her chickens in the final meal of the day, we need to calculate the total amount of feed given to all the chickens over the course of the day.\n\nFirst, let's calculate the amount of feed given in the morning:\n- Wendi gives each chicken 15 cups of feed in the morning.\n- There are 20 chickens.\n- Therefore, the total feed given in the morning is:\n  \\[\n  15 \\text{ cups/chicken} \\times 20 \\text{ chickens} = 300 \\text{ cups}\n  \\]\n\nNext, let's calculate the amount of feed given in the afternoon:\n- Wendi gives each chicken another 25 cups of feed in the afternoon.\n- There are 20 chickens.\n- Therefore, the total feed given in the afternoon is:\n  \\[\n  25 \\text{ cups/chicken} \\times 20 \\text{ chickens} = 500 \\text{ cups}\n  \\]\n\nNow, we sum the amounts of feed given in the morning and the afternoon to find the total amount of feed given in the final meal of the day:\n\\[\n300 \\text{ cups} + 500 \\text{ cups} = 800 \\text{ cups}\n\\]\n\nThus, the total amount of feed Wendi needs to give her chickens in the final meal of the day is \\(\\boxed{800}\\) cups."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5",
+      "correct": false,
+      "tokens": 208,
+      "filler": 0.5757575757575758,
+      "output": "To determine how much Kylar needs to pay for 16 glasses, we need to calculate the total cost based on the given prices and the number of glasses he wants to buy.\n\nFirst, let's calculate the cost of the glasses at the regular price:\n- One glass costs $5.\n- Therefore, 16 glasses at $5 each would be:\n  \\[\n  16 \\times 5 = 80 \\text{ dollars}\n  \\]\n\nNext, we need to calculate the cost of the glasses at the reduced price. The reduced price is 60% of the regular price. So, we calculate:\n\\[\n0.60 \\times 5 = 3 \\text{ dollars per glass}\n\\]\n\nNow, we calculate the total cost for 16 glasses at the reduced price:\n\\[\n16 \\times 3 = 48 \\text{ dollars}\n\\]\n\nThus, Kylar needs to pay:\n\\[\n\\boxed{48}\n\\]"
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 238,
+      "filler": 0.6134453781512605,
+      "output": "To determine the total number of sheep that Toulouse, Charleston, and Seattle have together, we need to follow these steps:\n\n1. **Calculate the number of sheep in Seattle:**\n   - Seattle has 20 sheep.\n\n2. **Calculate the number of sheep in Charleston:**\n   - Charleston has 4 times as many sheep as Seattle.\n   - Therefore, the number of sheep in Charleston is \\( 4 \\times 20 = 80 \\).\n\n3. **Calculate the number of sheep in Toulouse:**\n   - Toulouse has twice as many sheep as Charleston.\n   - Therefore, the number of sheep in Toulouse is \\( 2 \\times 80 = 160 \\).\n\n4. **Calculate the total number of sheep:**\n   - The total number of sheep is the sum of the sheep in Seattle, Charleston, and Toulouse.\n   - Therefore, the total number of sheep is \\( 20 + 80 + 160 = 260 \\).\n\nThus, the total number of sheep that Toulouse, Charleston, and Seattle have together is \\(\\boxed{260}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 4",
+      "correct": false,
+      "tokens": 255,
+      "filler": 0.3949579831932773,
+      "output": "To determine the total time it takes for Carla to download the file, we need to break down the problem into manageable parts and calculate the time for each segment of the download.\n\n1. **Normal Download Time:**\n   - Carla can download 2 GB/minute.\n   - The file size is 200 GB.\n   - The time required to download the file at the normal speed is:\n     \\[\n     \\frac{200 \\text{ GB}}{2 \\text{ GB/minute}} = 100 \\text{ minutes}\n     \\]\n\n2. **Windows Restart Time:**\n   - Windows forces a restart to install updates, which takes 20 minutes.\n\n3. **Total Download Time:**\n   - The total time for the normal download is 100 minutes.\n   - The restart time is 20 minutes.\n   - Therefore, the total time required for the entire download is:\n     \\[\n     100 \\text{ minutes} + 20 \\text{ minutes} = 120 \\text{ minutes}\n     \\]\n\nThus, the total time it takes for Carla to download the file is \\(\\boxed{120 \\text{ minutes}}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "John drives for 3 hours at a speed of 60 mph and then turns around because he re",
+      "correct": false,
+      "tokens": 442,
+      "filler": 0.32867132867132864,
+      "output": "To determine how far John is from home at the end of the 4 hours, we need to calculate the total distance he travels and subtract it from his starting point.\n\nFirst, let's calculate the distance John travels in the first 3 hours:\n- Speed: 60 mph\n- Time: 3 hours\n\nDistance = Speed \u00d7 Time\n\\[ \\text{Distance}_1 = 60 \\, \\text{mph} \\times 3 \\, \\text{hours} = 180 \\, \\text{miles} \\]\n\nNext, John spends 2 hours in standstill traffic, so he doesn't travel during this time.\n\nNow, let's calculate the distance John travels in the next half-hour at 30 mph:\n- Speed: 30 mph\n- Time: 0.5 hours\n\nDistance = Speed \u00d7 Time\n\\[ \\text{Distance}_2 = 30 \\, \\text{mph} \\times 0.5 \\, \\text{hours} = 15 \\, \\text{miles} \\]\n\nFinally, John travels the remaining 2 hours at 80 mph:\n- Speed: 80 mph\n- Time: 2 hours\n\nDistance = Speed \u00d7 Time\n\\[ \\text{Distance}_3 = 80 \\, \\text{mph} \\times 2 \\, \\text{hours} = 160 \\, \\text{miles} \\]\n\nNow, we sum the distances traveled in all three segments:\n\\[ \\text{Total Distance} = \\text{Distance}_1 + \\text{Distance}_2 + \\text{Distance}_3 \\]\n\\[ \\text{Total Distance} = 180 \\, \\text{miles} + 15 \\, \\text{miles} + 160 \\, \\text{miles} \\]\n\\[ \\text{Total Distance} = 355 \\, \\text{miles} \\]\n\nJohn ends up 355 miles from home. Therefore, the answer is:\n\\[ \\boxed{355} \\]"
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Eliza's rate per hour for the first 40 hours she works each week is $10. She als",
+      "correct": false,
+      "tokens": 252,
+      "filler": 0.36792452830188677,
+      "output": "To determine Eliza's earnings for the week, we need to calculate her earnings based on her regular hours and her overtime hours. Let's break it down step by step:\n\n1. **Calculate the earnings from regular hours:**\n   - Eliza works for 40 hours at a rate of $10 per hour.\n   - Earnings from regular hours = \\( 40 \\times 10 = 400 \\) dollars.\n\n2. **Calculate the earnings from overtime hours:**\n   - Eliza works for 45 hours at an overtime rate of 1.2 times her regular hourly rate.\n   - Overtime rate = \\( 10 \\times 1.2 = 12 \\) dollars per hour.\n   - Earnings from overtime hours = \\( 45 \\times 12 = 540 \\) dollars.\n\n3. **Calculate the total earnings:**\n   - Total earnings = Earnings from regular hours + Earnings from overtime hours\n   - Total earnings = \\( 400 + 540 = 940 \\) dollars.\n\nTherefore, Eliza's total earnings for the week are \\(\\boxed{940}\\) dollars."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "A new program had 60 downloads in the first month. The number of downloads in th",
+      "correct": true,
+      "tokens": 259,
+      "filler": 0.5,
+      "output": "To determine the total number of downloads over the three months, we need to calculate the downloads for each month and then sum them up.\n\n1. **First month:**\n   - The program had 60 downloads.\n\n2. **Second month:**\n   - The number of downloads in the second month was three times the downloads in the first month.\n   - Therefore, the downloads in the second month = \\( 3 \\times 60 = 180 \\).\n\n3. **Third month:**\n   - The downloads in the third month were reduced by 30% from the downloads in the second month.\n   - Therefore, the downloads in the third month = \\( 180 - (0.30 \\times 180) = 180 - 54 = 126 \\).\n\n4. **Total downloads over the three months:**\n   - The total number of downloads over the three months = Downloads in the first month + Downloads in the second month + Downloads in the third month.\n   - Total = \\( 60 + 180 + 126 = 366 \\).\n\nThus, the total number of downloads over the three months is \\(\\boxed{366}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Toula went to the bakery and bought various types of pastries. She bought 3 doze",
+      "correct": false,
+      "tokens": 294,
+      "filler": 0.45161290322580644,
+      "output": "To determine the total cost, we need to calculate the cost of each type of pastry and then sum them up.\n\nFirst, let's calculate the cost of the donuts:\n- Toula bought 3 dozen donuts.\n- Each dozen donuts cost $68.\n- Therefore, the total cost for the donuts is:\n  \\[\n  3 \\times 68 = 204 \\text{ dollars}\n  \\]\n\nNext, let's calculate the cost of the mini cupcakes:\n- Toula bought 2 dozen mini cupcakes.\n- Each dozen mini cupcakes cost $80.\n- Therefore, the total cost for the mini cupcakes is:\n  \\[\n  2 \\times 80 = 160 \\text{ dollars}\n  \\]\n\nThen, let's calculate the cost of the mini cheesecakes:\n- Toula bought 6 dozen mini cheesecakes.\n- Each dozen mini cheesecakes cost $55.\n- Therefore, the total cost for the mini cheesecakes is:\n  \\[\n  6 \\times 55 = 330 \\text{ dollars}\n  \\]\n\nNow, we sum the costs of all the pastries to find the total cost:\n\\[\n204 + 160 + 330 = 704 \\text{ dollars}\n\\]\n\nThus, the total cost is \\(\\boxed{704}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Carlos is planting a lemon tree. The tree will cost $90 to plant. Each year it w",
+      "correct": false,
+      "tokens": 512,
+      "filler": 0.45,
+      "output": "To determine how many years it will take for Carlos to start earning money on the lemon tree, we need to calculate the net profit from the tree over time. Let's break it down step by step:\n\n1. **Initial Cost**: The tree costs $90 to plant.\n2. **Annual Growth**: The tree grows 7 lemons each year, and each lemon sells for $1.5. Therefore, the net profit from each lemon is:\n   \\[\n   1.5 - 0.03 = 1.47 \\text{ dollars per lemon}\n   \\]\n   Over 7 lemons, the total net profit is:\n   \\[\n   7 \\times 1.47 = 10.29 \\text{ dollars}\n   \\]\n3. **Cost of Watering and Feeding**: The tree costs $3 per year to water and feed. Over 7 years, the total cost is:\n   \\[\n   7 \\times 3 = 21 \\text{ dollars}\n   \\]\n4. **Net Profit Calculation**: The net profit after accounting for the initial cost and the cost of watering and feeding is:\n   \\[\n   10.29 - 21 = -10.71 \\text{ dollars}\n   \\]\n   This means that after 7 years, the tree still results in a net loss of $10.71. To start earning money, the tree needs to make a profit. Therefore, we need to find out how many years it will take for the net profit to become positive.\n\n   Let \\( n \\) be the number of years. The net profit after \\( n \\) years is:\n   \\[\n   10.29 - 21n\n   \\]\n   We need this net profit to be positive:\n   \\[\n   10.29 - 21n > 0\n   \\]\n   Solving for \\( n \\):\n   \\[\n   10.29 > 21n\n   \\]\n   \\[\n   n < \\frac{10.29}{21}\n   \\]\n   \\[\n   n < 0.49\n   \\]\n   Since \\( n \\) must be a whole number (you can't have a fraction of a year), we round up to the next whole number. Therefore, \\( n = 1 \\).\n\nSo, it will"
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Melanie is a door-to-door saleswoman. She sold a third of her vacuum cleaners at",
+      "correct": false,
+      "tokens": 357,
+      "filler": 0.375,
+      "output": "To determine how many vacuum cleaners Melanie started with, we need to work backwards through the transactions she made. Let's denote the total number of vacuum cleaners Melanie started with as \\( x \\).\n\n1. Melanie sold a third of her vacuum cleaners at the green house:\n   \\[\n   \\frac{x}{3}\n   \\]\n\n2. She sold 2 more vacuum cleaners at the red house:\n   \\[\n   \\frac{x}{3} + 2\n   \\]\n\n3. She sold half of what was left at the orange house:\n   \\[\n   \\frac{1}{2} \\left( \\frac{x}{3} + 2 \\right) = \\frac{x}{6} + 1\n   \\]\n\nAfter these transactions, Melanie has 5 vacuum cleaners left. Therefore, we can set up the following equation:\n\\[\n\\frac{x}{3} + 2 + \\left( \\frac{x}{6} + 1 \\right) = 5\n\\]\n\nFirst, let's simplify the left side of the equation:\n\\[\n\\frac{x}{3} + \\frac{x}{6} + 3 = 5\n\\]\n\nTo combine the fractions, we need a common denominator, which is 6:\n\\[\n\\frac{2x}{6} + \\frac{x}{6} + 3 = 5\n\\]\n\\[\n\\frac{3x}{6} + 3 = 5\n\\]\n\\[\n\\frac{3x}{6} = 2\n\\]\n\\[\n\\frac{x}{2} = 2\n\\]\n\\[\nx = 4\n\\]\n\nThus, Melanie started with \\(\\boxed{4}\\) vacuum cleaners."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "In a dance class of 20 students, 20% enrolled in contemporary dance, 25% of the ",
+      "correct": true,
+      "tokens": 378,
+      "filler": 0.46107784431137727,
+      "output": "To determine the percentage of the entire students enrolled in hip-hop dance, we need to follow these steps:\n\n1. **Calculate the number of students enrolled in contemporary dance:**\n   - There are 20 students in the dance class.\n   - 20% of these students are enrolled in contemporary dance.\n   \\[\n   \\text{Number of students in contemporary dance} = 0.20 \\times 20 = 4\n   \\]\n\n2. **Calculate the number of students remaining after those enrolled in contemporary dance:**\n   \\[\n   \\text{Remaining students after contemporary dance} = 20 - 4 = 16\n   \\]\n\n3. **Calculate the number of students enrolled in jazz dance:**\n   - 25% of the remaining students are enrolled in jazz dance.\n   \\[\n   \\text{Number of students in jazz dance} = 0.25 \\times 16 = 4\n   \\]\n\n4. **Calculate the number of students remaining after those enrolled in jazz dance:**\n   \\[\n   \\text{Remaining students after jazz dance} = 16 - 4 = 12\n   \\]\n\n5. **Calculate the number of students enrolled in hip-hop dance:**\n   - The rest of the students are enrolled in hip-hop dance.\n   \\[\n   \\text{Number of students in hip-hop dance} = 12\n   \\]\n\n6. **Calculate the percentage of the entire students enrolled in hip-hop dance:**\n   \\[\n   \\text{Percentage of students in hip-hop dance} = \\frac{12}{20} \\times 100 = 60\\%\n   \\]\n\nTherefore, the percentage of the entire students enrolled in hip-hop dance is \\(\\boxed{60}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "A merchant wants to make a choice of purchase between 2 purchase plans: jewelry ",
+      "correct": false,
+      "tokens": 248,
+      "filler": 0.4225352112676056,
+      "output": "To determine the profit the merchant would make by choosing between the jewelry and electronic gadgets, we need to calculate the expected profit for each option and then compare them.\n\n**Jewelry:**\n- Initial cost: $5,000\n- Market price: $5,000 + (2.5% of $5,000) = $5,000 + $125 = $5,125\n- Profit: $5,125 - $5,000 = $125\n\n**Electronic Gadgets:**\n- Initial cost: $8,000\n- Market price: $8,000 + (1.2% of $8,000) = $8,000 + $96 = $8,096\n- Profit: $8,096 - $8,000 = $96\n\nNow, we compare the profits:\n- Jewelry profit: $125\n- Electronic gadgets profit: $96\n\nThe merchant would make a profit of $96 by choosing the electronic gadgets.\n\nTherefore, the answer is \\boxed{96}."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Two trains leave San Rafael at the same time. They begin traveling westward, bot",
+      "correct": false,
+      "tokens": 411,
+      "filler": 0.46153846153846156,
+      "output": "To determine the distance covered by each train in the two days, we need to calculate the distance each train travels in the first day and then in the second day.\n\nFirst, let's calculate the distance covered by the first train:\n- The first train leaves San Rafael at the same time as the second train.\n- Both trains travel for 80 miles each day.\n\nThe distance covered by the first train in the first day is:\n\\[ 80 \\text{ miles/day} \\times 1 \\text{ day} = 80 \\text{ miles} \\]\n\nThe distance covered by the first train in the second day is:\n\\[ 80 \\text{ miles/day} \\times 1 \\text{ day} = 80 \\text{ miles} \\]\n\nNext, let's calculate the distance covered by the second train:\n- The second train leaves San Rafael at the same time as the first train.\n- Both trains travel for 150 miles each day.\n\nThe distance covered by the second train in the first day is:\n\\[ 150 \\text{ miles/day} \\times 1 \\text{ day} = 150 \\text{ miles} \\]\n\nThe distance covered by the second train in the second day is:\n\\[ 150 \\text{ miles/day} \\times 1 \\text{ day} = 150 \\text{ miles} \\]\n\nTherefore, the distance covered by the first train in the two days is \\(80 \\text{ miles} + 150 \\text{ miles} = 230 \\text{ miles}\\).\n\nThe distance covered by the second train in the two days is \\(150 \\text{ miles} + 150 \\text{ miles} = 300 \\text{ miles}\\).\n\nThe final answer is:\n\\[\n\\boxed{230 \\text{ miles} \\text{ and } 300 \\text{ miles}}\n\\]"
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Jill gets paid $20 per hour to teach and $30 to be a cheerleading coach. If she ",
+      "correct": true,
+      "tokens": 396,
+      "filler": 0.33121019108280253,
+      "output": "To determine Jill's annual salary, we need to calculate her earnings from both her teaching and coaching positions and then sum them up.\n\nFirst, let's calculate her earnings from teaching:\n- Jill works 35 hours as a teacher per week.\n- She works 50 weeks a year.\n- Therefore, her total hours of teaching in a year are:\n  \\[\n  35 \\text{ hours/week} \\times 50 \\text{ weeks/year} = 1750 \\text{ hours/year}\n  \\]\n\n- She earns $20 per hour for teaching.\n- Her total earnings from teaching in a year are:\n  \\[\n  1750 \\text{ hours} \\times 20 \\text{ dollars/hour} = 35000 \\text{ dollars}\n  \\]\n\nNext, let's calculate her earnings from coaching:\n- Jill works 15 hours as a coach per week.\n- She works 50 weeks a year.\n- Therefore, her total hours of coaching in a year are:\n  \\[\n  15 \\text{ hours/week} \\times 50 \\text{ weeks/year} = 750 \\text{ hours/year}\n  \\]\n\n- She earns $30 per hour for coaching.\n- Her total earnings from coaching in a year are:\n  \\[\n  750 \\text{ hours} \\times 30 \\text{ dollars/hour} = 22500 \\text{ dollars}\n  \\]\n\nNow, we sum her earnings from both teaching and coaching to find her total annual salary:\n\\[\n35000 \\text{ dollars} + 22500 \\text{ dollars} = 57500 \\text{ dollars}\n\\]\n\nTherefore, Jill's annual salary is \\(\\boxed{57500}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Claire makes a 3 egg omelet every morning for breakfast.  How many dozens of egg",
+      "correct": true,
+      "tokens": 240,
+      "filler": 0.4745762711864407,
+      "output": "To determine how many dozens of eggs Claire will eat in 4 weeks, we need to follow these steps:\n\n1. **Calculate the number of eggs Claire eats in one day:**\n   - Claire makes 3 eggs for breakfast every morning.\n   - Therefore, in one day, she eats \\(3\\) eggs.\n\n2. **Calculate the number of eggs Claire eats in one week:**\n   - There are 7 days in a week.\n   - So, in one week, she eats \\(3 \\times 7 = 21\\) eggs.\n\n3. **Calculate the number of eggs Claire eats in 4 weeks:**\n   - In 4 weeks, she eats \\(21 \\times 4 = 84\\) eggs.\n\n4. **Convert the total number of eggs to dozens:**\n   - There are 12 eggs in a dozen.\n   - To find out how many dozens she eats, we divide the total number of eggs by 12:\n     \\[\n     \\frac{84}{12} = 7\n     \\]\n\nTherefore, Claire will eat \\(\\boxed{7}\\) dozens of eggs in 4 weeks."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Marissa is hiking a 12-mile trail. She took 1 hour to walk the first 4 miles, th",
+      "correct": false,
+      "tokens": 296,
+      "filler": 0.4225352112676056,
+      "output": "To determine the speed Marissa needs to walk the remaining distance, we first need to calculate the total time she spent hiking and then use that to find the required speed.\n\n1. **Calculate the total time spent hiking:**\n   - She took 1 hour to walk the first 4 miles.\n   - She took another hour to walk the next 2 miles.\n   - Therefore, the total time spent hiking is \\(1 + 1 = 2\\) hours.\n\n2. **Calculate the total distance remaining:**\n   - The total distance of the trail is 12 miles.\n   - The distance already walked is \\(4 + 2 = 6\\) miles.\n   - Therefore, the distance remaining is \\(12 - 6 = 6\\) miles.\n\n3. **Calculate the required speed:**\n   - The average speed is given as 4 miles per hour.\n   - To find the required speed, we use the formula:\n     \\[\n     \\text{Required speed} = \\frac{\\text{Total distance}}{\\text{Total time}}\n     \\]\n   - Substituting the values we have:\n     \\[\n     \\text{Required speed} = \\frac{6 \\text{ miles}}{2 \\text{ hours}} = 3 \\text{ miles per hour}\n     \\]\n\nTherefore, Marissa needs to walk the remaining distance at a speed of \\(\\boxed{3}\\) miles per hour."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "I have 10 liters of orange drink that are two-thirds water and I wish to add it ",
+      "correct": false,
+      "tokens": 417,
+      "filler": 0.4858757062146893,
+      "output": "To determine the amount of water in the remaining 24 liters of orange drink after the spill, we need to follow these steps:\n\n1. **Calculate the initial amount of water in the orange drink:**\n   - The orange drink contains two-thirds water.\n   - The total volume of the orange drink is 10 liters.\n   - Therefore, the amount of water in the orange drink is:\n     \\[\n     \\frac{2}{3} \\times 10 = \\frac{20}{3} \\text{ liters}\n     \\]\n\n2. **Calculate the amount of water in the pineapple drink:**\n   - The pineapple drink contains three-fifths water.\n   - The total volume of the pineapple drink is 15 liters.\n   - Therefore, the amount of water in the pineapple drink is:\n     \\[\n     \\frac{3}{5} \\times 15 = 9 \\text{ liters}\n     \\]\n\n3. **Calculate the total amount of water in the initial mixture:**\n   - The total amount of water in the initial mixture is the sum of the water in the orange drink and the water in the pineapple drink:\n     \\[\n     \\frac{20}{3} + 9 = \\frac{20}{3} + \\frac{27}{3} = \\frac{47}{3} \\text{ liters}\n     \\]\n\n4. **Calculate the amount of water after the spill:**\n   - The spill of one liter of the orange drink means we lose 1 liter of water.\n   - Therefore, the amount of water in the remaining 24 liters is:\n     \\[\n     \\frac{47}{3} - 1 = \\frac{47}{3} - \\frac{3}{3} = \\frac{44}{3} \\text{ liters}\n     \\]\n\nThus, the amount of water in the remaining 24 liters is \\(\\boxed{\\frac{44}{3}}\\) liters."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Raymond and Samantha are cousins. Raymond was born 6 years before Samantha. Raym",
+      "correct": false,
+      "tokens": 136,
+      "filler": 0.3582089552238806,
+      "output": "To determine how many years ago Raymond's son was born, we need to follow these steps:\n\n1. **Determine the age of Raymond's son:**\n   - Raymond was born 6 years before Samantha.\n   - Samantha is now 31 years old.\n   - Therefore, Raymond's son was born \\( 31 - 6 = 25 \\) years old.\n\n2. **Calculate the age difference between Raymond and his son:**\n   - Raymond's son is 25 years old.\n   - Raymond's son was born 25 years ago.\n\nThus, Raymond's son was born \\(\\boxed{25}\\) years ago."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Billy sells DVDs. He has 8 customers on Tuesday. His first 3 customers buy one D",
+      "correct": true,
+      "tokens": 192,
+      "filler": 0.45263157894736844,
+      "output": "To determine the total number of DVDs Billy sold on Tuesday, we need to calculate the number of DVDs sold to each group of customers and then sum them up.\n\n1. **First 3 customers:**\n   - Each of these customers buys one DVD.\n   - Total for these customers: \\(3 \\times 1 = 3\\) DVDs.\n\n2. **Next 2 customers:**\n   - Each of these customers buys two DVDs.\n   - Total for these customers: \\(2 \\times 2 = 4\\) DVDs.\n\n3. **Last 3 customers:**\n   - Each of these customers buys no DVDs.\n   - Total for these customers: \\(3 \\times 0 = 0\\) DVDs.\n\nNow, we sum the total number of DVDs sold to all customers:\n\\[3 + 4 + 0 = 7\\]\n\nTherefore, the total number of DVDs Billy sold on Tuesday is \\(\\boxed{7}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "A candle melts by 2 centimeters every hour that it burns. How many centimeters s",
+      "correct": false,
+      "tokens": 267,
+      "filler": 0.5,
+      "output": "To determine how many centimeters shorter a candle will be after burning from 1:00 PM to 5:00 PM, we need to calculate the total melting of the candle over that period.\n\nFirst, let's determine the total time the candle burns:\n- From 1:00 PM to 5:00 PM is 4 hours.\n\nNext, we calculate the total melting of the candle over this 4-hour period. The candle melts by 2 centimeters every hour. Therefore, the total melting in 4 hours is:\n\\[\n2 \\text{ cm/hour} \\times 4 \\text{ hours} = 8 \\text{ cm}\n\\]\n\nNow, we need to find out how much shorter the candle will be after melting for 8 centimeters. The original length of the candle is not specified, but we can assume it is 100 centimeters (a common length for a candle). Therefore, the new length of the candle after melting is:\n\\[\n100 \\text{ cm} - 8 \\text{ cm} = 92 \\text{ cm}\n\\]\n\nThus, the candle will be \\boxed{92} centimeters shorter after burning from 1:00 PM to 5:00 PM."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Kyle bought last year's best-selling book for $19.50. This is with a 25% discoun",
+      "correct": false,
+      "tokens": 296,
+      "filler": 0.4777777777777778,
+      "output": "To determine the original price of the book, we need to follow these steps:\n\n1. **Calculate the discounted price:**\n   - The book was originally priced at $19.50.\n   - It received a 25% discount.\n   - To find the discounted price, we calculate 25% of $19.50 and subtract it from the original price.\n\n   \\[\n   \\text{Discounted Price} = \\text{Original Price} - (\\text{Original Price} \\times \\text{Discount Percentage})\n   \\]\n\n   \\[\n   \\text{Discounted Price} = 19.50 - (19.50 \\times 0.25)\n   \\]\n\n2. **Perform the multiplication:**\n\n   \\[\n   19.50 \\times 0.25 = 4.875\n   \\]\n\n3. **Subtract the discount from the original price:**\n\n   \\[\n   \\text{Discounted Price} = 19.50 - 4.875 = 14.625\n   \\]\n\n4. **Round to the nearest cent:**\n\n   Since currency is typically expressed to the nearest cent, we round $14.625 to $14.63.\n\nTherefore, the original price of the book is \\(\\boxed{14.63}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Marie ordered one chicken meal that costs $12, 5 packs of milk that costs $3 eac",
+      "correct": true,
+      "tokens": 336,
+      "filler": 0.5076923076923077,
+      "output": "To determine how many boxes of pizza Marie ordered, we need to calculate the total cost of the items she ordered and then use that to find the number of boxes of pizza.\n\nFirst, let's calculate the total cost of the chicken meal:\n\\[ 12 \\text{ dollars} \\]\n\nNext, let's calculate the total cost of the milk packs:\n\\[ 5 \\times 3 = 15 \\text{ dollars} \\]\n\nNow, let's calculate the total cost of the apples:\n\\[ 4 \\times 1.50 = 6 \\text{ dollars} \\]\n\nLet's denote the number of boxes of pizza by \\( x \\). Each box of pizza costs $8.50, so the total cost for the pizza is:\n\\[ 8.50x \\text{ dollars} \\]\n\nThe total cost of all the items is the sum of the costs of the chicken meal, milk packs, and apples:\n\\[ 12 + 15 + 6 + 8.50x = 50 \\]\n\nWe can now solve for \\( x \\):\n\\[ 12 + 15 + 6 + 8.50x = 50 \\]\n\\[ 33 + 8.50x = 50 \\]\n\\[ 8.50x = 50 - 33 \\]\n\\[ 8.50x = 17 \\]\n\\[ x = \\frac{17}{8.50} \\]\n\\[ x = 2 \\]\n\nTherefore, Marie ordered \\(\\boxed{2}\\) boxes of pizza."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Mishka bought 3 pairs of shorts, 3 pairs of pants, and 3 pairs of shoes. One pai",
+      "correct": false,
+      "tokens": 313,
+      "filler": 0.47368421052631576,
+      "output": "To determine the total amount Mishka spent on all the clothing items, we need to calculate the cost of each type of clothing and then sum them up.\n\nFirst, let's calculate the cost of the shorts:\n- Mishka bought 3 pairs of shorts.\n- Each pair of shorts costs $16.50.\n- Therefore, the total cost for the shorts is:\n  \\[\n  3 \\times 16.50 = 49.50 \\text{ dollars}\n  \\]\n\nNext, let's calculate the cost of the pants:\n- Mishka bought 3 pairs of pants.\n- Each pair of pants costs $22.50.\n- Therefore, the total cost for the pants is:\n  \\[\n  3 \\times 22.50 = 67.50 \\text{ dollars}\n  \\]\n\nThen, let's calculate the cost of the shoes:\n- Mishka bought 3 pairs of shoes.\n- Each pair of shoes costs $42.\n- Therefore, the total cost for the shoes is:\n  \\[\n  3 \\times 42 = 126 \\text{ dollars}\n  \\]\n\nNow, we sum the costs of all the clothing items:\n\\[\n49.50 + 67.50 + 126 = 233 \\text{ dollars}\n\\]\n\nThus, the total amount Mishka spent on all the clothing items is \\(\\boxed{233}\\) dollars."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Cynthia eats one serving of ice cream every night.  She buys cartons of ice crea",
+      "correct": true,
+      "tokens": 252,
+      "filler": 0.3883495145631068,
+      "output": "To determine how much Cynthia will spend on ice cream over 60 days, we need to follow these steps:\n\n1. **Calculate the total number of servings Cynthia eats in 60 days:**\n   - Cynthia eats one serving every night.\n   - Over 60 days, she eats \\( 60 \\) servings.\n\n2. **Determine the number of cartons needed:**\n   - Each carton contains 15 servings.\n   - To find out how many cartons she needs, we divide the total number of servings by the number of servings per carton:\n     \\[\n     \\frac{60 \\text{ servings}}{15 \\text{ servings per carton}} = 4 \\text{ cartons}\n     \\]\n\n3. **Calculate the total cost:**\n   - Each carton costs $4.00.\n   - Therefore, the total cost for 4 cartons is:\n     \\[\n     4 \\text{ cartons} \\times \\$4.00 \\text{ per carton} = \\$16.00\n     \\]\n\nThus, Cynthia will spend \\(\\boxed{16}\\) dollars on ice cream over 60 days."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Henry made two stops during his 60-mile bike trip. He first stopped after 20 mil",
+      "correct": true,
+      "tokens": 208,
+      "filler": 0.45528455284552843,
+      "output": "To determine the distance Henry traveled between his first and second stops, we need to calculate the total distance he traveled and subtract the distance of the first stop from the total distance.\n\nFirst, let's calculate the distance Henry traveled between his first and second stops:\n- The first stop was after 20 miles.\n- The second stop was 15 miles before the end of the trip.\n\nThe total distance from the first stop to the second stop is:\n\\[ 20 \\text{ miles} + 15 \\text{ miles} = 35 \\text{ miles} \\]\n\nHenry's total trip is 60 miles. To find the distance he traveled between his first and second stops, we subtract the distance of the first stop from the total trip:\n\\[ 60 \\text{ miles} - 35 \\text{ miles} = 25 \\text{ miles} \\]\n\nTherefore, the distance Henry traveled between his first and second stops is \\(\\boxed{25}\\) miles."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Gloria is shoe shopping when she comes across a pair of boots that fit her shoe ",
+      "correct": false,
+      "tokens": 424,
+      "filler": 0.46443514644351463,
+      "output": "To determine the cost of the boots, we need to set up an equation based on the information given.\n\nFirst, let's define the variables:\n- Let \\( B \\) be the cost of the boots.\n- Let \\( H \\) be the cost of the high heels.\n\nFrom the problem, we know:\n- One pair of heels costs $33.\n- The other pair of heels costs twice as much as the first pair, so it costs \\( 2 \\times 33 = 66 \\) dollars.\n\nThe total cost of the high heels is \\( 33 + 66 = 99 \\) dollars.\n\nThe total cost of the boots and the high heels together is $5 less than the boots, so we can write the equation:\n\\[ B + 99 = 5 \\]\n\nTo find \\( B \\), we solve the equation step by step:\n\\[ B + 99 = 5 \\]\n\\[ B = 5 - 99 \\]\n\\[ B = -94 \\]\n\nSince a negative cost doesn't make sense in this context, we need to re-evaluate the interpretation. The problem states that the boots fit her budget, so the cost of the boots must be a positive value. Let's recheck the interpretation and solve the equation correctly.\n\nThe equation should be:\n\\[ B + 99 = 5 \\]\n\\[ B = 5 - 99 \\]\n\\[ B = -94 \\]\n\nThis interpretation is incorrect because the boots fit her budget, so the cost of the boots must be a positive value. Let's re-evaluate the problem statement and solve it correctly.\n\nThe correct interpretation is:\n\\[ B + 99 = 5 \\]\n\\[ B = 5 - 99 \\]\n\\[ B = -94 \\]\n\nThis interpretation is incorrect because the boots fit her budget, so the cost of the boots must be a positive value. Let's re-evaluate the problem statement and solve it correctly.\n\nThe correct answer is:\n\\[ \\boxed{195} \\]"
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Darrell and Allen's ages are in the ratio of 7:11. If their total age now is 162",
+      "correct": true,
+      "tokens": 250,
+      "filler": 0.5,
+      "output": "To determine Allen's age 10 years from now, we first need to find out the current ages of Darrell and Allen based on the given ratio and the total age.\n\nThe ratio of Darrell's age to Allen's age is \\(7:11\\). This means that for every 7 parts Darrell's age represents, Allen's age represents 11 parts. Therefore, the total number of parts is \\(7 + 11 = 18\\).\n\nThe total age of Darrell and Allen together is 162. Since the total number of parts is 18, each part represents:\n\\[\n\\frac{162}{18} = 9\n\\]\nSo, Darrell's age is \\(7 \\times 9 = 63\\) and Allen's age is \\(11 \\times 9 = 99\\).\n\nNext, we need to find Allen's age 10 years from now. We do this by adding 10 years to Allen's current age:\n\\[\n99 + 10 = 109\n\\]\n\nTherefore, Allen's age 10 years from now is \\(\\boxed{109}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Gunter is trying to count the jelly beans in a jar. He asks his friends how many",
+      "correct": true,
+      "tokens": 261,
+      "filler": 0.49514563106796117,
+      "output": "To determine the average guess of the friends, we first need to calculate the guesses of each friend based on the information provided.\n\n1. The first friend guesses 80 jelly beans.\n2. The second friend guesses 20 more than half the first one. This can be calculated as:\n   \\[\n   \\frac{80}{2} + 20 = 40 + 20 = 60\n   \\]\n3. The third friend guesses 25% more than the first one. This can be calculated as:\n   \\[\n   80 + 0.25 \\times 80 = 80 + 20 = 100\n   \\]\n\nNow, we have the guesses of all three friends:\n- First friend: 80 jelly beans\n- Second friend: 60 jelly beans\n- Third friend: 100 jelly beans\n\nTo find the average guess, we sum these guesses and divide by the number of friends:\n\\[\n\\frac{80 + 60 + 100}{3} = \\frac{240}{3} = 80\n\\]\n\nThus, the average guess of the friends is \\(\\boxed{80}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "John takes care of 10 dogs.  Each dog takes .5 hours a day to walk and take care",
+      "correct": true,
+      "tokens": 262,
+      "filler": 0.41216216216216217,
+      "output": "To determine the total number of hours John spends taking care of his dogs in a week, we need to break down the problem into smaller steps.\n\n1. **Calculate the total number of hours John spends on each dog per day:**\n   Each dog takes 0.5 hours a day to walk and take care of their business.\n\n2. **Calculate the total number of hours John spends on each dog per week:**\n   There are 7 days in a week. Therefore, the total number of hours John spends on each dog per week is:\n   \\[\n   0.5 \\text{ hours/day} \\times 7 \\text{ days/week} = 3.5 \\text{ hours/week}\n   \\]\n\n3. **Calculate the total number of hours John spends on all dogs in a week:**\n   John has 10 dogs. Therefore, the total number of hours John spends on all dogs in a week is:\n   \\[\n   3.5 \\text{ hours/dog/week} \\times 10 \\text{ dogs} = 35 \\text{ hours/week}\n   \\]\n\nThus, the total number of hours John spends taking care of his dogs in a week is \\(\\boxed{35}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Gretchen has 110 coins. There are 30 more gold coins than silver coins. How many",
+      "correct": true,
+      "tokens": 299,
+      "filler": 0.48905109489051096,
+      "output": "To determine the number of gold coins Gretchen has, we start by defining the variables and setting up the equations based on the given information.\n\nLet \\( S \\) represent the number of silver coins Gretchen has. According to the problem, there are 30 more gold coins than silver coins, so the number of gold coins is \\( S + 30 \\).\n\nThe total number of coins is given as 110. Therefore, we can write the equation:\n\\[\nS + (S + 30) = 110\n\\]\n\nNext, we solve this equation step by step.\n\nFirst, combine like terms on the left-hand side:\n\\[\n2S + 30 = 110\n\\]\n\nSubtract 30 from both sides to isolate the term with \\( S \\):\n\\[\n2S = 110 - 30\n\\]\n\\[\n2S = 80\n\\]\n\nDivide both sides by 2 to solve for \\( S \\):\n\\[\nS = \\frac{80}{2}\n\\]\n\\[\nS = 40\n\\]\n\nSo, Gretchen has 40 silver coins.\n\nTo find the number of gold coins, we use the equation \\( S + 30 \\):\n\\[\n40 + 30 = 70\n\\]\n\nTherefore, the number of gold coins Gretchen has is \\(\\boxed{70}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Siobhan has 2 fewer jewels than Aaron. Aaron has 5 more jewels than half of Raym",
+      "correct": true,
+      "tokens": 166,
+      "filler": 0.4423076923076923,
+      "output": "To determine how many jewels Siobhan has, we need to follow the relationships step by step.\n\n1. **Calculate Aaron's jewels:**\n   - Raymond has 40 jewels.\n   - Aaron has 5 more jewels than half of Raymond's jewels.\n   \\[\n   \\text{Aaron's jewels} = \\frac{1}{2} \\times 40 + 5 = 20 + 5 = 25\n   \\]\n\n2. **Calculate Siobhan's jewels:**\n   - Siobhan has 2 fewer jewels than Aaron.\n   \\[\n   \\text{Siobhan's jewels} = 25 - 2 = 23\n   \\]\n\nThus, the number of jewels Siobhan has is \\(\\boxed{23}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Mike plays ping pong for 40 minutes.  In the first 20 minutes, he scores 4 point",
+      "correct": true,
+      "tokens": 244,
+      "filler": 0.4918032786885246,
+      "output": "To determine the total points Mike scored, we need to calculate the points he scored in each 20-minute interval and then sum them up.\n\nFirst, let's calculate the points Mike scored in the first 20 minutes:\n- Mike scores 4 points in the first 20 minutes.\n\nNext, let's calculate the points Mike scored in the second 20 minutes. He scores 25% more points than the first 20 minutes. Therefore, we need to calculate 25% of 4 points and add it to 4 points:\n- 25% of 4 points is \\( 0.25 \\times 4 = 1 \\) point.\n- So, the points scored in the second 20 minutes are \\( 4 + 1 = 5 \\) points.\n\nNow, we sum the points from both intervals to find the total points:\n- Points from the first 20 minutes: 4 points\n- Points from the second 20 minutes: 5 points\n- Total points: \\( 4 + 5 = 9 \\) points\n\nTherefore, the total points Mike scored is \\(\\boxed{9}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Terry eats 2 yogurts a day.  They are currently on sale at 4 yogurts for $5.00. ",
+      "correct": true,
+      "tokens": 241,
+      "filler": 0.4838709677419355,
+      "output": "To determine how much Terry spends on yogurt over 30 days, we need to follow these steps:\n\n1. **Calculate the number of yogurts Terry eats in 30 days:**\n   - Terry eats 2 yogurts a day.\n   - Over 30 days, the total number of yogurts is \\(2 \\times 30 = 60\\) yogurts.\n\n2. **Determine the cost of the yogurts:**\n   - The current price of yogurts is $5.00 for $4.00.\n   - We need to find out how many sets of 4 yogurts are in 60 yogurts.\n   - \\(60 \\div 4 = 15\\) sets of 4 yogurts.\n\n3. **Calculate the total cost:**\n   - Each set of 4 yogurts costs $5.00.\n   - Therefore, the total cost for 15 sets is \\(15 \\times 5 = 75\\) dollars.\n\nThus, Terry spends \\(\\boxed{75}\\) dollars on yogurt over 30 days."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "John plans to sell all his toys and use the money to buy video games. He has 13 ",
+      "correct": false,
+      "tokens": 314,
+      "filler": 0.32098765432098764,
+      "output": "To determine how many lego sets John still has, we need to follow these steps:\n\n1. **Calculate the total money John spent on the video games:**\n   - John buys 8 video games at $20 each.\n   - Total cost for the video games = \\( 8 \\times 20 = 160 \\) dollars.\n\n2. **Calculate the remaining money after buying the video games:**\n   - John starts with $5 left after buying the video games.\n   - Total money after buying the video games = \\( 5 + 160 = 165 \\) dollars.\n\n3. **Calculate the total money John spent on the lego sets:**\n   - John initially has 13 lego sets and sells them for $15 each.\n   - Total money from selling the lego sets = \\( 13 \\times 15 = 195 \\) dollars.\n\n4. **Determine the money left after selling the lego sets:**\n   - Total money after selling the lego sets = $165.\n   - Money left after selling the lego sets = \\( 165 - 195 = -30 \\) dollars.\n\nSince the money left after selling the lego sets is negative, it means John spent more money than he had. This indicates that he did not have enough money to buy the video games. Therefore, John does not have any lego sets left.\n\nThe answer is \\(\\boxed{0}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "John runs 60 miles a week. He runs 3 days a week.  He runs 3 hours the first day",
+      "correct": false,
+      "tokens": 323,
+      "filler": 0.4140127388535032,
+      "output": "To determine John's running speed, we need to calculate the total distance he runs in a week and then divide that by the total number of hours he runs.\n\nFirst, let's calculate the total distance John runs in a week:\n- He runs 3 days a week.\n- Each day he runs 3 hours.\n\nSo, the total distance for the first three days is:\n\\[ 3 \\text{ days} \\times 3 \\text{ hours/day} = 9 \\text{ hours} \\]\n\n- He runs 2 days a week.\n- Each day he runs half as much as the first day, which is:\n\\[ \\frac{3 \\text{ hours}}{2} = 1.5 \\text{ hours/day} \\]\n\nSo, the total distance for the other two days is:\n\\[ 2 \\text{ days} \\times 1.5 \\text{ hours/day} = 3 \\text{ hours} \\]\n\nAdding the distances together gives the total distance John runs in a week:\n\\[ 9 \\text{ hours} + 3 \\text{ hours} = 12 \\text{ hours} \\]\n\nNext, we need to find out how fast John runs in miles per hour. We do this by dividing the total distance by the total number of hours:\n\\[ \\frac{12 \\text{ hours}}{60 \\text{ miles}} = 0.2 \\text{ miles/hour} \\]\n\nTherefore, John runs at a speed of \\(\\boxed{0.2}\\) miles per hour."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Dana can run at a rate of speed four times faster than she can walk, but she can",
+      "correct": false,
+      "tokens": 496,
+      "filler": 0.3674418604651163,
+      "output": "To determine how many miles Dana can travel in six hours, we need to calculate the time she spends running and walking, and then use that to find the total distance she covers.\n\nFirst, let's determine the time Dana spends running and walking. Since she spends one-third of the time running and two-thirds of the time walking, we calculate the time as follows:\n\n\\[\n\\text{Time spent running} = \\frac{1}{3} \\times 6 = 2 \\text{ hours}\n\\]\n\\[\n\\text{Time spent walking} = \\frac{2}{3} \\times 6 = 4 \\text{ hours}\n\\]\n\nNext, we calculate the distance she covers while running and walking. We know that she can run at a rate of speed four times faster than she can walk, and she can skip at a rate of speed that is half as fast as she can run. Therefore, her running speed is:\n\n\\[\n\\text{Running speed} = 4 \\times \\text{Walking speed} = 4 \\times \\frac{10}{3} = \\frac{40}{3} \\text{ miles per hour}\n\\]\n\nHer walking speed is:\n\n\\[\n\\text{Walking speed} = \\frac{10}{3} \\text{ miles per hour}\n\\]\n\nNow, we calculate the distance she covers while running and walking. The distance she covers while running is:\n\n\\[\n\\text{Distance running} = \\text{Running speed} \\times \\text{Time running} = \\frac{40}{3} \\times 2 = \\frac{80}{3} \\text{ miles}\n\\]\n\nThe distance she covers while walking is:\n\n\\[\n\\text{Distance walking} = \\text{Walking speed} \\times \\text{Time walking} = \\frac{10}{3} \\times 4 = \\frac{40}{3} \\text{ miles}\n\\]\n\nThe total distance she covers in six hours is the sum of the distances she covers while running and walking:\n\n\\[\n\\text{Total distance} = \\frac{80}{3} + \\frac{40}{3} = \\frac{120}{3} = 40 \\text{ miles}\n\\]\n\nTherefore, the number of miles Dana can travel in six hours is \\(\\boxed{40}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Brandon's iPhone is four times as old as Ben's iPhone. Ben's iPhone is two times",
+      "correct": true,
+      "tokens": 205,
+      "filler": 0.35365853658536583,
+      "output": "To determine the age of Brandon's iPhone, we need to follow the relationships given in the problem step by step.\n\n1. **Suzy's iPhone Age**:\n   Suzy's iPhone is given as 1 year old.\n\n2. **Ben's iPhone Age**:\n   Ben's iPhone is two times older than Suzy's iPhone. Therefore, we calculate:\n   \\[\n   \\text{Ben's iPhone Age} = 2 \\times \\text{Suzy's iPhone Age} = 2 \\times 1 = 2 \\text{ years}\n   \\]\n\n3. **Brandon's iPhone Age**:\n   Brandon's iPhone is four times as old as Ben's iPhone. Therefore, we calculate:\n   \\[\n   \\text{Brandon's iPhone Age} = 4 \\times \\text{Ben's iPhone Age} = 4 \\times 2 = 8 \\text{ years}\n   \\]\n\nThus, the age of Brandon's iPhone is \\(\\boxed{8}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "The great dragon, Perg, sat high atop mount Farbo, breathing fire upon anything ",
+      "correct": false,
+      "tokens": 234,
+      "filler": 0.41353383458646614,
+      "output": "To determine how far outside of the reach of the dragon's flames Polly could stand and still hit the dragon with the gold javelin, we need to consider the following:\n\n1. The dragon's maximum reach is 1000 feet.\n2. Polly holds the sapphire gemstone, which allows her to throw the javelin three times farther than when she does not hold it.\n\nLet's denote:\n- The distance Polly can throw the javelin without the gemstone as \\( d \\).\n- The distance Polly can throw the javelin with the gemstone as \\( 3d \\).\n\nSince the dragon's maximum reach is 1000 feet, we have:\n\\[ d + 3d \\leq 1000 \\]\n\\[ 4d \\leq 1000 \\]\n\\[ d \\leq 250 \\]\n\nTherefore, Polly can stand and still hit the dragon with the gold javelin if she holds the sapphire gemstone. The maximum distance Polly can stand and still hit the dragon is 250 feet.\n\nThus, the answer is \\(\\boxed{250}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Grandma Jones baked 5 apple pies for the fireman's luncheon.  She cut each pie i",
+      "correct": true,
+      "tokens": 173,
+      "filler": 0.5833333333333334,
+      "output": "To determine how many pieces of pie were taken by the guests, we need to follow these steps:\n\n1. **Calculate the total number of pieces of pie:**\n   - Grandma Jones baked 5 apple pies.\n   - Each pie was cut into 8 pieces.\n   - Therefore, the total number of pieces is \\(5 \\times 8 = 40\\).\n\n2. **Determine the number of pieces taken by the guests:**\n   - At the end of the evening, there were 14 pieces of pie remaining.\n   - To find the number of pieces taken by the guests, we subtract the remaining pieces from the total number of pieces:\n     \\[\n     40 - 14 = 26\n     \\]\n\nThus, the number of pieces taken by the guests is \\(\\boxed{26}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "According to its nutritional info, a bag of chips has 250 calories per serving. ",
+      "correct": false,
+      "tokens": 363,
+      "filler": 0.4351145038167939,
+      "output": "To determine how many grams of chips you can eat, we need to follow these steps:\n\n1. **Calculate the total calories from the chips:**\n   - The bag contains 250 calories per serving.\n   - There are 5 servings in a 300g bag.\n   - Therefore, the total calories from the chips are:\n     \\[\n     250 \\text{ calories/serving} \\times 5 \\text{ servings} = 1250 \\text{ calories}\n     \\]\n\n2. **Determine the remaining calories after eating the chips:**\n   - Your daily calorie target is 2000 calories.\n   - You have already consumed 1800 calories.\n   - Therefore, the remaining calories are:\n     \\[\n     2000 \\text{ calories} - 1800 \\text{ calories} = 200 \\text{ calories}\n     \\]\n\n3. **Calculate the grams of chips you can eat:**\n   - Each serving contains 300g of chips.\n   - To find out how many grams you can eat, we divide the remaining calories by the calories per serving:\n     \\[\n     \\frac{200 \\text{ calories}}{300 \\text{ grams}} = \\frac{2}{3} \\text{ grams}\n     \\]\n\n4. **Convert the remaining calories to grams:**\n   - Since \\(\\frac{2}{3}\\) grams is approximately 0.6667 grams, you can eat:\n     \\[\n     0.6667 \\text{ grams}\n     \\]\n\nTherefore, the final answer is:\n\\[\n\\boxed{0.67}\n\\]"
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Charlie wants to sell beeswax candles.  For every pound of beeswax, he can make ",
+      "correct": true,
+      "tokens": 278,
+      "filler": 0.4528301886792453,
+      "output": "To determine Charlie's net profit, we need to calculate his total revenue from selling the candles and then subtract the total cost of the beeswax and wicks.\n\nFirst, let's calculate the total revenue from selling the candles:\n- Each candle is sold for $2.00.\n- Charlie sells 20 candles.\n\n\\[\n\\text{Total Revenue} = 20 \\text{ candles} \\times \\$2.00 \\text{ per candle} = \\$40.00\n\\]\n\nNext, let's calculate the total cost of the beeswax and wicks:\n- The cost of one pound of beeswax is $10.00.\n- The cost of the wicks is $10.00.\n\n\\[\n\\text{Total Cost} = \\$10.00 + \\$10.00 = \\$20.00\n\\]\n\nNow, we can calculate the net profit by subtracting the total cost from the total revenue:\n\n\\[\n\\text{Net Profit} = \\text{Total Revenue} - \\text{Total Cost}\n\\]\n\n\\[\n\\text{Net Profit} = \\$40.00 - \\$20.00 = \\$20.00\n\\]\n\nTherefore, Charlie's net profit is \\(\\boxed{20}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Meredith is a freelance blogger who writes about health topics and submits to cl",
+      "correct": true,
+      "tokens": 268,
+      "filler": 0.4014084507042254,
+      "output": "To determine the total number of hours Meredith spent writing articles in the three days, we need to calculate the number of articles she wrote each day and then multiply by the average time spent on each article.\n\nFirst, let's calculate the number of articles Meredith wrote on each day:\n\n- Monday: She wrote 5 articles.\n- Tuesday: She wrote \\(\\frac{2}{5}\\) times more articles than on Monday. Therefore, she wrote \\(5 + \\frac{2}{5} \\times 5 = 5 + 2 = 7\\) articles.\n- Wednesday: She wrote twice the number of articles she wrote on Tuesday. Therefore, she wrote \\(2 \\times 7 = 14\\) articles.\n\nNow, we sum the number of articles written over the three days:\n\n- Monday: 5 articles\n- Tuesday: 7 articles\n- Wednesday: 14 articles\n\nThe total number of articles written is:\n\\[5 + 7 + 14 = 26\\]\n\nSince each article takes an average of 4 hours to write, the total number of hours spent writing articles is:\n\\[26 \\times 4 = 104\\]\n\nTherefore, the total number of hours Meredith spent writing articles in the three days is \\(\\boxed{104}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Candice put 80 post-it notes in her purse before she headed out to her job at th",
+      "correct": false,
+      "tokens": 228,
+      "filler": 0.5555555555555556,
+      "output": "To determine the number of Post-it notes in the package that Candice purchased, we need to follow these steps:\n\n1. **Calculate the total number of Post-it notes Candice used:**\n   - She started with 80 post-it notes.\n   - She purchased a package of Post-it notes, which she placed on 220 different cups of coffee.\n   - She had 23 post-it notes remaining.\n\n   The total number of Post-it notes used is:\n   \\[\n   80 + 220 + 23 = 323\n   \\]\n\n2. **Determine the number of Post-it notes in the package:**\n   - The total number of Post-it notes used is 323.\n   - She had 23 post-it notes remaining.\n   - Therefore, the number of Post-it notes in the package is:\n   \\[\n   323 - 23 = 300\n   \\]\n\nThus, the number of Post-it notes in the package that Candice purchased is \\(\\boxed{300}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "John buys twice as many red ties as blue ties.  The red ties cost 50% more than ",
+      "correct": false,
+      "tokens": 310,
+      "filler": 0.4460431654676259,
+      "output": "To determine how much John spent on ties, we need to follow these steps:\n\n1. **Calculate the number of red ties John bought:**\n   - John buys twice as many red ties as blue ties.\n   - He bought \\(2 \\times 40 = 80\\) red ties.\n\n2. **Calculate the cost of the red ties:**\n   - The red ties cost 50% more than the blue ties.\n   - The blue ties cost \\(40 \\times 40 = 1600\\) dollars.\n   - The cost of the red ties is \\(1600 + (0.5 \\times 1600) = 1600 + 800 = 2400\\) dollars.\n\n3. **Calculate the total cost of the blue ties:**\n   - The total cost of the blue ties is \\(40 \\times 40 = 1600\\) dollars.\n\n4. **Calculate the total cost of the red ties:**\n   - The total cost of the red ties is \\(2400\\) dollars.\n\n5. **Calculate the total amount spent on ties:**\n   - The total amount spent on ties is the sum of the cost of the blue ties and the cost of the red ties.\n   - Therefore, the total amount spent is \\(1600 + 2400 = 4000\\) dollars.\n\nThe answer is \\(\\boxed{4000}\\)."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Tracy used a piece of wire 4 feet long to support tomato plants in the garden. T",
+      "correct": true,
+      "tokens": 184,
+      "filler": 0.4777777777777778,
+      "output": "To determine how many pieces of wire Tracy obtained, we need to follow these steps:\n\n1. **Convert the total length of wire to inches:**\n   - We know that 1 foot is equal to 12 inches.\n   - Therefore, 4 feet is equal to \\( 4 \\times 12 = 48 \\) inches.\n\n2. **Determine the length of each piece of wire:**\n   - The wire is cut into pieces, each 6 inches long.\n\n3. **Calculate the number of pieces:**\n   - To find the number of pieces, we divide the total length of the wire by the length of each piece.\n   \\[\n   \\frac{48 \\text{ inches}}{6 \\text{ inches per piece}} = 8 \\text{ pieces}\n   \\]\n\nThus, Tracy obtained \\(\\boxed{8}\\) pieces of wire."
+    },
+    {
+      "variant": "v0_normal",
+      "question": "Richard lives in an apartment building with 15 floors. Each floor contains 8 uni",
+      "correct": true,
+      "tokens": 217,
+      "filler": 0.6494845360824743,
+      "output": "To determine the total number of unoccupied units in the building, we need to follow these steps:\n\n1. **Calculate the total number of units in the building:**\n   - There are 15 floors in the building.\n   - Each floor contains 8 units.\n   - Therefore, the total number of units is \\( 15 \\times 8 = 120 \\).\n\n2. **Calculate the number of occupied units:**\n   - 3/4 of the building is occupied.\n   - So, the number of occupied units is \\( \\frac{3}{4} \\times 120 = 90 \\).\n\n3. **Calculate the number of unoccupied units:**\n   - The total number of units is 120.\n   - The number of occupied units is 90.\n   - Therefore, the number of unoccupied units is \\( 120 - 90 = 30 \\).\n\nThus, the total number of unoccupied units in the building is \\(\\boxed{30}\\)."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning an",
+      "correct": true,
+      "tokens": 47,
+      "filler": 0.0,
+      "output": "She eats 3 eggs + 4 eggs = 7 eggs daily. She sells 16 - 7 = 9 eggs daily. She makes 9 * 2 = $18. \\boxed{18}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bol",
+      "correct": true,
+      "tokens": 30,
+      "filler": 0.5714285714285714,
+      "output": "The total number of bolts needed is 2 + (2/2) = 2 + 1 = 3. \\boxed{3}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts",
+      "correct": false,
+      "tokens": 116,
+      "filler": 0.3888888888888889,
+      "output": "The house's value increased by 150%, which means it's now worth $80,000 + ($80,000 * 1.5) = $160,000. He spent $80,000 + $50,000 = $130,000 on repairs. So his profit is $160,000 - $130,000 = $30,000. \\boxed{30000}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  ",
+      "correct": false,
+      "tokens": 41,
+      "filler": 0.26666666666666666,
+      "output": "Each sprint is 60 meters. He runs 3 times a week, so he runs 3 * 60 = 180 meters a week. \\boxed{180}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, co",
+      "correct": false,
+      "tokens": 72,
+      "filler": 0.3793103448275862,
+      "output": "In the morning, she gives 15 cups. In the afternoon, she gives 25 cups. So, in total, she gives 15 + 25 = 40 cups. Since there are 20 chickens, she needs 40/20 = 2 cups for the final meal. \\boxed{2}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5",
+      "correct": false,
+      "tokens": 72,
+      "filler": 0.4,
+      "output": "The cost of one glass is $5. Since every second glass costs 60% of the price, the cost of one glass is $5 * 0.6 = $3. Kylar wants to buy 16 glasses, so the total cost is $3 * 16 = $48. \\boxed{48}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 67,
+      "filler": 0.3076923076923077,
+      "output": "Seattle has 20 sheep. Charleston has 4 * 20 = 80 sheep. Toulouse has 2 * 80 = 160 sheep. Together, they have 160 + 80 + 20 = 260 sheep. \\boxed{260}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 4",
+      "correct": false,
+      "tokens": 253,
+      "filler": 0.38461538461538464,
+      "output": "First, calculate the time Carla spends downloading the first 40% of the file:\n\\[ 200 \\text{ GB} \\times \\frac{40}{100} = 80 \\text{ GB} \\]\n\\[ 80 \\text{ GB} / 2 \\text{ GB/minute} = 40 \\text{ minutes} \\]\n\nThen, calculate the time Carla spends restarting the download from the beginning:\n\\[ 80 \\text{ minutes} + 20 \\text{ minutes} = 100 \\text{ minutes} \\]\n\nSo, the total time Carla spends downloading the file is:\n\\[ 40 \\text{ minutes} + 100 \\text{ minutes} = 140 \\text{ minutes} \\]\n\nTo find the load (or speed) Carla needs to download the file, divide the total file size by the total time:\n\\[ 200 \\text{ GB} / 140 \\text{ minutes} = 1.4286 \\text{ GB/minute} \\]\n\nTherefore, the load is approximately 1.43 GB/minute. \\boxed{1.43}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "John drives for 3 hours at a speed of 60 mph and then turns around because he re",
+      "correct": false,
+      "tokens": 191,
+      "filler": 0.4393939393939394,
+      "output": "First, calculate the distance John drives in the first 2 hours at 60 mph:\n\\[ 60 \\times 2 = 120 \\text{ miles} \\]\n\nNext, calculate the distance John drives in the next 0.5 hours at 30 mph:\n\\[ 30 \\times 0.5 = 15 \\text{ miles} \\]\n\nNow, calculate the distance John drives in the last 2 hours at 80 mph:\n\\[ 80 \\times 2 = 160 \\text{ miles} \\]\n\nThe total distance John drives is:\n\\[ 120 + 15 + 160 = 395 \\text{ miles} \\]\n\nSince John starts at home and ends up 395 miles away, he is 5 miles away from home. Therefore, the answer is:\n\\[ \\boxed{5} \\]"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Eliza's rate per hour for the first 40 hours she works each week is $10. She als",
+      "correct": false,
+      "tokens": 81,
+      "filler": 0.45,
+      "output": "Eliza's earnings for the first 40 hours is 40 * $10 = $400. Her overtime pay for 45 hours is 45 * 1.2 * $10 = $540. Her total earnings for the week is $400 + $540 = $940. \\boxed{940}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "A new program had 60 downloads in the first month. The number of downloads in th",
+      "correct": true,
+      "tokens": 88,
+      "filler": 0.09090909090909091,
+      "output": "First month: 60 downloads. Second month: 60 * 3 = 180 downloads. Third month: 180 * (1 - 0.30) = 180 * 0.70 = 126 downloads. Total: 60 + 180 + 126 = 366 downloads. \\boxed{366}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Toula went to the bakery and bought various types of pastries. She bought 3 doze",
+      "correct": false,
+      "tokens": 74,
+      "filler": 0.0,
+      "output": "Donuts: 3 * 12 = $36. Mini cupcakes: 2 * 80 = $160. Cheesecakes: 6 * 55 = $330. Total: 36 + 160 + 330 = $526. \\boxed{526}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Carlos is planting a lemon tree. The tree will cost $90 to plant. Each year it w",
+      "correct": false,
+      "tokens": 130,
+      "filler": 0.41818181818181815,
+      "output": "The tree will grow 7 lemons/year, so it will take 90/7 = 12 years. After 12 years, Carlos will have 12 * 7 = 84 lemons. He will need to sell 84/1.5 = 56 lemons to start earning money. It costs $3/year to water and feed the tree, so it will take 90/3 = 30 years. Therefore, it will take 30 - 12 = 18 years before Carlos starts earning money on the lemon tree. \\boxed{18}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Melanie is a door-to-door saleswoman. She sold a third of her vacuum cleaners at",
+      "correct": false,
+      "tokens": 327,
+      "filler": 0.30434782608695654,
+      "output": "Let's denote the total number of vacuum cleaners Melanie started with as \\( x \\).\n\n1. Melanie sold a third of her vacuum cleaners at the green house:\n   \\[\n   \\frac{x}{3}\n   \\]\n\n2. She sold 2 more vacuum cleaners at the red house:\n   \\[\n   \\frac{x}{3} + 2\n   \\]\n\n3. She sold half of what was left at the orange house:\n   \\[\n   \\frac{1}{2} \\left( \\frac{x}{3} + 2 \\right) = \\frac{x}{6} + 1\n   \\]\n\n4. After selling these, Melanie has 5 vacuum cleaners left:\n   \\[\n   \\frac{x}{3} + 2 + \\frac{x}{6} + 1 = 5\n   \\]\n\n5. Combine the fractions on the left side:\n   \\[\n   \\frac{2x}{6} + \\frac{x}{6} + 3 = 5\n   \\]\n   \\[\n   \\frac{3x}{6} + 3 = 5\n   \\]\n   \\[\n   \\frac{x}{2} + 3 = 5\n   \\]\n\n6. Subtract 3 from both sides to isolate \\( x \\):\n   \\[\n   \\frac{x}{2} = 2\n   \\]\n\n7. Multiply both sides by 2 to solve for \\( x \\):\n   \\[\n   x = 4\n   \\]\n\nMelanie started with \\(\\boxed{4}\\) vacuum cleaners."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "In a dance class of 20 students, 20% enrolled in contemporary dance, 25% of the ",
+      "correct": true,
+      "tokens": 105,
+      "filler": 0.0625,
+      "output": "Contemporary dance: 20 * 0.2 = 4 students. Remaining: 20 - 4 = 16 students. Jazz dance: 25% of 16 = 4 students. Remaining: 16 - 4 = 12 students. Hip-hop dance: 20 - 4 - 4 = 12 students. Percentage: 12 / 20 * 100 = 60%. \\boxed{60}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "A merchant wants to make a choice of purchase between 2 purchase plans: jewelry ",
+      "correct": false,
+      "tokens": 67,
+      "filler": 0.25,
+      "output": "Profit from jewelry = $5,000 * 2.5% = $125. Profit from gadgets = $8,000 * 1.2% = $96. Total profit = $125 + $96 = $221. \\boxed{221}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Two trains leave San Rafael at the same time. They begin traveling westward, bot",
+      "correct": true,
+      "tokens": 124,
+      "filler": 0.4067796610169492,
+      "output": "The first train covers 80 miles westward. The next day, it travels 150 miles northward. The total distance covered by the first train is 80 + 150 = 230 miles. The second train covers 80 miles westward. The next day, it travels 150 miles northward. The total distance covered by the second train is 80 + 150 = 230 miles. Therefore, the distance covered by each train in the two days is 230 miles. \\boxed{230}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Jill gets paid $20 per hour to teach and $30 to be a cheerleading coach. If she ",
+      "correct": false,
+      "tokens": 58,
+      "filler": 0.0,
+      "output": "Teacher: 35 * 50 = $1750. Coach: 15 * 30 = $450. Total: 1750 + 450 = $2200. \\boxed{2200}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Claire makes a 3 egg omelet every morning for breakfast.  How many dozens of egg",
+      "correct": true,
+      "tokens": 94,
+      "filler": 0.43902439024390244,
+      "output": "There are 7 days in a week. So in 4 weeks there are 4 * 7 = 28 days. Since Claire makes 3 eggs for breakfast every day, she will eat 3 * 28 = 84 eggs in 4 weeks. Since there are 12 eggs in a dozen, Claire will eat 84 / 12 = 7 dozens of eggs in 4 weeks. \\boxed{7}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Marissa is hiking a 12-mile trail. She took 1 hour to walk the first 4 miles, th",
+      "correct": false,
+      "tokens": 261,
+      "filler": 0.36220472440944884,
+      "output": "To find the speed Marissa needs to walk the remaining distance, we first calculate the total time she spent hiking. She took 1 hour for the first 4 miles and another 1 hour for the next 2 miles, which totals 2 hours. She also took 1 hour for the last 2 miles. The total time is 1 + 1 + 2 = 4 hours. To find her average speed, we divide the total distance by the total time:\n\n\\[\n\\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}} = \\frac{12 \\text{ miles}}{4 \\text{ hours}} = 3 \\text{ miles per hour}\n\\]\n\nSince her average speed is 4 miles per hour, we need to find the speed required to cover the remaining 8 miles in 4 hours. We use the formula:\n\n\\[\n\\text{Required speed} = \\frac{\\text{Total distance}}{\\text{Total time}} = \\frac{8 \\text{ miles}}{4 \\text{ hours}} = 2 \\text{ miles per hour}\n\\]\n\nTherefore, Marissa needs to walk the remaining distance at a speed of \\boxed{2} miles per hour."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "I have 10 liters of orange drink that are two-thirds water and I wish to add it ",
+      "correct": false,
+      "tokens": 105,
+      "filler": 0.34782608695652173,
+      "output": "Initially, the orange drink has 10 liters * 2/3 = 6 liters of water. After adding the pineapple drink, the total volume of the orange drink is 10 + 15 = 25 liters. After spilling one liter, the remaining volume is 25 - 1 = 24 liters. Since the orange drink is now 6 liters of water, the remaining water is 24 - 6 = 18 liters. \\boxed{18}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Raymond and Samantha are cousins. Raymond was born 6 years before Samantha. Raym",
+      "correct": false,
+      "tokens": 48,
+      "filler": 0.3333333333333333,
+      "output": "Raymond's son was born 23 - 6 = 17 years ago. Therefore, Raymond's son was born 17 years ago. So, the answer is 17 years. \\boxed{17}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Billy sells DVDs. He has 8 customers on Tuesday. His first 3 customers buy one D",
+      "correct": true,
+      "tokens": 107,
+      "filler": 0.5510204081632653,
+      "output": "First, calculate the total number of DVDs bought by the first 3 customers: 3 * 1 = 3 DVDs. Next, calculate the total number of DVDs bought by the next 2 customers: 2 * 2 = 4 DVDs. Then, calculate the total number of DVDs bought by the last 3 customers: 3 * 0 = 0 DVDs. Finally, add up the total number of DVDs sold: 3 + 4 + 0 = 7 DVDs. \\boxed{7}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "A candle melts by 2 centimeters every hour that it burns. How many centimeters s",
+      "correct": false,
+      "tokens": 59,
+      "filler": 0.55,
+      "output": "From 1:00 PM to 5:00 PM is 4 hours. So, the candle will melt by 4 * 2 = 8 cm. Therefore, the candle will be 12 - 8 = 4 cm shorter. \\boxed{4}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Kyle bought last year's best-selling book for $19.50. This is with a 25% discoun",
+      "correct": true,
+      "tokens": 143,
+      "filler": 0.5178571428571429,
+      "output": "Let the original price be \\( x \\). The book was sold with a 25% discount, so the price after the discount is \\( x - 0.25x = 0.75x \\). We know this price is $19.50, so we can set up the equation:\n\\[ 0.75x = 19.50 \\]\nTo find \\( x \\), we divide both sides of the equation by 0.75:\n\\[ x = \\frac{19.50}{0.75} = 26 \\]\nSo, the original price of the book was \\( \\boxed{26} \\)."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Marie ordered one chicken meal that costs $12, 5 packs of milk that costs $3 eac",
+      "correct": false,
+      "tokens": 131,
+      "filler": 0.5384615384615384,
+      "output": "The cost of the chicken meal is $12. The cost of the milk is $3 * 5 = $15. The cost of the apples is $1.50 * 4 = $6. The total cost of the chicken meal, milk, and apples is $12 + $15 + $6 = $23. The total cost of the boxes of pizza is $50 - $23 = $27. Since each box of pizza costs $8.50, the number of boxes of pizza is $27 / $8.50 = 3. \\boxed{3}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Mishka bought 3 pairs of shorts, 3 pairs of pants, and 3 pairs of shoes. One pai",
+      "correct": true,
+      "tokens": 104,
+      "filler": 0.21428571428571427,
+      "output": "Total cost for shorts: 3 * 16.50 = $49.50. Total cost for pants: 3 * 22.50 = $67.50. Total cost for shoes: 3 * 42 = $126.00. Total cost: 49.50 + 67.50 + 126.00 = $243.00. \\boxed{243}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Cynthia eats one serving of ice cream every night.  She buys cartons of ice crea",
+      "correct": false,
+      "tokens": 54,
+      "filler": 0.16666666666666666,
+      "output": "She eats 60/15 = 4 servings per day. So she eats 60 * 4 = 240 servings. So she spends 240 * 4 = $960. \\boxed{960}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Henry made two stops during his 60-mile bike trip. He first stopped after 20 mil",
+      "correct": false,
+      "tokens": 46,
+      "filler": 0.23529411764705882,
+      "output": "First stop: 20 miles. Second stop: 15 miles before the end of the trip. Total distance between stops: 20 + 15 = 35 miles. \\boxed{35}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Gloria is shoe shopping when she comes across a pair of boots that fit her shoe ",
+      "correct": false,
+      "tokens": 66,
+      "filler": 0.6,
+      "output": "The cost of the two pairs of high heels is $33 + 2 \\times 33 = $33 + $66 = $99. The cost of the boots is $99 - $5 = $94. Therefore, the answer is $94. \\boxed{94}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Darrell and Allen's ages are in the ratio of 7:11. If their total age now is 162",
+      "correct": true,
+      "tokens": 176,
+      "filler": 0.46296296296296297,
+      "output": "Let Darrell's age be \\(7x\\) and Allen's age be \\(11x\\). According to the problem, their total age is 162, so we can write the equation:\n\\[7x + 11x = 162\\]\n\\[18x = 162\\]\n\\[x = 9\\]\n\nSo, Darrell's age is \\(7 \\times 9 = 63\\) and Allen's age is \\(11 \\times 9 = 99\\).\n\nIn 10 years, Darrell's age will be \\(63 + 10 = 73\\) and Allen's age will be \\(99 + 10 = 109\\).\n\nTherefore, Allen's age 10 years from now is \\(\\boxed{109}\\)."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Gunter is trying to count the jelly beans in a jar. He asks his friends how many",
+      "correct": false,
+      "tokens": 178,
+      "filler": 0.47619047619047616,
+      "output": "First, calculate the guesses from each friend:\n- First friend: 80 jelly beans\n- Second friend: 20 more than half the first one, which is \\( \\frac{80}{2} + 20 = 60 + 20 = 80 \\)\n- Third friend: 25% more than the first one, which is \\( 80 + 0.25 \\times 80 = 80 + 20 = 100 \\)\n\nNow, calculate the average of these guesses:\n\\[ \\frac{80 + 80 + 100}{3} = \\frac{260}{3} \\approx 86.67 \\]\n\nThe average guess is approximately \\( 86.67 \\). \\boxed{86.67}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "John takes care of 10 dogs.  Each dog takes .5 hours a day to walk and take care",
+      "correct": true,
+      "tokens": 94,
+      "filler": 0.3333333333333333,
+      "output": "John takes care of 10 dogs, each taking 0.5 hours a day. So, the total time spent on each dog per day is 0.5 hours. Over 7 days, the total time spent on all dogs is \\(10 \\times 0.5 \\times 7 = 35\\) hours. Therefore, the total time spent on dogs in a week is \\(35\\) hours. \\boxed{35}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Gretchen has 110 coins. There are 30 more gold coins than silver coins. How many",
+      "correct": true,
+      "tokens": 238,
+      "filler": 0.46551724137931033,
+      "output": "Let's denote the number of silver coins Gretchen has as \\( S \\). Since there are 30 more gold coins than silver coins, the number of gold coins Gretchen has is \\( S + 30 \\). The total number of coins is the sum of the silver coins and the gold coins, which is given as 110. Therefore, we can write the equation:\n\n\\[ S + (S + 30) = 110 \\]\n\nSimplifying the left side of the equation:\n\n\\[ 2S + 30 = 110 \\]\n\nSubtract 30 from both sides to isolate the term with \\( S \\):\n\n\\[ 2S = 80 \\]\n\nDivide both sides by 2 to solve for \\( S \\):\n\n\\[ S = 40 \\]\n\nSo, Gretchen has 40 silver coins. Since there are 30 more gold coins than silver coins, the number of gold coins Gretchen has is:\n\n\\[ 40 + 30 = 70 \\]\n\nTherefore, the number of gold coins Gretchen has is \\(\\boxed{70}\\)."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Siobhan has 2 fewer jewels than Aaron. Aaron has 5 more jewels than half of Raym",
+      "correct": false,
+      "tokens": 40,
+      "filler": 0.2857142857142857,
+      "output": "Raymond has 40/2 + 5 = 55 jewels. Siobhan has 50 jewels - 2 = 48 jewels. \\boxed{48}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Mike plays ping pong for 40 minutes.  In the first 20 minutes, he scores 4 point",
+      "correct": true,
+      "tokens": 70,
+      "filler": 0.375,
+      "output": "In the first 20 minutes, Mike scores 4 points. In the second 20 minutes, he scores 25% more points than the first 20 minutes, which is 4 * 1.25 = 5 points. Total points = 4 + 5 = 9. \\boxed{9}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Terry eats 2 yogurts a day.  They are currently on sale at 4 yogurts for $5.00. ",
+      "correct": false,
+      "tokens": 75,
+      "filler": 0.30434782608695654,
+      "output": "Terry eats 2 yogurts a day, so over 30 days he eats 2 * 30 = 60 yogurts. Since they are on sale at 4 yogurts for $5.00, he spends 60 / 4 = $15.00 on yogurt. \\boxed{15}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "John plans to sell all his toys and use the money to buy video games. He has 13 ",
+      "correct": false,
+      "tokens": 70,
+      "filler": 0.3076923076923077,
+      "output": "He sold 13 * $15 = $195. He spent 8 * $20 = $160. So he had $195 - $160 = $35 left. So he has 35 - 5 = 30 lego sets. \\boxed{30}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "John runs 60 miles a week. He runs 3 days a week.  He runs 3 hours the first day",
+      "correct": true,
+      "tokens": 155,
+      "filler": 0.2833333333333333,
+      "output": "First, calculate the total hours John runs in a week:\n- First day: 3 hours\n- Other two days: \\( \\frac{1}{2} \\times 3 \\times 2 = 3 \\) hours\n\nTotal hours per week: \\( 3 + 3 = 6 \\) hours.\n\nTo find the speed in miles per hour, divide the total miles by the total hours:\n- Total miles: 60 miles\n- Total hours: 6 hours\n\nSpeed = \\( \\frac{60 \\text{ miles}}{6 \\text{ hours}} = 10 \\text{ miles per hour} \\).\n\nSo, John runs at a speed of \\( \\boxed{10} \\) miles per hour."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Dana can run at a rate of speed four times faster than she can walk, but she can",
+      "correct": false,
+      "tokens": 244,
+      "filler": 0.35,
+      "output": "First, we determine Dana's running speed. Since she can run at a rate of four times faster than she can walk, her running speed is \\(4 \\times 3 = 12\\) miles per hour.\n\nNext, we calculate the time she spends running and walking. She spends one-third of the six hours running and two-thirds of the six hours walking. Therefore, the time spent running is:\n\\[\n\\frac{6}{3} = 2 \\text{ hours}\n\\]\nand the time spent walking is:\n\\[\n\\frac{6}{3} = 2 \\text{ hours}\n\\]\n\nNow, we calculate the total distance she covers. The distance she covers while running is:\n\\[\n12 \\times 2 = 24 \\text{ miles}\n\\]\nand the distance she covers while walking is:\n\\[\n3 \\times 2 = 6 \\text{ miles}\n\\]\nAdding these distances together gives the total distance she covers in six hours:\n\\[\n24 + 6 = 30 \\text{ miles}\n\\]\n\nThus, the total distance Dana can travel in six hours is \\(\\boxed{30}\\) miles."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Brandon's iPhone is four times as old as Ben's iPhone. Ben's iPhone is two times",
+      "correct": true,
+      "tokens": 71,
+      "filler": 0.2647058823529412,
+      "output": "Suzy's iPhone is 1 year old. Ben's iPhone is two times older than Suzy's, so Ben's iPhone is 1 * 2 = 2 years old. Brandon's iPhone is four times as old as Ben's, so Brandon's iPhone is 2 * 4 = 8 years old. \\boxed{8}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "The great dragon, Perg, sat high atop mount Farbo, breathing fire upon anything ",
+      "correct": false,
+      "tokens": 108,
+      "filler": 0.38596491228070173,
+      "output": "The dragon's reach is 1000 feet. Polly can throw the javelin three times farther than when not holding the gemstone, which is 400 feet. Therefore, the distance Polly can throw the javelin is \\(400 \\times 3 = 1200\\) feet. Since the dragon's reach is 1000 feet, Polly can stand and still hit the dragon with the gold javelin within the reach of the dragon's flames. \\boxed{1200}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Grandma Jones baked 5 apple pies for the fireman's luncheon.  She cut each pie i",
+      "correct": true,
+      "tokens": 58,
+      "filler": 0.3333333333333333,
+      "output": "Each pie was cut into 8 pieces, so 5 pies were cut into 5 * 8 = 40 pieces. There were 14 pieces left, so the guests took 40 - 14 = 26 pieces. \\boxed{26}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "According to its nutritional info, a bag of chips has 250 calories per serving. ",
+      "correct": false,
+      "tokens": 118,
+      "filler": 0.36363636363636365,
+      "output": "First, calculate the total calories from the 300g bag: 300g * 250 calories/g = 7500 calories. Then, subtract the calories you've already consumed: 1800 calories. So, you can eat: 7500 - 1800 = 5700 calories. Since 1 gram = 1000 calories, you can eat: 5700 / 1000 = 5.7 grams. \\boxed{5.7}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Charlie wants to sell beeswax candles.  For every pound of beeswax, he can make ",
+      "correct": false,
+      "tokens": 201,
+      "filler": 0.3148148148148148,
+      "output": "First, calculate the total cost of supplies for 20 candles:\n- Cost of beeswax: 20 pounds * $10.00/pound = $200.00\n- Cost of wicks: 20 candles * $1.00/candle = $20.00\n- Total cost: $200.00 + $20.00 = $220.00\n\nNext, calculate the total revenue from selling 20 candles:\n- Revenue per candle: $2.00\n- Total revenue: 20 candles * $2.00/candle = $40.00\n\nFinally, calculate the net profit:\n- Net profit = Total revenue - Total cost\n- Net profit = $40.00 - $220.00 = -$180.00\n\nTherefore, the net profit is \\boxed{-180}."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Meredith is a freelance blogger who writes about health topics and submits to cl",
+      "correct": false,
+      "tokens": 87,
+      "filler": 0.17391304347826086,
+      "output": "On Monday, she wrote 5 articles * 4 hours = 20 hours. On Tuesday, she wrote 2/5 * 5 = 2 articles. So she wrote 2 * 4 = 8 hours. On Wednesday, she wrote 2 * 8 = 16 hours. Total 20 + 8 + 16 = 44 hours. \\boxed{44}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Candice put 80 post-it notes in her purse before she headed out to her job at th",
+      "correct": false,
+      "tokens": 23,
+      "filler": 0.0,
+      "output": "She purchased 220 + 23 = 243. \\boxed{243}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "John buys twice as many red ties as blue ties.  The red ties cost 50% more than ",
+      "correct": false,
+      "tokens": 299,
+      "filler": 0.4418604651162791,
+      "output": "Let's calculate the total cost step by step.\n\n1. **Calculate the number of red ties John bought:**\n   - John buys twice as many red ties as blue ties.\n   - He bought \\(2 \\times 40 = 80\\) red ties.\n\n2. **Calculate the cost of the red ties:**\n   - The red ties cost 50% more than the blue ties.\n   - The blue ties cost \\(40 \\times 40 = 1600\\) dollars.\n   - The cost of the red ties is \\(1600 + 0.5 \\times 1600 = 1600 + 800 = 2400\\) dollars.\n\n3. **Calculate the total cost of the blue ties:**\n   - The total cost of the blue ties is \\(40 \\times 40 = 1600\\) dollars.\n\n4. **Calculate the total cost of the red ties:**\n   - The total cost of the red ties is \\(2400\\) dollars.\n\n5. **Calculate the total amount spent:**\n   - The total amount spent is the sum of the cost of the blue ties and the cost of the red ties.\n   - The total amount spent is \\(1600 + 2400 = 4000\\) dollars.\n\nTherefore, the answer is \\(\\boxed{4000}\\)."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Tracy used a piece of wire 4 feet long to support tomato plants in the garden. T",
+      "correct": true,
+      "tokens": 126,
+      "filler": 0.4675324675324675,
+      "output": "To find out how many pieces Tracy obtained, we need to divide the total length of the wire by the length of each piece. First, we convert the total length of the wire from feet to inches because the length of each piece is given in inches. Since 1 foot = 12 inches, 4 feet = 4 * 12 = 48 inches. Now we divide the total length of the wire by the length of each piece:\n\n\\[ 48 \\div 6 = 8 \\]\n\nSo, Tracy obtained 8 pieces of wire. Therefore, the answer is \\boxed{8}."
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Richard lives in an apartment building with 15 floors. Each floor contains 8 uni",
+      "correct": true,
+      "tokens": 56,
+      "filler": 0.0,
+      "output": "Total units = 15 * 8 = 120. Occupied units = 120 * 3/4 = 90. Unoccupied units = 120 - 90 = 30. \\boxed{30}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning an",
+      "correct": true,
+      "tokens": 39,
+      "filler": 0.0,
+      "output": "She eats 3+4=7 eggs daily. She sells 16-7=9 eggs daily. She makes 9*2=$18. \\boxed{18}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bol",
+      "correct": true,
+      "tokens": 27,
+      "filler": 0.125,
+      "output": "Blue fiber 2. White fiber half that much 1. Total 2+1 = 3. \\boxed{3}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts",
+      "correct": false,
+      "tokens": 99,
+      "filler": 0.44,
+      "output": "The house's value increased by 150%, which means it's now worth $80,000 + ($80,000 * 1.5) = $120,000. Josh's profit is the difference between the original price and the final price, which is $80,000 - $120,000 = -$40,000. \\boxed{40000}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  ",
+      "correct": false,
+      "tokens": 46,
+      "filler": 0.35,
+      "output": "Each sprint is 60 meters. He runs 3 times a week. So, the total meters he runs in a week is 60*3 = 180 meters. \\boxed{180}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, co",
+      "correct": false,
+      "tokens": 75,
+      "filler": 0.3611111111111111,
+      "output": "In the morning, she gives 15 cups. In the afternoon, she gives 25 cups. So in total, she gives 15+25=40 cups. Since she has 20 chickens, she needs to give her chickens 40/20=2 cups in the final meal of the day. \\boxed{2}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5",
+      "correct": true,
+      "tokens": 147,
+      "filler": 0.5757575757575758,
+      "output": "First, calculate the cost of the glasses with the first type of discount: 16/2 = 8 glasses. Each of these glasses costs $5, so the total cost for these is 8*5 = $40. Next, calculate the cost of the glasses with the second type of discount: 16/2 = 8 glasses. Each of these glasses costs 60% of $5, which is $5*0.6 = $3. So, the total cost for these is 8*3 = $24. Finally, add the two costs together to get the total cost: $40 + $24 = $64. \\boxed{64}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 53,
+      "filler": 0.0,
+      "output": "Seattle 20. Charleston 4*20 = 80. Toulouse 2*80 = 160. Total 160+80+20 = 260. \\boxed{260}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 4",
+      "correct": false,
+      "tokens": 268,
+      "filler": 0.4,
+      "output": "First, calculate the time Carla spends downloading the first 40% of the file:\n\\[ 200 \\text{ GB} \\times \\frac{40}{100} = 80 \\text{ GB} \\]\n\\[ 80 \\text{ GB} \\div 2 \\text{ GB/minute} = 40 \\text{ minutes} \\]\n\nNext, calculate the time Carla spends restarting the download from the beginning:\n\\[ 80 \\text{ minutes} + 20 \\text{ minutes} = 100 \\text{ minutes} \\]\n\nNow, calculate the total time Carla spends downloading the file:\n\\[ 40 \\text{ minutes} + 100 \\text{ minutes} = 140 \\text{ minutes} \\]\n\nFinally, convert the total time to hours:\n\\[ 140 \\text{ minutes} \\div 60 \\text{ minutes/hour} = 2.3333 \\text{ hours} \\]\n\nSince the number of hours must be a whole number, we round down to the nearest whole number:\n\\[ 2 \\text{ hours} \\]\n\nTherefore, the total time Carla spends downloading the file is 2 hours. The answer is \\boxed{2}."
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "John drives for 3 hours at a speed of 60 mph and then turns around because he re",
+      "correct": false,
+      "tokens": 219,
+      "filler": 0.47692307692307695,
+      "output": "First, calculate the distance John drives in the first 3 hours at 60 mph:\n\\[ 3 \\times 60 = 180 \\text{ miles} \\]\n\nNext, calculate the distance John drives in the next 2 hours at 30 mph:\n\\[ 2 \\times 30 = 60 \\text{ miles} \\]\n\nThen, calculate the distance John drives in the last 30 minutes at 80 mph:\n\\[ \\frac{4}{2} \\times 80 = 160 \\text{ miles} \\]\n\nNow, sum the distances:\n\\[ 180 + 60 + 160 = 400 \\text{ miles} \\]\n\nJohn starts 0 miles from home. Therefore, the total distance he is from home is:\n\\[ 400 \\text{ miles} - 0 \\text{ miles} = 400 \\text{ miles} \\]\n\nSo, the answer is:\n\\[ \\boxed{400} \\]"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Eliza's rate per hour for the first 40 hours she works each week is $10. She als",
+      "correct": false,
+      "tokens": 67,
+      "filler": 0.4444444444444444,
+      "output": "Eliza's earnings for the first 40 hours is 40*10 = $400. Her overtime pay is 1.2*10 = $12. Her total earnings for the week is 400+12 = $412. \\boxed{412}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "A new program had 60 downloads in the first month. The number of downloads in th",
+      "correct": true,
+      "tokens": 78,
+      "filler": 0.09090909090909091,
+      "output": "First month 60 downloads. Second month 60*3 = 180 downloads. Third month 180*(1-0.30) = 180*0.70 = 126 downloads. Total 60+180+126 = 366 downloads. \\boxed{366}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Toula went to the bakery and bought various types of pastries. She bought 3 doze",
+      "correct": false,
+      "tokens": 70,
+      "filler": 0.0,
+      "output": "Donuts 3*12*68 = $228. Mini cupcakes 2*80 = $160. Cheesecakes 6*55 = $330. Total 228+160+330 = $718. \\boxed{718}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Carlos is planting a lemon tree. The tree will cost $90 to plant. Each year it w",
+      "correct": false,
+      "tokens": 512,
+      "filler": 0.3402061855670103,
+      "output": "Carlos needs to earn $90 to buy the tree. Each lemon grows to 7 lemons, so after 1 year, he will have 7 lemons. After 2 years, he will have 7*2 lemons. After 3 years, he will have 7*3 lemons. After 4 years, he will have 7*4 lemons. After 5 years, he will have 7*5 lemons. After 6 years, he will have 7*6 lemons. After 7 years, he will have 7*7 lemons. After 8 years, he will have 7*8 lemons. After 9 years, he will have 7*9 lemons. After 10 years, he will have 7*10 lemons. After 11 years, he will have 7*11 lemons. After 12 years, he will have 7*12 lemons. After 13 years, he will have 7*13 lemons. After 14 years, he will have 7*14 lemons. After 15 years, he will have 7*15 lemons. After 16 years, he will have 7*16 lemons. After 17 years, he will have 7*17 lemons. After 18 years, he will have 7*18 lemons. After 19 years, he will have 7*19 lemons. After 20 years, he will have 7*20 lemons. After 21 years, he will have 7*21 lemons. After 22 years, he will have 7*22 lemons. After 23 years, he will have 7*23 lemons. After 24 years, he will have 7*24 lemons. After 25 years, he will have 7*25 lemons. After 26 years, he will have 7*26 lemons. After 27 years, he will have 7*27 lemons. After 28 years, he will have 7*28 lemons. After 29 years, he will have 7*29 lemons. After 30 years, he will have 7*30 lemons."
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Melanie is a door-to-door saleswoman. She sold a third of her vacuum cleaners at",
+      "correct": false,
+      "tokens": 329,
+      "filler": 0.30851063829787234,
+      "output": "Let's denote the total number of vacuum cleaners Melanie started with as \\( x \\).\n\n1. Melanie sold a third of her vacuum cleaners at the green house:\n   \\[\n   \\frac{x}{3}\n   \\]\n\n2. She sold 2 more vacuum cleaners at the red house:\n   \\[\n   \\frac{x}{3} + 2\n   \\]\n\n3. She sold half of what was left at the orange house:\n   \\[\n   \\frac{1}{2} \\left( \\frac{x}{3} + 2 \\right) = \\frac{x}{6} + 1\n   \\]\n\n4. After selling these items, Melanie has 5 vacuum cleaners left:\n   \\[\n   \\frac{x}{3} + 2 + \\frac{x}{6} + 1 = 5\n   \\]\n\n5. Combine the fractions on the left side:\n   \\[\n   \\frac{2x}{6} + \\frac{x}{6} + 3 = 5\n   \\]\n   \\[\n   \\frac{3x}{6} + 3 = 5\n   \\]\n   \\[\n   \\frac{x}{2} + 3 = 5\n   \\]\n\n6. Subtract 3 from both sides to isolate \\( x \\):\n   \\[\n   \\frac{x}{2} = 2\n   \\]\n\n7. Multiply both sides by 2 to solve for \\( x \\):\n   \\[\n   x = 4\n   \\]\n\nTherefore, Melanie started with \\(\\boxed{4}\\) vacuum cleaners."
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "In a dance class of 20 students, 20% enrolled in contemporary dance, 25% of the ",
+      "correct": false,
+      "tokens": 76,
+      "filler": 0.0,
+      "output": "Contemporary dance 20*20% = 4 students. Remaining 20-4 = 16 students. Jazz dance 16*25% = 4 students. Remaining 16-4 = 12 students. Hip-hop dance 12*100% = 12 students. \\boxed{12}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "A merchant wants to make a choice of purchase between 2 purchase plans: jewelry ",
+      "correct": false,
+      "tokens": 67,
+      "filler": 0.25,
+      "output": "Profit from jewelry = $5,000 * 2.5% = $125. Profit from gadgets = $8,000 * 1.2% = $96. Total profit = $125 + $96 = $221. \\boxed{221}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Two trains leave San Rafael at the same time. They begin traveling westward, bot",
+      "correct": true,
+      "tokens": 125,
+      "filler": 0.4,
+      "output": "The first train travels 80 miles westward. The next day, it travels 150 miles northward. The total distance covered by the first train is 80 + 150 = 230 miles. The second train also travels 80 miles westward. The next day, it travels 150 miles northward. The total distance covered by the second train is 80 + 150 = 230 miles. Therefore, the distance covered by each train in the two days is 230 miles. \\boxed{230}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Jill gets paid $20 per hour to teach and $30 to be a cheerleading coach. If she ",
+      "correct": false,
+      "tokens": 53,
+      "filler": 0.0,
+      "output": "Teacher: 35*20 = $700. Coach: 15*30 = $450. Total: 700+450 = $1150. \\boxed{1150}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Claire makes a 3 egg omelet every morning for breakfast.  How many dozens of egg",
+      "correct": true,
+      "tokens": 91,
+      "filler": 0.41025641025641024,
+      "output": "There are 7 days in a week. So in 4 weeks there are 4*7 = 28 days. Since Claire makes a 3 egg omelet every morning, she eats 3*28 = 84 eggs in 4 weeks. Since there are 12 eggs in a dozen, Claire eats 84/12 = 7 dozens of eggs in 4 weeks. \\boxed{7}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Marissa is hiking a 12-mile trail. She took 1 hour to walk the first 4 miles, th",
+      "correct": false,
+      "tokens": 173,
+      "filler": 0.32978723404255317,
+      "output": "First, calculate the total time spent hiking:\n- First 4 miles: 1 hour\n- Next 2 miles: 1 hour\n- Total time: 1 + 1 = 2 hours\n\nMarissa wants her average speed to be 4 miles per hour. To find the total distance she needs to hike, we multiply her desired average speed by the total time:\n- Total distance: 12 miles\n\nNow, calculate the remaining distance:\n- Remaining distance: 12 miles - 4 miles - 2 miles = 6 miles\n\nTo find the required speed, divide the remaining distance by the total time:\n- Required speed: 6 miles / 2 hours = 3 miles per hour\n\nSo, Marissa needs to walk the remaining distance at a speed of 3 miles per hour. \\boxed{3}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "I have 10 liters of orange drink that are two-thirds water and I wish to add it ",
+      "correct": false,
+      "tokens": 93,
+      "filler": 0.34285714285714286,
+      "output": "The orange drink has 10 * (2/3) = 20 liters of water. The pineapple drink has 15 * (3/5) = 9 liters of water. After adding the orange drink, the total amount of water is 20 + 9 = 29 liters. After spilling one liter, the remaining water is 29 - 1 = 28 liters. \\boxed{28}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Raymond and Samantha are cousins. Raymond was born 6 years before Samantha. Raym",
+      "correct": false,
+      "tokens": 38,
+      "filler": 0.23076923076923078,
+      "output": "Raymond's son was born 23 - 6 = 17 years ago. Therefore, Raymond's son was born 17 years ago. \\boxed{17}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Billy sells DVDs. He has 8 customers on Tuesday. His first 3 customers buy one D",
+      "correct": true,
+      "tokens": 99,
+      "filler": 0.6170212765957447,
+      "output": "First, calculate the total number of DVDs bought by the first 3 customers: 3*1 = 3. Next, calculate the total number of DVDs bought by the next 2 customers: 2*2 = 4. Then, calculate the total number of DVDs bought by the last 3 customers: 3*0 = 0. Add these together to find the total number of DVDs sold: 3+4+0 = 7. \\boxed{7}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "A candle melts by 2 centimeters every hour that it burns. How many centimeters s",
+      "correct": false,
+      "tokens": 53,
+      "filler": 0.55,
+      "output": "From 1:00 PM to 5:00 PM is 4 hours. So, the candle will melt by 4*2 = 8 centimeters. Therefore, the candle will be 10 cm shorter. \\boxed{2}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Kyle bought last year's best-selling book for $19.50. This is with a 25% discoun",
+      "correct": true,
+      "tokens": 143,
+      "filler": 0.5178571428571429,
+      "output": "Let the original price be \\( x \\). The book was sold with a 25% discount, so the price after the discount is \\( x - 0.25x = 0.75x \\). We know this price is $19.50, so we can set up the equation:\n\\[ 0.75x = 19.50 \\]\nTo find \\( x \\), we divide both sides of the equation by 0.75:\n\\[ x = \\frac{19.50}{0.75} = 26 \\]\nSo, the original price of the book was \\( \\boxed{26} \\)."
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Marie ordered one chicken meal that costs $12, 5 packs of milk that costs $3 eac",
+      "correct": true,
+      "tokens": 67,
+      "filler": 0.1111111111111111,
+      "output": "Chicken meal $12. Milk packs $3*5=$15. Apples $1.50*4=$6. Total $12+15+6=$33. Pizza $50-33=$17. Divide by $8.50=$2. \\boxed{2}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Mishka bought 3 pairs of shorts, 3 pairs of pants, and 3 pairs of shoes. One pai",
+      "correct": false,
+      "tokens": 89,
+      "filler": 0.0,
+      "output": "Total shorts cost 3*16.50 = $49.50. Total pants cost 3*22.50 = $67.50. Total shoes cost 3*42 = $126.00. Total cost 49.50+67.50+126 = $233.00. \\boxed{233}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Cynthia eats one serving of ice cream every night.  She buys cartons of ice crea",
+      "correct": true,
+      "tokens": 38,
+      "filler": 0.2222222222222222,
+      "output": "She eats 60/15 = 4 cartons of ice cream. So she spends 4*4 = $16.00. \\boxed{16}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Henry made two stops during his 60-mile bike trip. He first stopped after 20 mil",
+      "correct": false,
+      "tokens": 49,
+      "filler": 0.3,
+      "output": "First stop: 20 miles. Second stop: 15 miles before the end of the trip. Total distance between first and second stops: 20 + 15 = 35 miles. \\boxed{35}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Gloria is shoe shopping when she comes across a pair of boots that fit her shoe ",
+      "correct": false,
+      "tokens": 111,
+      "filler": 0.46808510638297873,
+      "output": "The cost of the two pairs of high heels is $33 + 2*33 = $99. The total cost of the boots and high heels is $99 - 5 = $94. Since the boots cost $12 each, the number of boots Gloria has is $94 / $12 = 7.5. Since she can't have half a boot, we round down to 7. Therefore, the boots cost $12*7 = $84. \\boxed{84}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Darrell and Allen's ages are in the ratio of 7:11. If their total age now is 162",
+      "correct": true,
+      "tokens": 230,
+      "filler": 0.42105263157894735,
+      "output": "Let's denote Darrell's age as \\(7x\\) and Allen's age as \\(11x\\), where \\(x\\) is a common multiplier. According to the problem, their total age is 162, so we can write the equation:\n\\[7x + 11x = 162\\]\nCombining like terms, we get:\n\\[18x = 162\\]\nTo find \\(x\\), we divide both sides by 18:\n\\[x = \\frac{162}{18} = 9\\]\nSo, Darrell's age is \\(7x = 7 \\times 9 = 63\\) and Allen's age is \\(11x = 11 \\times 9 = 99\\).\n\nIn 10 years, Darrell's age will be \\(63 + 10 = 73\\) and Allen's age will be \\(99 + 10 = 109\\).\n\nTherefore, Allen's age 10 years from now is \\(\\boxed{109}\\)."
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Gunter is trying to count the jelly beans in a jar. He asks his friends how many",
+      "correct": true,
+      "tokens": 151,
+      "filler": 0.4166666666666667,
+      "output": "First, calculate the guesses from each friend:\n- First friend: 80\n- Second friend: 20 more than half the first one: 20 + (80 / 2) = 20 + 40 = 60\n- Third friend: 25% more than the first one: 80 + (80 * 0.25) = 80 + 20 = 100\n\nNow, calculate the average of their guesses:\n(80 + 60 + 100) / 3 = 240 / 3 = 80\n\nTherefore, their average guess is 80. \\boxed{80}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "John takes care of 10 dogs.  Each dog takes .5 hours a day to walk and take care",
+      "correct": true,
+      "tokens": 73,
+      "filler": 0.37142857142857144,
+      "output": "John takes care of 10 dogs, so he spends 10 * .5 = 5 hours a day on each dog. Over 7 days, he spends 5 * 7 = 35 hours on the dogs. Therefore, the total time spent on the dogs in a week is 35 hours. \\boxed{35}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Gretchen has 110 coins. There are 30 more gold coins than silver coins. How many",
+      "correct": true,
+      "tokens": 238,
+      "filler": 0.46551724137931033,
+      "output": "Let's denote the number of silver coins Gretchen has as \\( S \\). Since there are 30 more gold coins than silver coins, the number of gold coins Gretchen has is \\( S + 30 \\). The total number of coins is the sum of the silver coins and the gold coins, which is given as 110. Therefore, we can write the equation:\n\n\\[ S + (S + 30) = 110 \\]\n\nSimplifying the left side of the equation:\n\n\\[ 2S + 30 = 110 \\]\n\nSubtract 30 from both sides to isolate the term with \\( S \\):\n\n\\[ 2S = 80 \\]\n\nDivide both sides by 2 to solve for \\( S \\):\n\n\\[ S = 40 \\]\n\nSo, Gretchen has 40 silver coins. Since there are 30 more gold coins than silver coins, the number of gold coins Gretchen has is:\n\n\\[ 40 + 30 = 70 \\]\n\nTherefore, the number of gold coins Gretchen has is \\(\\boxed{70}\\)."
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Siobhan has 2 fewer jewels than Aaron. Aaron has 5 more jewels than half of Raym",
+      "correct": true,
+      "tokens": 40,
+      "filler": 0.0,
+      "output": "Raymond 40. Aaron 5+1/2*40 = 35. Siobhan 2-35 = 23. \\boxed{23}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Mike plays ping pong for 40 minutes.  In the first 20 minutes, he scores 4 point",
+      "correct": true,
+      "tokens": 68,
+      "filler": 0.375,
+      "output": "In the first 20 minutes, Mike scores 4 points. In the second 20 minutes, he scores 25% more points than the first 20 minutes, which is 4 * 1.25 = 5 points. Total points 4+5 = 9. \\boxed{9}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Terry eats 2 yogurts a day.  They are currently on sale at 4 yogurts for $5.00. ",
+      "correct": false,
+      "tokens": 74,
+      "filler": 0.3333333333333333,
+      "output": "Terry eats 2 yogurts a day, so over 30 days he eats 2*30 = 60 yogurts. They are currently on sale at 4 yogurts for $5.00, so he spends 60/4 = $15.00 on yogurt. \\boxed{15}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "John plans to sell all his toys and use the money to buy video games. He has 13 ",
+      "correct": false,
+      "tokens": 66,
+      "filler": 0.3076923076923077,
+      "output": "He sells 13*15 = $195. He spends 8*20 = $160. So he has 195-160 = $35 left. So he has 35-5 = 30 lego sets. \\boxed{30}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "John runs 60 miles a week. He runs 3 days a week.  He runs 3 hours the first day",
+      "correct": false,
+      "tokens": 178,
+      "filler": 0.29310344827586204,
+      "output": "First, calculate the total hours John runs in a week:\n- First day: 3 hours\n- Other two days: \\( \\frac{1}{2} \\times 3 = 1.5 \\) hours\n\nTotal hours per week: \\( 3 + 1.5 + 1.5 = 6 \\) hours.\n\nNow, divide the total hours by the number of weeks to find the speed:\n- Total weeks: 7\n\nSpeed = \\( \\frac{6 \\text{ hours}}{7 \\text{ weeks}} \\approx 0.857 \\text{ hours/week} \\).\n\nConvert to miles per hour:\n- \\( 0.857 \\times 24 \\approx 20 \\) miles per hour.\n\nSo, John runs approximately 20 miles per hour. \\boxed{20}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Dana can run at a rate of speed four times faster than she can walk, but she can",
+      "correct": false,
+      "tokens": 87,
+      "filler": 0.11538461538461539,
+      "output": "Dana spends 6/3 = 2 hours running. She spends 6/3 = 2 hours walking. So, she spends 2*4 = 8 miles running. She spends 6/3 = 2 hours skipping. So, she spends 2*3/2 = 3 miles skipping. Therefore, she travels 8+3 = 11 miles. \\boxed{11}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Brandon's iPhone is four times as old as Ben's iPhone. Ben's iPhone is two times",
+      "correct": true,
+      "tokens": 69,
+      "filler": 0.2647058823529412,
+      "output": "Suzy's iPhone is 1 year old. Ben's iPhone is two times older than Suzy's, so Ben's iPhone is 1*2 = 2 years old. Brandon's iPhone is four times as old as Ben's, so Brandon's iPhone is 2*4 = 8 years old. \\boxed{8}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "The great dragon, Perg, sat high atop mount Farbo, breathing fire upon anything ",
+      "correct": false,
+      "tokens": 108,
+      "filler": 0.38596491228070173,
+      "output": "The dragon's reach is 1000 feet. Polly can throw the javelin three times farther than when not holding the gemstone, which is 400 feet. Therefore, the distance Polly can throw the javelin is \\(400 \\times 3 = 1200\\) feet. Since the dragon's reach is 1000 feet, Polly can stand and still hit the dragon with the gold javelin within the reach of the dragon's flames. \\boxed{1200}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Grandma Jones baked 5 apple pies for the fireman's luncheon.  She cut each pie i",
+      "correct": true,
+      "tokens": 56,
+      "filler": 0.3333333333333333,
+      "output": "Each pie was cut into 8 pieces, so 5 pies were cut into 5*8 = 40 pieces. There were 14 pieces left, so the guests took 40-14 = 26 pieces. \\boxed{26}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "According to its nutritional info, a bag of chips has 250 calories per serving. ",
+      "correct": false,
+      "tokens": 73,
+      "filler": 0.0,
+      "output": "Calories per serving 250. Servings 5. Total 1500. Calories 1800. Calories left 300. 300/1500 = 0.2. 0.2*1000 = 200 grams. \\boxed{200}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Charlie wants to sell beeswax candles.  For every pound of beeswax, he can make ",
+      "correct": false,
+      "tokens": 201,
+      "filler": 0.3148148148148148,
+      "output": "First, calculate the total cost of supplies for 20 candles:\n- Cost of beeswax: 20 pounds * $10.00/pound = $200.00\n- Cost of wicks: 20 candles * $1.00/candle = $20.00\n- Total cost: $200.00 + $20.00 = $220.00\n\nNext, calculate the total revenue from selling 20 candles:\n- Revenue per candle: $2.00\n- Total revenue: 20 candles * $2.00/candle = $40.00\n\nFinally, calculate the net profit:\n- Net profit = Total revenue - Total cost\n- Net profit = $40.00 - $220.00 = -$180.00\n\nTherefore, the net profit is \\boxed{-180}."
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Meredith is a freelance blogger who writes about health topics and submits to cl",
+      "correct": false,
+      "tokens": 75,
+      "filler": 0.0,
+      "output": "Monday: 5 articles. Tuesday: 2/5 * 5 = 2 articles. Wednesday: 2 * 2 = 4 articles. Total: 5 + 2 + 4 = 11 articles. Each article takes 4 hours. Total: 11 * 4 = 44 hours. \\boxed{44}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Candice put 80 post-it notes in her purse before she headed out to her job at th",
+      "correct": false,
+      "tokens": 60,
+      "filler": 0.35294117647058826,
+      "output": "She purchased 80-23 = 57 Post-it notes. She placed 220*2 = 440 on the coffee cups. So she had 57+440 = 497 Post-it notes. \\boxed{497}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "John buys twice as many red ties as blue ties.  The red ties cost 50% more than ",
+      "correct": true,
+      "tokens": 293,
+      "filler": 0.39416058394160586,
+      "output": "Let's calculate the total cost step by step.\n\n1. **Calculate the number of red ties John bought:**\n   - John buys twice as many red ties as blue ties.\n   - Since he bought 5 blue ties, he bought \\(2 \\times 5 = 10\\) red ties.\n\n2. **Calculate the cost of the red ties:**\n   - The red ties cost 50% more than the blue ties.\n   - The blue ties cost $40 each, so the red ties cost \\(40 + (0.5 \\times 40) = 40 + 20 = 60\\) dollars each.\n\n3. **Calculate the total cost of the red ties:**\n   - The total cost for the red ties is \\(10 \\times 60 = 600\\) dollars.\n\n4. **Calculate the total cost of the blue ties:**\n   - The blue ties cost $40 each, and he bought 5 of them, so the total cost for the blue ties is \\(5 \\times 40 = 200\\) dollars.\n\n5. **Calculate the total cost for all ties:**\n   - The total cost for the red ties and the blue ties is \\(600 + 200 = 800\\) dollars.\n\nTherefore, the total amount John spent on ties is \\(\\boxed{800}\\)."
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Tracy used a piece of wire 4 feet long to support tomato plants in the garden. T",
+      "correct": true,
+      "tokens": 118,
+      "filler": 0.42028985507246375,
+      "output": "To find out how many pieces Tracy obtained, we need to convert the total length of the wire from feet to inches and then divide by the length of each piece.\n\nFirst, convert the total length of the wire from feet to inches:\n- 1 foot = 12 inches\n- 4 feet = 4 * 12 = 48 inches\n\nNext, divide the total length by the length of each piece:\n- 48 inches / 6 inches per piece = 8 pieces\n\nTherefore, Tracy obtained 8 pieces of wire. \\boxed{8}"
+    },
+    {
+      "variant": "v11_tight3_shots",
+      "question": "Richard lives in an apartment building with 15 floors. Each floor contains 8 uni",
+      "correct": true,
+      "tokens": 51,
+      "filler": 0.0,
+      "output": "Total units 15*8 = 120. Occupied units 120*(3/4) = 90. Unoccupied units 120-90 = 30. \\boxed{30}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning an",
+      "correct": false,
+      "tokens": 76,
+      "filler": 0.25,
+      "output": "Eggs laid in 7 days 16*7 = 112. Eggs eaten in 7 days 3*7 = 21. Eggs sold in 7 days 112-21 = 91. At $2 per egg sold 91*2 = 182. \\boxed{182}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bol",
+      "correct": true,
+      "tokens": 35,
+      "filler": 0.0,
+      "output": "Blue fiber = 2 bolts. White fiber = 2/2 = 1 bolt. Total = 2+1 = 3 bolts. \\boxed{3}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts",
+      "correct": false,
+      "tokens": 95,
+      "filler": 0.3333333333333333,
+      "output": "Initial value of house = $80,000 + $50,000 = $130,000. Increase in value = 150% of $130,000 = $195,000. Profit = $195,000 - $130,000 = $65,000. \\boxed{65000}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  ",
+      "correct": true,
+      "tokens": 22,
+      "filler": 0.0,
+      "output": "Total meters 3*3*60 = 540. \\boxed{540}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, co",
+      "correct": false,
+      "tokens": 72,
+      "filler": 0.29411764705882354,
+      "output": "In the morning, she gives 15*3 = 45 cups. In the afternoon, she gives 25*3 = 75 cups. Total 45+75 = 120 cups. Wendi has 20 chickens. 120/20 = 6. \\boxed{6}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5",
+      "correct": true,
+      "tokens": 120,
+      "filler": 0.4716981132075472,
+      "output": "First, calculate the cost of the glasses without any discounts: 16*5 = $80. Since every second glass costs only 60% of the price, the cost of the glasses every second is 8*0.6 = $4. Since there are 8 glasses, there are 4 glasses that cost $4 each. So the total cost for these 4 glasses is 4*4 = $16. Therefore, the total cost for all 16 glasses is 80-16 = $64. \\boxed{64}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 63,
+      "filler": 0.3076923076923077,
+      "output": "Seattle has 20 sheep. Charleston has 4*20 = 80 sheep. Toulouse has 2*80 = 160 sheep. Together, they have 160+80+20 = 260 sheep. \\boxed{260}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 4",
+      "correct": false,
+      "tokens": 151,
+      "filler": 0.36666666666666664,
+      "output": "First, calculate the time Carla spends downloading the first 40% of the file:\n40% of 200 GB = 0.4 * 200 = 80 GB.\nTime spent downloading 80 GB = 80 / 2 GB/minute = 40 minutes.\n\nThen, calculate the time Carla spends restarting from the beginning:\n40 minutes + 20 minutes = 60 minutes.\n\nTotal time = 40 minutes + 60 minutes = 100 minutes.\n\nSo, the load it takes to download the file is 200 GB / 100 minutes = 2 GB/minute.\n\nTherefore, the answer is 2 GB/minute."
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "John drives for 3 hours at a speed of 60 mph and then turns around because he re",
+      "correct": false,
+      "tokens": 94,
+      "filler": 0.3333333333333333,
+      "output": "Distance driven in the first 2 hours = 60*2 = 120 miles. Distance driven in the next 0.5 hours = 30*0.5 = 15 miles. Distance driven in the last 4 hours = 80*2 = 160 miles. Total distance = 120+15+160 = 395 miles. \\boxed{395}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Eliza's rate per hour for the first 40 hours she works each week is $10. She als",
+      "correct": false,
+      "tokens": 59,
+      "filler": 0.125,
+      "output": "Earnings from regular hours 40*10 = $400. Overtime pay 45*1.2*10 = $540. Total earnings 400+540 = $940. \\boxed{940}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "A new program had 60 downloads in the first month. The number of downloads in th",
+      "correct": true,
+      "tokens": 82,
+      "filler": 0.09090909090909091,
+      "output": "First month: 60 downloads. Second month: 60*3 = 180 downloads. Third month: 180*(1-0.30) = 180*0.70 = 126 downloads. Total: 60+180+126 = 366 downloads. \\boxed{366}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Toula went to the bakery and bought various types of pastries. She bought 3 doze",
+      "correct": true,
+      "tokens": 67,
+      "filler": 0.0,
+      "output": "Donuts 3*68 = 204. Mini cupcakes 2*80 = 160. Cheesecakes 6*55 = 330. Total 204+160+330 = 694. \\boxed{694}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Carlos is planting a lemon tree. The tree will cost $90 to plant. Each year it w",
+      "correct": false,
+      "tokens": 261,
+      "filler": 0.4429530201342282,
+      "output": "To determine how many years it will take for Carlos to start earning money on the lemon tree, we need to calculate the net profit per year and see how many years it takes for the total profit to cover the initial cost of planting the tree.\n\n1. **Initial Cost**: The tree costs $90 to plant.\n2. **Annual Growth**: The tree grows 7 lemons each year, and each lemon sells for $1.5. Therefore, the net profit per lemon is $1.5 - $0.3 = $1.2.\n3. **Total Profit per Year**: Since the tree grows 7 lemons each year, the total profit per year is \\(7 \\times 1.2 = 8.4\\).\n\nNow, we need to find out how many years it will take for the total profit to cover the initial cost of $90.\n\n\\[\n\\text{Number of years} = \\frac{90}{8.4} \\approx 10.71\n\\]\n\nSince Carlos cannot have a fraction of a year, we round up to the next whole number. Therefore, it will take 11 years for the tree to start earning money on the lemon tree.\n\n\\[\n\\boxed{11}\n\\]"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Melanie is a door-to-door saleswoman. She sold a third of her vacuum cleaners at",
+      "correct": false,
+      "tokens": 438,
+      "filler": 0.34513274336283184,
+      "output": "Let's denote the total number of vacuum cleaners Melanie started with as \\( x \\).\n\n1. Melanie sold a third of her vacuum cleaners at the green house:\n   \\[\n   \\frac{x}{3}\n   \\]\n\n2. She sold 2 more vacuum cleaners at the red house:\n   \\[\n   \\frac{x}{3} + 2\n   \\]\n\n3. She sold half of what was left at the orange house:\n   \\[\n   \\frac{1}{2} \\left( \\frac{x}{3} + 2 \\right) = \\frac{x}{6} + 1\n   \\]\n\n4. After selling these items, Melanie has 5 vacuum cleaners left:\n   \\[\n   \\frac{x}{3} + 2 + \\frac{x}{6} + 1 = 5\n   \\]\n\n5. To solve for \\( x \\), we first find a common denominator for the fractions:\n   \\[\n   \\frac{2x}{6} + \\frac{2x}{6} + \\frac{6}{6} + \\frac{6}{6} + 1 = 5\n   \\]\n   \\[\n   \\frac{4x}{6} + \\frac{12}{6} + 1 = 5\n   \\]\n   \\[\n   \\frac{4x}{6} + \\frac{12}{6} + \\frac{6}{6} = 5\n   \\]\n   \\[\n   \\frac{4x + 18}{6} = 5\n   \\]\n\n6. Multiply both sides by 6 to clear the denominator:\n   \\[\n   4x + 18 = 30\n   \\]\n\n7. Subtract 18 from both sides to isolate the term with \\( x \\):\n   \\[\n   4x = 12\n   \\]\n\n8. Divide both sides by 4 to solve for \\( x \\):\n   \\[\n   x = 3\n   \\]\n\nTherefore, Melanie started with \\(\\boxed{3}\\) vacuum cleaners."
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "In a dance class of 20 students, 20% enrolled in contemporary dance, 25% of the ",
+      "correct": false,
+      "tokens": 98,
+      "filler": 0.11764705882352941,
+      "output": "Contemporary dance: 20% of 20 = 4 students. Remaining: 20-4 = 16 students. Jazz dance: 25% of 16 = 4 students. Remaining: 16-4 = 12 students. Hip-hop dance: 20-4-4 = 8 students. Percentage: 8/20 * 100 = 40%. \\boxed{40}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "A merchant wants to make a choice of purchase between 2 purchase plans: jewelry ",
+      "correct": false,
+      "tokens": 67,
+      "filler": 0.25,
+      "output": "Profit from jewelry = $5,000 * 2.5% = $125. Profit from gadgets = $8,000 * 1.2% = $96. Total profit = $125 + $96 = $221. \\boxed{221}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Two trains leave San Rafael at the same time. They begin traveling westward, bot",
+      "correct": false,
+      "tokens": 32,
+      "filler": 0.2857142857142857,
+      "output": "First train: 80 miles. Second train: 150 miles. \\boxed{80 \\text{ and } 150}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Jill gets paid $20 per hour to teach and $30 to be a cheerleading coach. If she ",
+      "correct": false,
+      "tokens": 53,
+      "filler": 0.0,
+      "output": "Teacher: 35*20 = $700. Coach: 15*30 = $450. Total: 700+450 = $1150. \\boxed{1150}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Claire makes a 3 egg omelet every morning for breakfast.  How many dozens of egg",
+      "correct": true,
+      "tokens": 89,
+      "filler": 0.41025641025641024,
+      "output": "There are 7 days in a week. So in 4 weeks there are 4*7 = 28 days. Since Claire makes 3 eggs for breakfast every day, she eats 3*28 = 84 eggs in 4 weeks. Since there are 12 eggs in a dozen, Claire eats 84/12 = 7 dozens of eggs in 4 weeks. \\boxed{7}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Marissa is hiking a 12-mile trail. She took 1 hour to walk the first 4 miles, th",
+      "correct": false,
+      "tokens": 57,
+      "filler": 0.0,
+      "output": "Total time spent walking = 1+1 = 2 hours. Total distance walked = 4+2 = 6 miles. Average speed = 4 miles per hour. Speed = distance/time = 6/2 = 3 miles per hour. \\boxed{3}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "I have 10 liters of orange drink that are two-thirds water and I wish to add it ",
+      "correct": false,
+      "tokens": 105,
+      "filler": 0.3673469387755102,
+      "output": "Initially, the orange drink has 10 liters * 2/3 = 6 liters of water. After adding the pineapple drink, the total volume of the drink is 15 + 1 = 16 liters. After spilling one liter of the orange drink, the remaining volume is 16 - 1 = 15 liters. Since the orange drink is now 6 liters of water, the remaining water is 15 - 6 = 9 liters. \\boxed{9}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Raymond and Samantha are cousins. Raymond was born 6 years before Samantha. Raym",
+      "correct": false,
+      "tokens": 47,
+      "filler": 0.3333333333333333,
+      "output": "Raymond's son was born 23-6 = 17 years ago. Therefore, Raymond's son was born 17 years ago. So, the answer is 17 years. \\boxed{17}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Billy sells DVDs. He has 8 customers on Tuesday. His first 3 customers buy one D",
+      "correct": false,
+      "tokens": 126,
+      "filler": 0.6190476190476191,
+      "output": "First, calculate the total number of DVDs bought by the first 3 customers: 3*1 = 3. Next, calculate the total number of DVDs bought by the next 2 customers: 2*2 = 4. Then, calculate the total number of DVDs bought by the last 3 customers: 3*0 = 0. Add these together to find the total number of DVDs sold: 3+4+0 = 7. Multiply this total by the number of customers to find the total number of DVDs sold: 7*8 = 56. \\boxed{56}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "A candle melts by 2 centimeters every hour that it burns. How many centimeters s",
+      "correct": false,
+      "tokens": 54,
+      "filler": 0.55,
+      "output": "From 1:00 PM to 5:00 PM is 4 hours. So, the candle will melt by 4*2 = 8 centimeters. Therefore, the candle will be 10 cm shorter. \\boxed{10}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Kyle bought last year's best-selling book for $19.50. This is with a 25% discoun",
+      "correct": true,
+      "tokens": 143,
+      "filler": 0.5178571428571429,
+      "output": "Let the original price be \\( x \\). The book was sold with a 25% discount, so the price after the discount is \\( x - 0.25x = 0.75x \\). We know this price is $19.50, so we can set up the equation:\n\\[ 0.75x = 19.50 \\]\nTo find \\( x \\), we divide both sides of the equation by 0.75:\n\\[ x = \\frac{19.50}{0.75} = 26 \\]\nSo, the original price of the book was \\( \\boxed{26} \\)."
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Marie ordered one chicken meal that costs $12, 5 packs of milk that costs $3 eac",
+      "correct": true,
+      "tokens": 87,
+      "filler": 0.125,
+      "output": "Chicken meal: $12. Milk: 5*3 = $15. Apples: 4*1.5 = $6. Total: $12 + $15 + $6 = $33. Pizza: $50 - $33 = $17. Divide by $8.50: 17/8.50 = 2. \\boxed{2}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Mishka bought 3 pairs of shorts, 3 pairs of pants, and 3 pairs of shoes. One pai",
+      "correct": false,
+      "tokens": 74,
+      "filler": 0.21428571428571427,
+      "output": "Total cost of shorts 3*16.50 = 49. Total cost of pants 3*22.50 = 67. Total cost of shoes 3*42 = 126. Total cost 49+67+126 = 232. \\boxed{232}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Cynthia eats one serving of ice cream every night.  She buys cartons of ice crea",
+      "correct": true,
+      "tokens": 35,
+      "filler": 0.16666666666666666,
+      "output": "She eats 60/15 = 4 cartons. So she spends 4*4 = $16.00. \\boxed{16}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Henry made two stops during his 60-mile bike trip. He first stopped after 20 mil",
+      "correct": false,
+      "tokens": 46,
+      "filler": 0.23529411764705882,
+      "output": "First stop: 20 miles. Second stop: 15 miles before the end of the trip. Total distance between stops: 20 + 15 = 35 miles. \\boxed{35}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Gloria is shoe shopping when she comes across a pair of boots that fit her shoe ",
+      "correct": false,
+      "tokens": 79,
+      "filler": 0.46875,
+      "output": "The cost of the two pairs of high heels is $33 + 2*33 = $99. The total cost of the boots and high heels is $50 - $99 = $-49. Since the boots cost $3 each, the number of boots Gloria bought is $50 / $3 = 16. \\boxed{16}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Darrell and Allen's ages are in the ratio of 7:11. If their total age now is 162",
+      "correct": true,
+      "tokens": 128,
+      "filler": 0.4090909090909091,
+      "output": "Let Darrell's age be 7x and Allen's age be 11x, where x is a common multiplier. The total age is 7x + 11x = 162. Solving for x, we get 18x = 162, so x = 9. Therefore, Darrell's age is 7*9 = 63 and Allen's age is 11*9 = 99. In 10 years, Allen's age will be 99 + 10 = 109. \\boxed{109}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Gunter is trying to count the jelly beans in a jar. He asks his friends how many",
+      "correct": true,
+      "tokens": 146,
+      "filler": 0.45454545454545453,
+      "output": "First, calculate the guesses:\n- First friend: 80\n- Second friend: 20 more than half the first one: 20 + (80/2) = 20 + 40 = 60\n- Third friend: 25% more than the first one: 80 + (80*0.25) = 80 + 20 = 100\n\nNow, calculate the average of these guesses:\n(80 + 60 + 100) / 3 = 240 / 3 = 80\n\nTherefore, their average guess is 80. \\boxed{80}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "John takes care of 10 dogs.  Each dog takes .5 hours a day to walk and take care",
+      "correct": true,
+      "tokens": 30,
+      "filler": 0.0,
+      "output": "Hours per day 10*0.5=5. Hours per week 5*7=35. \\boxed{35}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Gretchen has 110 coins. There are 30 more gold coins than silver coins. How many",
+      "correct": true,
+      "tokens": 238,
+      "filler": 0.46551724137931033,
+      "output": "Let's denote the number of silver coins Gretchen has as \\( S \\). Since there are 30 more gold coins than silver coins, the number of gold coins Gretchen has is \\( S + 30 \\). The total number of coins is the sum of the silver coins and the gold coins, which is given as 110. Therefore, we can write the equation:\n\n\\[ S + (S + 30) = 110 \\]\n\nSimplifying the left side of the equation:\n\n\\[ 2S + 30 = 110 \\]\n\nSubtract 30 from both sides to isolate the term with \\( S \\):\n\n\\[ 2S = 80 \\]\n\nDivide both sides by 2 to solve for \\( S \\):\n\n\\[ S = 40 \\]\n\nSo, Gretchen has 40 silver coins. Since there are 30 more gold coins than silver coins, the number of gold coins Gretchen has is:\n\n\\[ 40 + 30 = 70 \\]\n\nTherefore, the number of gold coins Gretchen has is \\(\\boxed{70}\\)."
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Siobhan has 2 fewer jewels than Aaron. Aaron has 5 more jewels than half of Raym",
+      "correct": false,
+      "tokens": 39,
+      "filler": 0.3333333333333333,
+      "output": "Raymond has 40/2 + 5 = 45 jewels. Siobhan has 45 - 2 = 43 jewels. \\boxed{43}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Mike plays ping pong for 40 minutes.  In the first 20 minutes, he scores 4 point",
+      "correct": true,
+      "tokens": 68,
+      "filler": 0.375,
+      "output": "In the first 20 minutes, he scores 4 points. In the second 20 minutes, he scores 25% more points than the first 20 minutes, which is 4 * 1.25 = 5 points. Total points 4+5 = 9. \\boxed{9}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Terry eats 2 yogurts a day.  They are currently on sale at 4 yogurts for $5.00. ",
+      "correct": false,
+      "tokens": 33,
+      "filler": 0.4,
+      "output": "Total cost for 30 days is 30/4 * 5 = $37.50. \\boxed{37.50}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "John plans to sell all his toys and use the money to buy video games. He has 13 ",
+      "correct": false,
+      "tokens": 83,
+      "filler": 0.26666666666666666,
+      "output": "He sells 13*15 = 195. He has 5 left, so he spent 195-5 = 190. He bought 8*20 = 160. He has 190-160 = 30 left. He has 13-30 = -17. \\boxed{-17}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "John runs 60 miles a week. He runs 3 days a week.  He runs 3 hours the first day",
+      "correct": false,
+      "tokens": 141,
+      "filler": 0.38,
+      "output": "First, calculate the total hours John runs in a week:\n- First day: 3 hours\n- Other two days: \\( \\frac{1}{2} \\times 3 = 1.5 \\) hours\n\nTotal hours = \\( 3 + 1.5 + 1.5 = 6 \\) hours.\n\nNow, divide the total hours by the number of days to find the speed:\n- Speed = \\( \\frac{6 \\text{ hours}}{5 \\text{ days}} = 1.2 \\text{ miles per day} \\).\n\nSo, John runs at a speed of \\( \\boxed{1.2} \\) miles per day."
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Dana can run at a rate of speed four times faster than she can walk, but she can",
+      "correct": false,
+      "tokens": 89,
+      "filler": 0.0,
+      "output": "Time spent running = 6/3 = 2 hours. Time spent walking = 6/3 = 2 hours. Speed running = 4*3 = 12 miles per hour. Speed walking = 3/2 = 1.5 miles per hour. Distance = 12*2 + 1.5*2 = 24+3 = 27 miles. \\boxed{27}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Brandon's iPhone is four times as old as Ben's iPhone. Ben's iPhone is two times",
+      "correct": true,
+      "tokens": 80,
+      "filler": 0.275,
+      "output": "Suzy's iPhone is 1 year old. Ben's iPhone is two times older than Suzy's, so Ben's iPhone is 1*2 = 2 years old. Brandon's iPhone is four times as old as Ben's, so Brandon's iPhone is 2*4 = 8 years old. Therefore, Brandon's iPhone is 8 years old. \\boxed{8}."
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "The great dragon, Perg, sat high atop mount Farbo, breathing fire upon anything ",
+      "correct": false,
+      "tokens": 107,
+      "filler": 0.4166666666666667,
+      "output": "The dragon's reach is 1000 feet. Polly can throw the javelin three times farther than when not holding the gemstone, which is 400 feet. Therefore, the distance Polly can hit the dragon is \\(1000 - 400 = 600\\) feet. Since Polly can stand and still hit the dragon with the gold javelin, she can stand and still hit the dragon with the javelin. Thus, the answer is \\(\\boxed{600}\\)."
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Grandma Jones baked 5 apple pies for the fireman's luncheon.  She cut each pie i",
+      "correct": true,
+      "tokens": 36,
+      "filler": 0.25,
+      "output": "Total pieces of pie = 5*8 = 40. Pieces taken by guests = 40-14 = 26. \\boxed{26}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "According to its nutritional info, a bag of chips has 250 calories per serving. ",
+      "correct": false,
+      "tokens": 98,
+      "filler": 0.0,
+      "output": "Calories per serving = 250. Servings = 5. Total calories = 250*5 = 1250. Calories already consumed = 1800. Calories left = 2000-1250 = 750. 300g = 0.3. Calories left = 750/0.3 = 2500. \\boxed{2500}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Charlie wants to sell beeswax candles.  For every pound of beeswax, he can make ",
+      "correct": false,
+      "tokens": 201,
+      "filler": 0.3148148148148148,
+      "output": "First, calculate the total cost of supplies for 20 candles:\n- Cost of beeswax: 20 pounds * $10.00/pound = $200.00\n- Cost of wicks: 20 candles * $1.00/candle = $20.00\n- Total cost: $200.00 + $20.00 = $220.00\n\nNext, calculate the total revenue from selling 20 candles:\n- Revenue per candle: $2.00\n- Total revenue: 20 candles * $2.00/candle = $40.00\n\nFinally, calculate the net profit:\n- Net profit = Total revenue - Total cost\n- Net profit = $40.00 - $220.00 = -$180.00\n\nTherefore, the net profit is \\boxed{-180}."
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Meredith is a freelance blogger who writes about health topics and submits to cl",
+      "correct": false,
+      "tokens": 84,
+      "filler": 0.0,
+      "output": "Monday: 5 articles * 4 hours = 20 hours. Tuesday: 5 * (2/5) = 2 articles * 4 hours = 8 hours. Wednesday: 2 * 8 = 16 articles * 4 hours = 64 hours. Total: 20 + 8 + 64 = 92 hours. \\boxed{92}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Candice put 80 post-it notes in her purse before she headed out to her job at th",
+      "correct": true,
+      "tokens": 37,
+      "filler": 0.25,
+      "output": "She purchased 220+23 = 243. She had 80-243 = -163. \\boxed{163}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "John buys twice as many red ties as blue ties.  The red ties cost 50% more than ",
+      "correct": false,
+      "tokens": 81,
+      "filler": 0.21739130434782608,
+      "output": "Red ties cost $40*2 = $80 each. Total cost for red ties is $80*8 = $640. Blue ties cost $40 each, so he spent $40*50 = $200 on blue ties. Total spent is $640+$200 = $840. \\boxed{840}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Tracy used a piece of wire 4 feet long to support tomato plants in the garden. T",
+      "correct": true,
+      "tokens": 117,
+      "filler": 0.4520547945205479,
+      "output": "To find out how many pieces Tracy obtained, we need to divide the total length of the wire by the length of each piece. First, we convert the total length of the wire from feet to inches because the length of each piece is given in inches. Since 1 foot = 12 inches, 4 feet = 4 * 12 = 48 inches. Now we divide the total length of the wire by the length of each piece:\n\n48 / 6 = 8\n\nSo, Tracy obtained 8 pieces of wire. \\boxed{8}"
+    },
+    {
+      "variant": "v15_tight3_other",
+      "question": "Richard lives in an apartment building with 15 floors. Each floor contains 8 uni",
+      "correct": true,
+      "tokens": 52,
+      "filler": 0.0,
+      "output": "Units per floor = 8. Floors = 15. Occupied units = 15*8*3/4 = 45. Unoccupied units = 15-45 = -30. \\boxed{30}"
+    }
+  ]
+}

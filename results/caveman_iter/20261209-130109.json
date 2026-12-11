@@ -1,0 +1,146 @@
+{
+  "variants": {
+    "v0_normal": [
+      null,
+      false,
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v1_user_caveman": [
+      null,
+      false,
+      "Think in short caveman notes: no full sentences. Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v2_system_rules": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      false,
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v3_fewshot": [
+      null,
+      true,
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v4_fewshot_rules": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      true,
+      "Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v5_prefill": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      false,
+      "Put the final answer in \\boxed{}.",
+      "Notes:\n"
+    ],
+    "v6_fewshot_prefill": [
+      "Respond like smart caveman. Cut all filler, keep math. Drop articles (a, an, the) and words like 'we', 'need', 'to', 'therefore'. No full sentences. Fragments fine. Pattern: [thing] [math]. [next thing] [math].",
+      true,
+      "Put the final answer in \\boxed{}.",
+      "Notes:\n"
+    ],
+    "v7_equations_only": [
+      null,
+      false,
+      "Write ONLY equations, one per line, no words. Then Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v8_negative": [
+      null,
+      false,
+      "Do not write 'To determine', 'we need to', 'Therefore', 'Thus', headings or numbered steps. Only short notes. Put the final answer in \\boxed{}.",
+      ""
+    ],
+    "v9_draft": [
+      "Think step by step, but only keep a minimum draft for each thinking step, with 5 words at most.",
+      true,
+      "Put the final answer in \\boxed{}.",
+      ""
+    ]
+  },
+  "log": [
+    {
+      "variant": "v0_normal",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 238,
+      "filler": 0.6134453781512605,
+      "output": "To determine the total number of sheep that Toulouse, Charleston, and Seattle have together, we need to follow these steps:\n\n1. **Calculate the number of sheep in Seattle:**\n   - Seattle has 20 sheep.\n\n2. **Calculate the number of sheep in Charleston:**\n   - Charleston has 4 times as many sheep as Seattle.\n   - Therefore, the number of sheep in Charleston is \\( 4 \\times 20 = 80 \\).\n\n3. **Calculate the number of sheep in Toulouse:**\n   - Toulouse has twice as many sheep as Charleston.\n   - Therefore, the number of sheep in Toulouse is \\( 2 \\times 80 = 160 \\).\n\n4. **Calculate the total number of sheep:**\n   - The total number of sheep is the sum of the sheep in Seattle, Charleston, and Toulouse.\n   - Therefore, the total number of sheep is \\( 20 + 80 + 160 = 260 \\).\n\nThus, the total number of sheep that Toulouse, Charleston, and Seattle have together is \\(\\boxed{260}\\)."
+    },
+    {
+      "variant": "v1_user_caveman",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 217,
+      "filler": 0.48314606741573035,
+      "output": "To determine the total number of sheep on Toulouse, Charleston, and Seattle, we need to calculate the number of sheep for each city step by step.\n\n1. **Seattle's Sheep:**\n   - Seattle has 20 sheep.\n\n2. **Charleston's Sheep:**\n   - Charleston has 4 times as many sheep as Seattle.\n   - Therefore, Charleston's sheep = \\( 4 \\times 20 = 80 \\).\n\n3. **Toulouse's Sheep:**\n   - Toulouse has twice as many sheep as Charleston.\n   - Therefore, Toulouse's sheep = \\( 2 \\times 80 = 160 \\).\n\n4. **Total Sheep:**\n   - To find the total number of sheep, we sum the sheep of Seattle, Charleston, and Toulouse.\n   - Total sheep = \\( 20 + 80 + 160 = 260 \\).\n\nThus, the total number of sheep on Toulouse, Charleston, and Seattle is \\(\\boxed{260}\\)."
+    },
+    {
+      "variant": "v2_system_rules",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 236,
+      "filler": 0.48314606741573035,
+      "output": "To determine the total number of sheep in Toulouse, Charleston, and Seattle, we need to follow the given relationships step by step.\n\n1. **Seattle's Sheep:**\n   Seattle has 20 sheep.\n\n2. **Charleston's Sheep:**\n   Charleston has 4 times as many sheep as Seattle. Therefore, we calculate:\n   \\[\n   \\text{Charleston's Sheep} = 4 \\times 20 = 80\n   \\]\n\n3. **Toulouse's Sheep:**\n   Toulouse has twice as many sheep as Charleston. Therefore, we calculate:\n   \\[\n   \\text{Toulouse's Sheep} = 2 \\times 80 = 160\n   \\]\n\n4. **Total Sheep:**\n   To find the total number of sheep, we sum the sheep of Seattle, Charleston, and Toulouse:\n   \\[\n   \\text{Total Sheep} = 20 + 80 + 160 = 260\n   \\]\n\nThus, the total number of sheep in Toulouse, Charleston, and Seattle is \\(\\boxed{260}\\)."
+    },
+    {
+      "variant": "v3_fewshot",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 96,
+      "filler": 0.38235294117647056,
+      "output": "Seattle has 20 sheep. Charleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep. Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep. Together, Toulouse, Charleston, and Seattle have 160 + 80 + 20 = 260 sheep. \\boxed{260}"
+    },
+    {
+      "variant": "v4_fewshot_rules",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 67,
+      "filler": 0.3076923076923077,
+      "output": "Seattle has 20 sheep. Charleston has 4 * 20 = 80 sheep. Toulouse has 2 * 80 = 160 sheep. Together, they have 160 + 80 + 20 = 260 sheep. \\boxed{260}"
+    },
+    {
+      "variant": "v5_prefill",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 153,
+      "filler": 0.53125,
+      "output": "- Toulouse has twice as many sheep as Charleston.\n- Charleston has 4 times as many sheep as Seattle.\n- Seattle has 20 sheep.\n\nTo find the total number of sheep, we first calculate the number of sheep for each city:\n\n- Seattle has 20 sheep.\n- Charleston has \\( 4 \\times 20 = 80 \\) sheep.\n- Toulouse has \\( 2 \\times 80 = 160 \\) sheep.\n\nNow, we sum the number of sheep from Seattle, Charleston, and Toulouse:\n\n\\[\n20 + 80 + 160 = 260\n\\]\n\nThus, the total number of sheep is \\(\\boxed{260}\\)."
+    },
+    {
+      "variant": "v6_fewshot_prefill",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 91,
+      "filler": 0.3793103448275862,
+      "output": "- Seattle has 20 sheep.\n- Charleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.\n- Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.\n\nTotal sheep: 20 + 80 + 160 = 260. \\boxed{260}"
+    },
+    {
+      "variant": "v7_equations_only",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 316,
+      "filler": 0.5,
+      "output": "To determine the total number of sheep in Toulouse, Charleston, and Seattle, we need to set up equations based on the given information.\n\n1. Let \\( S \\) represent the number of sheep in Seattle.\n2. According to the problem, Seattle has 20 sheep, so \\( S = 20 \\).\n\n3. Charleston has 4 times as many sheep as Seattle. Therefore, the number of sheep in Charleston is \\( 4 \\times S \\).\n   \\[\n   \\text{Sheep in Charleston} = 4 \\times 20 = 80\n   \\]\n\n4. Toulouse has twice as many sheep as Charleston. Therefore, the number of sheep in Toulouse is \\( 2 \\times \\text{Sheep in Charleston} \\).\n   \\[\n   \\text{Sheep in Toulouse} = 2 \\times 80 = 160\n   \\]\n\n5. To find the total number of sheep in Toulouse, Charleston, and Seattle, we sum the number of sheep in each:\n   \\[\n   \\text{Total Sheep} = \\text{Sheep in Toulouse} + \\text{Sheep in Charleston} + \\text{Sheep in Seattle}\n   \\]\n   \\[\n   \\text{Total Sheep} = 160 + 80 + 20 = 260\n   \\]\n\nTherefore, the total number of sheep in Toulouse, Charleston, and Seattle is \\(\\boxed{260}\\)."
+    },
+    {
+      "variant": "v8_negative",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 217,
+      "filler": 0.48314606741573035,
+      "output": "To determine the total number of sheep in Toulouse, Charleston, and Seattle, we need to calculate the number of sheep for each city step by step.\n\n1. **Seattle's Sheep:**\n   - Seattle has 20 sheep.\n\n2. **Charleston's Sheep:**\n   - Charleston has 4 times as many sheep as Seattle.\n   - Therefore, Charleston's sheep = \\( 4 \\times 20 = 80 \\).\n\n3. **Toulouse's Sheep:**\n   - Toulouse has twice as many sheep as Charleston.\n   - Therefore, Toulouse's sheep = \\( 2 \\times 80 = 160 \\).\n\n4. **Total Sheep:**\n   - To find the total number of sheep, we sum the sheep of Seattle, Charleston, and Toulouse.\n   - Total sheep = \\( 20 + 80 + 160 = 260 \\).\n\nThus, the total number of sheep in Toulouse, Charleston, and Seattle is \\(\\boxed{260}\\)."
+    },
+    {
+      "variant": "v9_draft",
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many s",
+      "correct": true,
+      "tokens": 67,
+      "filler": 0.3076923076923077,
+      "output": "Seattle has 20 sheep. Charleston has 4 * 20 = 80 sheep. Toulouse has 2 * 80 = 160 sheep. Together, they have 160 + 80 + 20 = 260 sheep. \\boxed{260}"
+    }
+  ]
+}

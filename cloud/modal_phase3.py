@@ -87,14 +87,17 @@ def make_l1_reward(alpha: float, delta: float):
     return l1_max_reward
 
 
-def make_l1_exact_reward(alpha: float):
-    """L1-Exact: correct - alpha * |N - n_used|. Penalizes missing the target in either direction."""
+def make_l1_exact_reward(alpha: float, filler_lam: float = 0.0):
+    """L1-Exact: correct - alpha * |N - n_used|. Penalizes missing the target in either direction.
+    filler_lam > 0 also subtracts filler_lam * filler_ratio (keeps the caveman style from coming back)."""
     def l1_exact_reward(completions, answer, task, budget, completion_ids=None, **kwargs):
+        from srr.caveman import filler_ratio
         from srr.rewards import accuracy
         out = []
         for i, (c, a, t, b) in enumerate(zip(completions, answer, task, budget)):
             n = len(completion_ids[i]) if completion_ids is not None else len(_text(c)) // 4
-            out.append(accuracy(_text(c), a, t) - alpha * abs(int(b) - n))
+            pen = filler_lam * filler_ratio(_text(c)) if filler_lam else 0.0
+            out.append(accuracy(_text(c), a, t) - alpha * abs(int(b) - n) - pen)
         return out
     return l1_exact_reward
 
@@ -107,7 +110,7 @@ def format_reward(completions, **kwargs):
 @app.function(image=image, gpu=GPU, timeout=150 * MINUTES, volumes=VOLS)
 def train(run_name: str, max_steps: int, alpha: float, delta: float, min_budget: int, max_budget: int,
           lr: float, beta: float, max_completion_length: int, reward: str = "max",
-          init_model: str = PHASE2_MODEL) -> str:
+          init_model: str = PHASE2_MODEL, filler_lam: float = 0.0) -> str:
     from trl import GRPOConfig, GRPOTrainer
 
     runs.reload()
@@ -121,7 +124,7 @@ def train(run_name: str, max_steps: int, alpha: float, delta: float, min_budget:
         logging_steps=5, save_steps=100, save_total_limit=3, report_to="none",
         use_vllm=True, vllm_mode="colocate", vllm_gpu_memory_utilization=0.3, seed=0,
     )
-    length_reward = make_l1_exact_reward(alpha) if reward == "exact" else make_l1_reward(alpha, delta)
+    length_reward = make_l1_exact_reward(alpha, filler_lam) if reward == "exact" else make_l1_reward(alpha, delta)
     trainer = GRPOTrainer(model=init_model,
                           reward_funcs=[length_reward, format_reward],
                           args=cfg, train_dataset=_train_dataset(min_budget, max_budget))
@@ -130,7 +133,7 @@ def train(run_name: str, max_steps: int, alpha: float, delta: float, min_budget:
     trainer.save_model(f"{out}/final")
     with open(f"{out}/log_history.json", "w") as f:
         json.dump({"train_s": time.time() - t0, "reward": reward, "init_model": init_model,
-                   "alpha": alpha, "delta": delta,
+                   "alpha": alpha, "delta": delta, "filler_lam": filler_lam,
                    "budget_range": [min_budget, max_budget],
                    "log_history": trainer.state.log_history}, f)
     runs.commit()
@@ -155,6 +158,7 @@ def sweep(model_path: str, mode: str, tag: str, run_name: str, limit: int, sampl
     mode="truncate": no budget in the prompt; cut generation at N tokens, then force an answer."""
     from vllm import LLM, SamplingParams
 
+    from srr.caveman import filler_ratio
     from srr.grading import is_correct
 
     runs.reload()
@@ -190,6 +194,8 @@ def sweep(model_path: str, mode: str, tag: str, run_name: str, limit: int, sampl
                         text = text + "\\boxed{" + tail + "}"  # forced answer: a few tokens, not counted, so cut answers sit at the budget
                     flat.append((text, n))
                 gens = [flat[i * samples:(i + 1) * samples] for i in range(len(rows))]
+            show = {k: g[0][0] for r, g in zip(rows, gens) for k in ("Toulouse", "Janet")
+                    if task == "gsm8k" and k in r["problem"]}
             per, lens, over = [], [], 0
             for r, g in zip(rows, gens):
                 per.append(sum(is_correct(t, r["answer"], task) for t, _ in g) / samples)
@@ -197,8 +203,10 @@ def sweep(model_path: str, mode: str, tag: str, run_name: str, limit: int, sampl
                 over += sum(n > budget for _, n in g)
             res = {"task": task, "mode": mode, "tag": tag, "budget": budget, "model": model_path,
                    "n_problems": len(rows), "samples": samples, "pass_at_1": statistics.mean(per),
-                   "mean_tokens": statistics.mean(lens), "frac_over_budget": over / len(lens),
-                   "generate_s": time.time() - t0, "time": datetime.now(timezone.utc).isoformat()}
+                   "mean_tokens": statistics.mean(lens),
+                   "mean_filler": statistics.mean(filler_ratio(t) for g in gens for t, _ in g),
+                   "frac_over_budget": over / len(lens),
+                   "examples": show, "generate_s": time.time() - t0, "time": datetime.now(timezone.utc).isoformat()}
             results.append(res)
             print(json.dumps({k: res[k] for k in ("task", "mode", "budget", "pass_at_1", "mean_tokens")}))
     import os
@@ -213,11 +221,12 @@ def sweep(model_path: str, mode: str, tag: str, run_name: str, limit: int, sampl
 def main(smoke: bool = False, max_steps: int = 750, alpha: float = 0.0025, delta: float = 0.5,
          min_budget: int = 50, max_budget: int = 600, lr: float = 1e-6, beta: float = 0.04,
          max_completion_length: int = 768, skip_baseline: bool = False, reward: str = "max",
-         init_model: str = PHASE2_MODEL):
+         init_model: str = PHASE2_MODEL, filler_lam: float = 0.0, tag: str = "",
+         compare_model: str = "", compare_tag: str = "compare"):
     """--reward exact --init-model /runs/ckpt/20261207-163857_phase3/final --alpha 0.002 --skip-baseline
     trains L1-Exact on top of the Phase 3 (Max) model, as L1 did in the opposite order."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_name = f"{stamp}_{'p3smoke' if smoke else 'phase3'}{'_exact' if reward == 'exact' else ''}"
+    run_name = f"{stamp}_{'p3smoke' if smoke else 'phase3'}{'_exact' if reward == 'exact' else ''}{('_' + tag) if tag else ''}"
     if smoke:
         max_steps = 10
     lim, samples = (50, 1) if smoke else (0, 4)
@@ -228,12 +237,14 @@ def main(smoke: bool = False, max_steps: int = 750, alpha: float = 0.0025, delta
         sweep.spawn(PHASE2_MODEL, "truncate", "phase2", run_name, lim, samples),
         sweep.spawn(PHASE2_MODEL, "budget", "phase2", run_name, lim, samples),
     ]
+    if compare_model:  # e.g. the init checkpoint, given the same budget prompts it was never trained on
+        base.append(sweep.spawn(compare_model, "budget", compare_tag, run_name, lim, samples))
     final = train.remote(run_name, max_steps, alpha, delta, min_budget, max_budget, lr, beta,
-                         max_completion_length, reward, init_model)
+                         max_completion_length, reward, init_model, filler_lam)
     ours = sweep.spawn(final, "budget", "exact" if reward == "exact" else "phase3", run_name, lim, samples)
     rows = [r for c in base + [ours] for r in c.get()]
-    print(f"\n{'task':8s} {'model':7s} {'mode':9s} {'budget':>6s} {'pass@1':>7s} {'tokens':>7s} {'over':>5s}")
+    print(f"\n{'task':8s} {'model':7s} {'mode':9s} {'budget':>6s} {'pass@1':>7s} {'tokens':>7s} {'over':>5s} {'filler':>6s}")
     for r in sorted(rows, key=lambda r: (r["task"], r["budget"], r["tag"], r["mode"])):
         print(f"{r['task']:8s} {r['tag']:7s} {r['mode']:9s} {r['budget']:6d} {r['pass_at_1']:7.3f} "
-              f"{r['mean_tokens']:7.0f} {r['frac_over_budget']:5.2f}")
+              f"{r['mean_tokens']:7.0f} {r['frac_over_budget']:5.2f} {r.get('mean_filler', 0):6.2f}")
     print(f"Saved under volume srr-runs: results/{run_name}/ and ckpt/{run_name}/")
