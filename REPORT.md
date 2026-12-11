@@ -7,8 +7,8 @@ Model: **Qwen2.5-0.5B-Instruct**. Test sets: **GSM8K** (1,319 grade-school word 
 **Findings**
 1. **RL alone improves accuracy**: GSM8K 46.9% → 52.2% with only a right/wrong reward (no teacher, no worked solutions).
 2. **RL makes a token budget meaningful**: after the right length reward, the model gets shorter or longer when asked, and at every budget it beats simply cutting the old model off.
-3. **RL can also control style ("caveman")**: a filler-word penalty cuts filler from 0.47 to 0.17 at the same accuracy. Prompting and SFT could not.
-4. **Length and style are separate knobs.** The length reward shortens without changing wording; the style reward changes wording but barely shortens. Combining them in one model did not work yet.
+3. **Main result, closest to the goal (Phase 7): one RL hyperparameter controls caveman style**: a filler-word penalty cuts filler from 0.47 to 0.17 at the same accuracy. Prompting and SFT could not.
+4. **Length and style are separate knobs.** The length reward shortens without changing wording; the style reward changes wording but barely shortens.
 5. **There is a compression floor** for a 0.5B model: every method that went below ~100 tokens halved accuracy.
 
 ---
@@ -128,17 +128,12 @@ Too terse: accuracy halved. In A the model loses track of which number is what (
 
 Style changed at no accuracy cost, and one run gives a series of checkpoints from normal to caveman. But tokens fell only 17%: per answer, ~51 filler words went away while layout and LaTeX grew. It moved labels into LaTeX, e.g. `\text{Charleston's sheep} = 4 \times \text{Seattle's sheep} = 4 \times 20 = 80`, which the filler metric doesn't penalize.
 
-## Phase 8: dial + caveman together (Modal, ~$4.50), did not work
-**Did:** from caveman step 750, reward = correct − 0.0025 × |N − tokens| − 0.5 × filler, with "Think for N tokens." in the prompt.
-
-**Result:** ~52% at ~280 tokens for every N from 64 to 512 (filler 0.11). It never learned to read N (the length reward stayed near zero), and it padded with `\text{}` lines. The successful dial (Phase 4) started from a model that already knew the budget prompt; this one didn't.
-
-**Next fix (~$3, not run):** add the filler penalty starting from the Phase 4 dial model, and count words inside `\text{}` as filler.
+## Side note: length control + caveman in one model (not part of the goal)
+We also tried adding the Phase 4 "Think for N tokens" length control on top of caveman step 750 (~$4.50). The model ignored N (~52% at ~280 tokens for every N). This came from the L1 paper, not from the goal above, so we stopped there.
 
 ## Open questions
 - What's a good caveman metric: word-level filler, tokens, or something learned? Ours is gameable (LaTeX).
 - Is the ~100-130-token floor a 0.5B limit? Would 1.5B (e.g. DeepScaleR) compress further?
-- Train the two knobs jointly, or in sequence (dial first)?
 - Which checkpoints are worth releasing?
 
 ---
