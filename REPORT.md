@@ -117,6 +117,16 @@ Too terse: accuracy halved. In A the model loses track of which number is what (
 ## Phase 7: caveman by RL (Modal, ~$5)
 **Did:** GRPO from Phase 2, reward = correct − λ × filler, with λ rising linearly 0 → 0.5 over 750 steps; checkpoint every 150 steps.
 
+**How λ works.** λ sets how much filler costs in the reward. Two correct answers, one wordy (filler 0.5), one terse (filler 0.1):
+
+| λ | Wordy reward | Terse reward | Effect |
+|---|---|---|---|
+| 0 | 1.00 | 1.00 | style doesn't matter |
+| 0.1 | 0.95 | 0.99 | small push toward terse |
+| 0.5 | 0.75 | 0.95 | clear push toward terse |
+
+A wrong answer scores 0 − λ × filler, always below any correct answer, so the model never trades correctness for style. GRPO pushes up answers that score above their group's average, so a bigger λ pushes harder toward terse answers. λ grows a little every step ("over time"), so each checkpoint is more caveman than the last.
+
 | Checkpoint (full GSM8K, greedy) | Accuracy | Tokens | Filler | Answers with filler < 0.15 |
 |---|---|---|---|---|
 | Phase 2 | 52.8% | 292 | 0.47 | 0% |
@@ -132,8 +142,11 @@ Too terse: accuracy halved. In A the model loses track of which number is what (
 
 Style changed at no accuracy cost, and one run gives a series of checkpoints from normal to caveman. But tokens fell only 17%: per answer, ~51 filler words went away while layout and LaTeX grew. It moved labels into LaTeX, e.g. `\text{Charleston's sheep} = 4 \times \text{Seattle's sheep} = 4 \times 20 = 80`, which the filler metric doesn't penalize.
 
-## Side note: length control + caveman in one model (not part of the goal)
-We also tried adding the Phase 4 "Think for N tokens" length control on top of caveman step 750 (~$4.50). The model ignored N (~52% at ~280 tokens for every N). This came from the L1 paper, not from the goal above, so we stopped there.
+## Conclusion
+- **The idea from the talk works at small scale.** One RL hyperparameter (λ, the filler penalty), ramped over training, gives a series of checkpoints from the same base model that go from normal to caveman style (filler 0.47 → 0.17) with no accuracy loss (~52-56% on GSM8K).
+- **RL is needed.** Prompting can't make a 0.5B model terse, and SFT on terse answers halves accuracy. RL works because it only rewards terse answers that are still correct.
+- **Style is not the same as length.** Caveman style cut tokens only 17%. The model kept labeled steps, and moved some words into LaTeX, which our word-based score doesn't catch. A length reward (Phase 4) cuts tokens without changing style.
+- **We haven't hit the limit.** Accuracy held up to λ = 0.5; a larger λ would show where caveman starts to cost accuracy. Separately, SFT experiments suggest a floor of ~100-130 tokens for this model.
 
 ## Open questions
 - What's a good caveman metric: word-level filler, tokens, or something learned? Ours is gameable (LaTeX).
