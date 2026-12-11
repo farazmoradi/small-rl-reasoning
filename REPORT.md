@@ -126,6 +126,10 @@ Too terse: accuracy halved. In A the model loses track of which number is what (
 | step 600 | 53.1% | 236 | 0.22 | 27% |
 | step 750 | 52.3% | 242 | **0.17** | 47% |
 
+λ at each checkpoint: 0.1, 0.2, 0.3, 0.4, 0.5 (step 150 → 750).
+
+![Accuracy vs caveman score](results/charts/caveman_accuracy_vs_filler.png)
+
 Style changed at no accuracy cost, and one run gives a series of checkpoints from normal to caveman. But tokens fell only 17%: per answer, ~51 filler words went away while layout and LaTeX grew. It moved labels into LaTeX, e.g. `\text{Charleston's sheep} = 4 \times \text{Seattle's sheep} = 4 \times 20 = 80`, which the filler metric doesn't penalize.
 
 ## Side note: length control + caveman in one model (not part of the goal)
