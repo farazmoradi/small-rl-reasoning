@@ -2,7 +2,7 @@
 
 **Goal**, from the talk that motivated this work (Nathan Lambert, 22:56): *"a controlled RL environment or study and you have this hyperparameter which is like, how much do you want the model to compress its reasoning … over time? And it's like, can you get the model to have caveman speak to compress its COT and … to control it and to release the checkpoints with different reasoning behavior from the same base model and let people study it."*
 
-Model: **Qwen2.5-0.5B-Instruct**. Test sets: **GSM8K** (1,319 grade-school word problems) and **MATH-500** (500 competition problems, levels 1-5). Phases 2-4 average 4 tries per problem; caveman phases use greedy decoding. Total Modal spend: about $27 (one L40S GPU, ~$2/h). Per-phase costs are estimates from run times; about $5 of the total went to smoke tests, failed attempts and a dropped side run.
+Model: **Qwen2.5-0.5B-Instruct**. Test sets: **GSM8K** (1,319 grade-school word problems) and **MATH-500** (500 competition problems, levels 1-5). Phases 2-4 average 4 tries per problem; caveman phases use greedy decoding. Total Modal spend: about $27 (one L40S GPU, ~$2/h). Per-phase costs are estimates from run times; the other ~$8 went to smoke tests, failed attempts and a dropped side run (~$3).
 
 **Findings**
 1. **RL alone improves accuracy**: GSM8K 46.9% → 52.2% with only a right/wrong reward (no teacher, no worked solutions).
