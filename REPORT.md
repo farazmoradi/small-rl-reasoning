@@ -149,11 +149,15 @@ Style changed at no accuracy cost, and one run gives a series of checkpoints fro
 - **We haven't hit the limit.** Accuracy held up to λ = 0.5; a larger λ would show where caveman starts to cost accuracy. Separately, SFT experiments suggest a floor of ~100-130 tokens for this model.
 
 ## Open questions
-- How should compression be scheduled during training: by step count (what we did), or by how good the model is (raise λ only once accuracy passes a threshold)?
-- Our λ ramp mixes two effects: each later checkpoint has a bigger λ *and* more RL steps. A λ = 0 control run of the same length, or separate fixed-λ runs, would separate them.
-- What's a good caveman metric: word-level filler, tokens, or something learned? Ours is gameable (LaTeX).
-- Is the ~100-130-token floor a 0.5B limit? Would 1.5B (e.g. DeepScaleR) compress further?
-- Which checkpoints are worth releasing?
+Three main questions:
+
+1. **What exactly is "caveman", and how do we measure it so it can't be gamed?** Caveman is a means; the goal is less text per unit of reasoning. Our word-based filler score was dodged by moving words into LaTeX `\text{}` labels. Candidates: tokens per reasoning step (total tokens ÷ number of calculations), filler counted inside LaTeX plus a token penalty, or a learned judge of terseness.
+2. **Where to compress next: a bigger model, or our length-controlled model?** Starting from the Phase 4 (L1) model and adding a better caveman reward is cheap and tests whether answers can be both short and caveman. A 1.5B model would show whether the ~100-130-token floor is a size limit.
+3. **What should drive the compression knob during training?** By step count (what we did), by model quality (raise λ only while training accuracy stays above a target), or automatically ("keep accuracy ≥ X, compress as much as possible", with λ as a Lagrange multiplier). The last one would also find the breaking point on its own.
+
+Also open:
+- Our λ ramp mixes two effects: each later checkpoint has a bigger λ *and* more RL steps. A λ = 0 control run of the same length would separate them.
+- Accuracy held up to λ = 0.5; we haven't found where caveman starts to cost accuracy.
 
 ---
 
