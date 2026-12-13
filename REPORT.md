@@ -2,7 +2,7 @@
 
 **Goal**, from the talk that motivated this work (Nathan Lambert, 22:56): *"a controlled RL environment or study and you have this hyperparameter which is like, how much do you want the model to compress its reasoning … over time? And it's like, can you get the model to have caveman speak to compress its COT and … to control it and to release the checkpoints with different reasoning behavior from the same base model and let people study it."*
 
-Model: **Qwen2.5-0.5B-Instruct**. Test sets: **GSM8K** (1,319 grade-school word problems) and **MATH-500** (500 competition problems, levels 1-5). Phases 2-4 average 4 tries per problem; caveman phases use greedy decoding. Total Modal spend: about $27.
+Model: **Qwen2.5-0.5B-Instruct**. Test sets: **GSM8K** (1,319 grade-school word problems) and **MATH-500** (500 competition problems, levels 1-5). Phases 2-4 average 4 tries per problem; caveman phases use greedy decoding. Total Modal spend: about $27 (phase costs below, plus ~$4.50 for a dropped length + caveman run).
 
 **Findings**
 1. **RL alone improves accuracy**: GSM8K 46.9% → 52.2% with only a right/wrong reward (no teacher, no worked solutions).
@@ -13,7 +13,7 @@ Model: **Qwen2.5-0.5B-Instruct**. Test sets: **GSM8K** (1,319 grade-school word 
 
 ---
 
-## Phase 0: baseline on the Mac
+## Phase 0: baseline (Mac, free)
 **Did:** ran the untrained 0.5B model (50 problems × 4) on the M1 Pro; speed-tested the 1.5B reference model.
 
 | | Accuracy | Avg tokens |
@@ -26,7 +26,7 @@ A first GRPO try on the Mac (LoRA, 1 question per step) did not move accuracy (4
 
 **Decision:** heavy runs go to a cloud GPU (Modal L40S); training needs more questions per step and full fine-tuning.
 
-## Phase 1: check the measuring tool
+## Phase 1: check the measuring tool (Modal, ~$2.90)
 **Did:** evaluated two published 1.5B models on MATH-500 to make sure our scoring matches theirs.
 
 | Model | Ours | Published |
@@ -36,7 +36,7 @@ A first GRPO try on the Mac (LoRA, 1 question per step) did not move accuracy (4
 
 **Decision:** scores match within ~1 point, so our evaluation can be trusted. Go ahead with RL on the 0.5B. (Unlike DeepScaleR, we skip the "copy a big model's reasoning" step and go straight to RL.)
 
-## Phase 2: plain GRPO
+## Phase 2: plain GRPO (Modal, ~$3.85 + ~$0.75 for the pass@k follow-up)
 **Did:** 750 steps on GSM8K train (6,000 questions, 8 answers each). Reward: 1 if the final answer is right, else 0 (+0.1 for using `\boxed{}`).
 
 | | Before | After |
@@ -49,7 +49,7 @@ Follow-up (pass@k, 300 problems × 64 tries): RL wins at 1 try (47.9% vs 36.7%) 
 
 **Decision:** RL works. Next, try to control answer length.
 
-## Phase 3: reward short answers (L1 "Max")
+## Phase 3: reward short answers (L1 "Max") (Modal, ~$5.30)
 **Did:** started from Phase 2. Prompt adds "Think for N tokens." (N random, 50-600). Reward = correct × (bonus for being under N, penalty for going over).
 
 | | Phase 2 | Phase 3 |
@@ -62,7 +62,7 @@ Half the tokens, same accuracy (gaps are within noise). What got cut: plans, res
 
 **Decision:** switch to a reward that punishes missing N in both directions.
 
-## Phase 4: reward the exact length (L1 "Exact")
+## Phase 4: reward the exact length (L1 "Exact") (Modal, ~$4)
 **Did:** started from Phase 3. Reward = correct − 0.0025 × |N − tokens used|.
 
 ![GSM8K budget comparison](results/charts/gsm8k_budget_bars.png)
@@ -158,17 +158,9 @@ Style changed at no accuracy cost, and one run gives a series of checkpoints fro
 - **We haven't hit the limit.** Accuracy held up to λ = 0.5; a larger λ would show where caveman starts to cost accuracy. Separately, SFT experiments suggest a floor of ~100-130 tokens for this model.
 
 ## Open questions
-Three main questions, with our current thinking:
-
-1. **What should "caveman" mean, and how do we measure it without loopholes?** Why caveman at all: it makes answers cheaper, and it tests whether the reasoning needs the words or the words are decoration. Any single score gets gamed (our model hid words in LaTeX labels). Our current idea is two signals that cover each other: tokens (you can't fake being short) plus filler counted over all text, including `\text{}`. A learned judge is another option, but it can be gamed too.
-2. **Bigger model, or compress the length-control model?** Is the ~100-130-token floor a 0.5B limit, and would 1.5B (e.g. DeepScaleR) compress further? Before scaling up, we'd add the caveman penalty to the Phase 4 model (already short and follows N). That's the order we haven't tried, and it asks whether one model can be both short and caveman.
-3. **Should λ grow with time or with how good the model is?** We raised λ by step count. The alternative is a thermostat: raise λ while training accuracy stays above a target, and lower it when accuracy dips ("compress as much as possible at accuracy X", with λ as a Lagrange multiplier). The model would then find its own breaking point.
-
-Other gaps:
-- Our λ ramp mixes two effects: each later checkpoint has a bigger λ *and* more RL steps. A λ = 0 control run of the same length, or separate fixed-λ runs, would separate them.
-- What would people want to study in the released checkpoints, and what else should we release with them (training samples, eval outputs)?
-
-**Next run (planned):** start from the Phase 4 model, reward = correct − λ × filler (counted over all text, LaTeX included) − μ × tokens, with λ following training accuracy instead of the step count. This touches all three questions in one run (~$5).
+1. **Can caveman reach the same accuracy?** Up to λ = 0.5 it did, but below ~100-130 tokens accuracy halves. Is that floor a 0.5B limit, or a limit of caveman itself?
+2. **How do we measure caveman without loopholes?** Our model hid words in LaTeX labels to dodge the filler score.
+3. **Should λ grow with time or with accuracy?** We raised it by step count; raising it only while accuracy holds may compress further.
 
 ---
 
