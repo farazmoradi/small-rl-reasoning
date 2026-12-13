@@ -159,7 +159,7 @@ Other gaps:
 - Our λ ramp mixes two effects: each later checkpoint has a bigger λ *and* more RL steps. A λ = 0 control run of the same length, or separate fixed-λ runs, would separate them.
 - Which checkpoints are worth releasing, and what would people want to study in them?
 
-**Next run (planned):** start from the Phase 4 model, reward = correct − λ × (tokens + filler including LaTeX), λ following training accuracy instead of the step count. This touches all three questions in one run (~$5).
+**Next run (planned):** start from the Phase 4 model, reward = correct − λ × filler (counted over all text, LaTeX included) − μ × tokens, with λ following training accuracy instead of the step count. This touches all three questions in one run (~$5).
 
 ---
 
