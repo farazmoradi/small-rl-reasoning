@@ -138,6 +138,15 @@ A wrong answer scores 0 − λ × filler, always below any correct answer, so th
 
 λ at each checkpoint: 0.1, 0.2, 0.3, 0.4, 0.5 (step 150 → 750).
 
+**Checkpoints on Hugging Face** ([collection](https://huggingface.co/collections/farazmoradi98/caveman-cot-compression-qwen25-05b-6b1f2a833b73efb7f8d843b4)), each with a model card, its GSM8K numbers and an example answer:
+
+- Phase 2 (λ = 0): [`qwen2.5-0.5b-grpo-gsm8k`](https://huggingface.co/farazmoradi98/qwen2.5-0.5b-grpo-gsm8k)
+- step 150 (λ = 0.1): [`qwen2.5-0.5b-caveman-lambda0.1`](https://huggingface.co/farazmoradi98/qwen2.5-0.5b-caveman-lambda0.1)
+- step 300 (λ = 0.2): [`qwen2.5-0.5b-caveman-lambda0.2`](https://huggingface.co/farazmoradi98/qwen2.5-0.5b-caveman-lambda0.2)
+- step 450 (λ = 0.3): [`qwen2.5-0.5b-caveman-lambda0.3`](https://huggingface.co/farazmoradi98/qwen2.5-0.5b-caveman-lambda0.3)
+- step 600 (λ = 0.4): [`qwen2.5-0.5b-caveman-lambda0.4`](https://huggingface.co/farazmoradi98/qwen2.5-0.5b-caveman-lambda0.4)
+- step 750 (λ = 0.5): [`qwen2.5-0.5b-caveman-lambda0.5`](https://huggingface.co/farazmoradi98/qwen2.5-0.5b-caveman-lambda0.5)
+
 ![Accuracy vs caveman score](results/charts/caveman_accuracy_vs_filler.png)
 
 Style changed at no accuracy cost, and one run gives a series of checkpoints from normal to caveman. But tokens fell only 17%: per answer, ~51 filler words went away while layout and LaTeX grew. It moved labels into LaTeX, e.g. `\text{Charleston's sheep} = 4 \times \text{Seattle's sheep} = 4 \times 20 = 80`, which the filler metric doesn't penalize.
@@ -157,7 +166,7 @@ Three main questions, with our current thinking:
 
 Other gaps:
 - Our λ ramp mixes two effects: each later checkpoint has a bigger λ *and* more RL steps. A λ = 0 control run of the same length, or separate fixed-λ runs, would separate them.
-- Which checkpoints are worth releasing, and what would people want to study in them?
+- What would people want to study in the released checkpoints, and what else should we release with them (training samples, eval outputs)?
 
 **Next run (planned):** start from the Phase 4 model, reward = correct − λ × filler (counted over all text, LaTeX included) − μ × tokens, with λ following training accuracy instead of the step count. This touches all three questions in one run (~$5).
 
