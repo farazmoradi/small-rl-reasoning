@@ -149,6 +149,8 @@ Style changed at no accuracy cost, and one run gives a series of checkpoints fro
 - **We haven't hit the limit.** Accuracy held up to λ = 0.5; a larger λ would show where caveman starts to cost accuracy. Separately, SFT experiments suggest a floor of ~100-130 tokens for this model.
 
 ## Open questions
+- How should compression be scheduled during training: by step count (what we did), or by how good the model is (raise λ only once accuracy passes a threshold)?
+- Our λ ramp mixes two effects: each later checkpoint has a bigger λ *and* more RL steps. A λ = 0 control run of the same length, or separate fixed-λ runs, would separate them.
 - What's a good caveman metric: word-level filler, tokens, or something learned? Ours is gameable (LaTeX).
 - Is the ~100-130-token floor a 0.5B limit? Would 1.5B (e.g. DeepScaleR) compress further?
 - Which checkpoints are worth releasing?
