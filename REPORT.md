@@ -149,11 +149,17 @@ Style changed at no accuracy cost, and one run gives a series of checkpoints fro
 - **We haven't hit the limit.** Accuracy held up to λ = 0.5; a larger λ would show where caveman starts to cost accuracy. Separately, SFT experiments suggest a floor of ~100-130 tokens for this model.
 
 ## Open questions
-- How should compression be scheduled during training: by step count (what we did), or by how good the model is (raise λ only once accuracy passes a threshold)?
+Three main questions, with our current thinking:
+
+1. **What should "caveman" mean, and how do we measure it without loopholes?** Why caveman at all: it makes answers cheaper, and it tests whether the reasoning needs the words or the words are decoration. Any single score gets gamed (our model hid words in LaTeX labels). Our current idea is two signals that cover each other: tokens (you can't fake being short) plus filler counted over all text, including `\text{}`. A learned judge is another option, but it can be gamed too.
+2. **Bigger model, or compress the length-control model?** Is the ~100-130-token floor a 0.5B limit, and would 1.5B (e.g. DeepScaleR) compress further? Before scaling up, we'd add the caveman penalty to the Phase 4 model (already short and follows N). That's the order we haven't tried, and it asks whether one model can be both short and caveman.
+3. **Should λ grow with time or with how good the model is?** We raised λ by step count. The alternative is a thermostat: raise λ while training accuracy stays above a target, and lower it when accuracy dips ("compress as much as possible at accuracy X", with λ as a Lagrange multiplier). The model would then find its own breaking point.
+
+Other gaps:
 - Our λ ramp mixes two effects: each later checkpoint has a bigger λ *and* more RL steps. A λ = 0 control run of the same length, or separate fixed-λ runs, would separate them.
-- What's a good caveman metric: word-level filler, tokens, or something learned? Ours is gameable (LaTeX).
-- Is the ~100-130-token floor a 0.5B limit? Would 1.5B (e.g. DeepScaleR) compress further?
-- Which checkpoints are worth releasing?
+- Which checkpoints are worth releasing, and what would people want to study in them?
+
+**Next run (planned):** start from the Phase 4 model, reward = correct − λ × (tokens + filler including LaTeX), λ following training accuracy instead of the step count. This touches all three questions in one run (~$5).
 
 ---
 
